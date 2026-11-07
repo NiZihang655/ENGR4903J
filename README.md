@@ -162,3 +162,42 @@ Clone the repository, fetch and review updates before starting work, and pull wi
 
 - [完整数据流](docs/week6/01_LabVIEW到TXT完整数据流.md)
 - [文件改动与组会讲解](docs/week6/02_本周文件改动与组会讲解.md)
+
+## 跨电脑路径与迁移 / Paths and migration
+
+### 中文
+
+**当前版本仍有一个需要特别处理的 LabVIEW 路径依赖。** 2026-11-08 对当前 VI 的原生导出已确认（本机证据在 `logs/path_audit/`），历史导出 `docs/structure_cleanup/controller_after.xml` 也显示，`labview/Controller.vi` 的 TXT 读取分支中，`file (use dialog)` 路径常量指向开发电脑的 `D:/SJTU/2026aut/ENGR4903/weekly/v5_sandbox_preflight/runtime/current_commands.txt`。这个路径位于 Read from Text File 的程序框图输入，不应假定修改前面板文字就会改变实际读取文件。当前启动脚本只创建本机 runtime 文件，尚未自动重绑定此常量。
+
+组员换目录或首次克隆时应执行以下步骤。
+
+1. 从 `config/environment.example.json` 创建自己的 `config/environment.json`，配置 MATLAB 和 LabVIEW 安装路径。该文件已忽略，避免互相覆盖。MATLAB 在 PATH 中、LabVIEW 使用默认安装位置时，可保留对应字段为空。
+2. 保留完整目录结构，通过 `start.cmd` 启动。Python 使用 `__file__`，MATLAB 构建器使用 `mfilename('fullpath')` 确定项目根目录，不要求每位组员使用同一盘符。
+3. 在 Controller.vi 停止状态打开程序框图（Ctrl+E），找到读取 TXT 的 `Read from Text File` 节点，确认其路径输入实际指向自己仓库下的 `runtime/current_commands.txt`。目前可将旧绝对路径改成本机绝对路径，保存前确认没有误改其他文件读取节点。已有旧目录时尤其要防止无报错地读到旧任务。
+4. 永久可移植的框图方案是“当前 Controller.vi 路径 → Strip Path 得到 labview 目录 → 再 Strip Path 得到仓库根目录 → Build Path 加 runtime/current_commands.txt → 连接到 Read from Text File”。这需要原生框图接线并在迁移目录下验证，目前尚未在共享 VI 实现。单独填一个裸相对字符串没有显式基准，不能作为已验证的迁移修复。
+5. 若临时修改的是本机绝对路径，不要将这种机器专属 VI 修改作为共享功能覆盖队友版本。团队应协调完成上述动态路径接线后统一更新二进制 VI。
+
+|位置|可移植性与注意事项|
+|---|---|
+|start.cmd、python/、生产 tools/launch.py|启动入口及项目资源相对源码位置定位|
+|config/environment.json、environment.local.json|每台电脑配置安装目录，均已忽略|
+|labview/SandboxControl.lvproj|项目内VI使用相对URL，NI依赖使用vilib标识；需安装相应LabVIEW组件|
+|Controller.vi TXT路径|上述已知固定路径，需要本机核对或完成动态接线|
+|matlab/build_latest_v2_day.m|按自身位置找基础模型和依赖，生成任务时写入本机路径|
+|runs中的清单与结果JSON|含历史运行的绝对路径，是来源记录，不能直接当作新电脑可执行路径|
+|任务SLX及DayJobConfiguration|绑定原任务路径，应在新电脑从基础模型重新生成|
+|runtime/current_task.json|本机运行时重新发布生成，不随仓库同步|
+|docs/evidence中的路径|历史记录可能保留原机目录，不代表生产代码依赖；离线阅读时按本地仓库映射|
+|tools/inspect_ui_guard.py等一次性维护工具|部分从调用时工作目录推导路径，日常启动不调用；重用前检查路径假设|
+
+Git中的精选runs仅用于查看结果，缺少原始MAT/CSV时无法执行results重载或重新导出。新电脑需要用同一输入重新run。端口127.0.0.3:18022虽然不是文件路径，也必须与VI一致，单改环境JSON不能自动修改VI端口。
+
+### English
+
+**The Controller VI still has a known machine-specific TXT path.** A native export of the current VI on 2026-11-08 confirmed the same dependency recorded in `docs/structure_cleanup/controller_after.xml`, which contains a `file (use dialog)` path constant pointing to the original developer checkout's `runtime/current_commands.txt`. It feeds Read from Text File on the block diagram. The launcher creates the current checkout's runtime file but does not rebind this constant.
+
+On a new computer, create the ignored `config/environment.json` from the example and configure installed MATLAB/LabVIEW locations. Keep the repository layout and launch through `start.cmd`. With Controller.vi stopped, inspect its TXT-reading block-diagram path and set it to the local checkout's runtime/current_commands.txt if necessary. Avoid sharing a machine-specific VI path edit with teammates.
+
+The portable block-diagram solution is Current VI Path → Strip Path twice → Build Path(runtime/current_commands.txt) → Read from Text File. This wiring has not yet been implemented and migration-tested in the shared VI. A bare relative path string alone does not establish the intended base directory.
+
+Python and the MATLAB builder locate production project resources from their source locations. The project file uses relative VI URLs and NI vilib references. Generated job models and result manifests can contain historical absolute paths; rebuild jobs on the new computer. Curated Git results omit raw MAT/CSV dependencies and cannot by themselves support saved-results reload. Maintenance scripts and historical documentation may assume the original working directory. Keep the shipped VI TCP endpoint matched with configuration.
