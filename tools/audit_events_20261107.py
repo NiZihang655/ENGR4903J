@@ -1,6 +1,6 @@
 from pathlib import Path
 import hashlib,json,datetime,re,csv
-R=Path.cwd();V=R/'weekly/v5_sandbox_preflight';O=V/'evidence/events_20261107';O.mkdir(parents=True,exist_ok=True)
+V=Path(__file__).resolve().parents[1];R=V.parent;O=V/'evidence/events_20261107';O.mkdir(parents=True,exist_ok=True)
 files=['python/scenario.py','python/device_mapping.py','python/sandbox.py','python/service.py','python/integrated_playback.py','matlab/common/read_day_configuration.m','matlab/common/prepare_day_inputs.m','labview/Controller.vi','labview/Day_Control_Panel.vi','labview/Day_Build_Request.vi']
 manifest=[]
 for n in files:

@@ -1,6 +1,6 @@
 from pathlib import Path
 import re,win32com.client.dynamic
-R=Path('weekly/v5_sandbox_preflight').resolve();O=R/'evidence/ui_guard_20261107'
+R=Path(__file__).resolve().parents[1];O=R/'evidence/ui_guard_20261107'
 a=win32com.client.dynamic.Dispatch('LabVIEW.Application');a._FlagAsMethod('GetVIReference')
 helptext='Display only: HH:MM | display_feeder | F101..F115 | capacity/fault/connected/repairing/repair_complete | {""value"":true,""reason"":""explanation""}. capacity uses 0..1. fault=true red; connected=false off; repair_complete=true clears fault without reconnect. Physical events still use integer hours.'
 for n in ['Day_Control_Panel.vi','Day_Scenario_Table_Editor.vi']:

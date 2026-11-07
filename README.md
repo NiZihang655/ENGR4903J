@@ -167,7 +167,7 @@ Clone the repository, fetch and review updates before starting work, and pull wi
 
 ### 中文
 
-**当前版本仍有一个需要特别处理的 LabVIEW 路径依赖。** 2026-11-08 对当前 VI 的原生导出已确认（本机证据在 `logs/path_audit/`），历史导出 `docs/structure_cleanup/controller_after.xml` 也显示，`labview/Controller.vi` 的 TXT 读取分支中，`file (use dialog)` 路径常量指向开发电脑的 `D:/SJTU/2026aut/ENGR4903/weekly/v5_sandbox_preflight/runtime/current_commands.txt`。这个路径位于 Read from Text File 的程序框图输入，不应假定修改前面板文字就会改变实际读取文件。当前启动脚本只创建本机 runtime 文件，尚未自动重绑定此常量。
+**当前版本仍有一个需要特别处理的 LabVIEW 路径依赖。** 2026-11-08 对当前 VI 的原生导出已确认（本机证据在 `logs/path_audit/`），历史导出 `docs/structure_cleanup/controller_after.xml` 也显示，`labview/Controller.vi` 的 TXT 读取分支中，`file (use dialog)` 路径常量指向开发电脑的 `D:/SJTU/2026aut/ENGR4903/project/runtime/current_commands.txt`。这个路径位于 Read from Text File 的程序框图输入，不应假定修改前面板文字就会改变实际读取文件。当前启动脚本只创建本机 runtime 文件，尚未自动重绑定此常量。
 
 组员换目录或首次克隆时应执行以下步骤。
 
@@ -201,3 +201,9 @@ On a new computer, create the ignored `config/environment.json` from the example
 The portable block-diagram solution is Current VI Path → Strip Path twice → Build Path(runtime/current_commands.txt) → Read from Text File. This wiring has not yet been implemented and migration-tested in the shared VI. A bare relative path string alone does not establish the intended base directory.
 
 Python and the MATLAB builder locate production project resources from their source locations. The project file uses relative VI URLs and NI vilib references. Generated job models and result manifests can contain historical absolute paths; rebuild jobs on the new computer. Curated Git results omit raw MAT/CSV dependencies and cannot by themselves support saved-results reload. Maintenance scripts and historical documentation may assume the original working directory. Keep the shipped VI TCP endpoint matched with configuration.
+
+## Current local checkout / 当前本地版本
+
+当前本机项目已迁移到 `D:/SJTU/2026aut/ENGR4903/project`，从本目录的 `start.cmd` 启动。历史 evidence、结果清单及任务模型可能保留旧路径作为来源记录；需要继续运行模型时从当前基础模型创建新任务，避免直接运行旧任务 SLX。Python/MATLAB 主入口从源码定位新目录。
+
+The current local checkout is `D:/SJTU/2026aut/ENGR4903/project`. Start from this checkout. Historical evidence and generated task models may retain their original paths; generate a new task from the base model for further simulation.
