@@ -60,7 +60,8 @@ def main():
             refs.append(vi)
         if refs[0].ExecState==1 and refs[1].ExecState==1:
             from integrated_playback import invalidate
-            invalidate('New UI session; run or retrieve matching results before playback.',notify=False)
+            # Reuse the caller-owned VI reference during the guard check.
+            invalidate('New UI session; run or retrieve matching results before playback.',notify=False,vi=refs[0])
             refs[0]._FlagAsMethod('SetControlValue')
             refs[0].SetControlValue(' script Status','No current completed task. Use Day Simulation: validate -> run/results.')
             refs[1].FPWinOpen=False

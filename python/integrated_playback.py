@@ -25,7 +25,17 @@ def notify_native(text):
  except Exception:
   pass
 
-def native_playback_state():
+def native_playback_state(vi=None):
+ if vi is not None:
+  try:
+   if Path(vi.Path).resolve() != (ROOT/'labview/Controller.vi').resolve():
+    return None
+   if vi.ExecState != 2:
+    return False
+   vi._FlagAsMethod('GetControlValue')
+   return bool(vi.GetControlValue('5-Day Rainstorm-to-Flood'))
+  except Exception:
+   return None
  # None means unknown: never overwrite a potentially active player's input.
  import subprocess
  try:
@@ -44,15 +54,15 @@ def native_playback_state():
  except Exception:return None
 
 
-def defer_change(action,payload):
- state=native_playback_state()
+def defer_change(action,payload,vi=None):
+ state=native_playback_state() if vi is None else native_playback_state(vi)
  if state is False:return False
  atomic(ROOT/'runtime/pending_publication.json',json.dumps(dict(action=action,payload=payload,reason='playing' if state else 'native_state_unknown'),ensure_ascii=False).encode('utf-8'))
  return True
 
 
-def invalidate(status,notify=True):
- if defer_change('invalidate',{'status':str(status)}):return False
+def invalidate(status,notify=True,vi=None):
+ if defer_change('invalidate',{'status':str(status)},vi=vi):return False
  atomic(ROOT/'runtime/current_commands.txt',b'# No current completed task. Submit run or matching results.\n')
  atomic(ROOT/'runtime/current_task.json',json.dumps(dict(available=False,status=status)).encode())
  if notify:notify_native('No current completed task: '+str(status))
