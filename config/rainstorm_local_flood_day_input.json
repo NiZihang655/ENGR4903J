@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "scenario_id": "rainstorm_local_flood_day_soc30_50_50_80",
+  "horizon_hours": 24,
+  "input_format": "table_v1",
+  "initial_table": [
+    [
+      "storage",
+      "DESD1",
+      "soc_percent",
+      "30"
+    ],
+    [
+      "storage",
+      "DESD2",
+      "soc_percent",
+      "50"
+    ],
+    [
+      "storage",
+      "DESD3",
+      "soc_percent",
+      "50"
+    ],
+    [
+      "storage",
+      "DESD4",
+      "soc_percent",
+      "80"
+    ]
+  ],
+  "event_table": [
+    [
+      "6",
+      "component",
+      "PV1",
+      "power_scale",
+      "0.7"
+    ],
+    [
+      "6",
+      "component",
+      "PV2",
+      "power_scale",
+      "0.7"
+    ],
+    [
+      "8",
+      "component",
+      "PV1",
+      "power_scale",
+      "0.35"
+    ],
+    [
+      "8",
+      "component",
+      "PV2",
+      "power_scale",
+      "0.35"
+    ],
+    [
+      "08:00",
+      "display_feeder",
+      "F110",
+      "capacity",
+      "{\"value\": 0.35, \"reason\": \"暴雨云层导致对应光伏出力受限，颜色仅提示限发，亮度仍取仿真功率\"}"
+    ],
+    [
+      "08:00",
+      "display_feeder",
+      "F111",
+      "capacity",
+      "{\"value\": 0.35, \"reason\": \"暴雨云层导致对应光伏出力受限，颜色仅提示限发，亮度仍取仿真功率\"}"
+    ],
+    [
+      "08:00",
+      "display_feeder",
+      "F105",
+      "capacity",
+      "{\"value\": 0.35, \"reason\": \"暴雨云层导致对应光伏出力受限，颜色仅提示限发，亮度仍取仿真功率\"}"
+    ],
+    [
+      "08:00",
+      "display_feeder",
+      "F113",
+      "capacity",
+      "{\"value\": 0.35, \"reason\": \"暴雨云层导致对应光伏出力受限，颜色仅提示限发，亮度仍取仿真功率\"}"
+    ],
+    [
+      "9",
+      "component",
+      "ResArea2",
+      "power_scale",
+      "0.6"
+    ],
+    [
+      "10",
+      "electrical_edge",
+      "E_ResArea2",
+      "closed",
+      "false"
+    ],
+    [
+      "10:00",
+      "display_feeder",
+      "F101",
+      "connected",
+      "{\"value\": false, \"reason\": \"低洼居民区2进水，配合E_ResArea2断开，关联灯带熄灭；医院和通信中心保持接入\"}"
+    ],
+    [
+      "10:00",
+      "display_feeder",
+      "F102",
+      "connected",
+      "{\"value\": false, \"reason\": \"低洼居民区2进水，配合E_ResArea2断开，关联灯带熄灭；医院和通信中心保持接入\"}"
+    ],
+    [
+      "12",
+      "electrical_edge",
+      "E_PV2",
+      "closed",
+      "false"
+    ],
+    [
+      "12:00",
+      "display_feeder",
+      "F105",
+      "connected",
+      "{\"value\": false, \"reason\": \"光伏2接线区域积水，配合E_PV2安全隔离，等待排水检查\"}"
+    ],
+    [
+      "12:00",
+      "display_feeder",
+      "F113",
+      "connected",
+      "{\"value\": false, \"reason\": \"光伏2接线区域积水，配合E_PV2安全隔离，等待排水检查\"}"
+    ],
+    [
+      "14",
+      "component",
+      "PV1",
+      "power_scale",
+      "0.6"
+    ],
+    [
+      "14:00",
+      "display_feeder",
+      "F110",
+      "capacity",
+      "{\"value\": 0.6, \"reason\": \"雨势减弱，光伏1部分恢复，继续显示限发\"}"
+    ],
+    [
+      "14:00",
+      "display_feeder",
+      "F111",
+      "capacity",
+      "{\"value\": 0.6, \"reason\": \"雨势减弱，光伏1部分恢复，继续显示限发\"}"
+    ],
+    [
+      "15",
+      "component",
+      "PV2",
+      "power_scale",
+      "0.6"
+    ],
+    [
+      "15",
+      "electrical_edge",
+      "E_PV2",
+      "closed",
+      "true"
+    ],
+    [
+      "15:00",
+      "display_feeder",
+      "F105",
+      "capacity",
+      "{\"value\": 0.6, \"reason\": \"光伏2排水和绝缘检查完成，仍受云层影响\"}"
+    ],
+    [
+      "15:00",
+      "display_feeder",
+      "F105",
+      "connected",
+      "{\"value\": true, \"reason\": \"配合E_PV2重新接入，恢复局部馈线显示\"}"
+    ],
+    [
+      "15:00",
+      "display_feeder",
+      "F113",
+      "capacity",
+      "{\"value\": 0.6, \"reason\": \"光伏2排水和绝缘检查完成，仍受云层影响\"}"
+    ],
+    [
+      "15:00",
+      "display_feeder",
+      "F113",
+      "connected",
+      "{\"value\": true, \"reason\": \"配合E_PV2重新接入，恢复局部馈线显示\"}"
+    ],
+    [
+      "16",
+      "component",
+      "ResArea2",
+      "power_scale",
+      "0.5"
+    ],
+    [
+      "16",
+      "electrical_edge",
+      "E_ResArea2",
+      "closed",
+      "true"
+    ],
+    [
+      "16:00",
+      "display_feeder",
+      "F101",
+      "capacity",
+      "{\"value\": 0.5, \"reason\": \"居民区2排水检查完成，分批恢复负荷，先恢复一半需求\"}"
+    ],
+    [
+      "16:00",
+      "display_feeder",
+      "F101",
+      "connected",
+      "{\"value\": true, \"reason\": \"配合E_ResArea2恢复接入，其他区域持续供电\"}"
+    ],
+    [
+      "16:00",
+      "display_feeder",
+      "F102",
+      "capacity",
+      "{\"value\": 0.5, \"reason\": \"居民区2排水检查完成，分批恢复负荷，先恢复一半需求\"}"
+    ],
+    [
+      "16:00",
+      "display_feeder",
+      "F102",
+      "connected",
+      "{\"value\": true, \"reason\": \"配合E_ResArea2恢复接入，其他区域持续供电\"}"
+    ],
+    [
+      "17",
+      "component",
+      "PV1",
+      "power_scale",
+      "1"
+    ],
+    [
+      "17",
+      "component",
+      "PV2",
+      "power_scale",
+      "1"
+    ],
+    [
+      "17:00",
+      "display_feeder",
+      "F110",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"解除额外雨灾限发，后续光伏功率仍跟随日照预测自然下降\"}"
+    ],
+    [
+      "17:00",
+      "display_feeder",
+      "F111",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"解除额外雨灾限发，后续光伏功率仍跟随日照预测自然下降\"}"
+    ],
+    [
+      "17:00",
+      "display_feeder",
+      "F105",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"解除额外雨灾限发，后续光伏功率仍跟随日照预测自然下降\"}"
+    ],
+    [
+      "17:00",
+      "display_feeder",
+      "F113",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"解除额外雨灾限发，后续光伏功率仍跟随日照预测自然下降\"}"
+    ],
+    [
+      "18",
+      "component",
+      "ResArea2",
+      "power_scale",
+      "0.75"
+    ],
+    [
+      "18:00",
+      "display_feeder",
+      "F101",
+      "capacity",
+      "{\"value\": 0.75, \"reason\": \"居民区2扩大恢复范围，仍保留部分负荷限制\"}"
+    ],
+    [
+      "18:00",
+      "display_feeder",
+      "F102",
+      "capacity",
+      "{\"value\": 0.75, \"reason\": \"居民区2扩大恢复范围，仍保留部分负荷限制\"}"
+    ],
+    [
+      "20",
+      "component",
+      "ResArea2",
+      "power_scale",
+      "1"
+    ],
+    [
+      "20:00",
+      "display_feeder",
+      "F101",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"居民区2恢复正常需求，解除限供提示\"}"
+    ],
+    [
+      "20:00",
+      "display_feeder",
+      "F102",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"居民区2恢复正常需求，解除限供提示\"}"
+    ]
+  ]
+}

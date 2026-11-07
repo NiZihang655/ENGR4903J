@@ -41,6 +41,8 @@ cfg=read_day_configuration(fullfile(outputDir,'compiled.json'));
             end
         end
     end
+    % Hour-boundary samples may log before or after the discrete update.
+    % Check gate/command states away from the exact boundary (1 us tolerance).
     for k=1:numel(cfg.components)
         p=cfg.components(k);
         before=reshape(snapshot.forecast_before.(p.forecast_field)(p.forecast_row,:),1,24);
@@ -49,18 +51,18 @@ cfg=read_day_configuration(fullfile(outputDir,'compiled.json'));
         check(max(abs(actual-expected))<1e-8,['applied_forecast_' p.id],max(abs(actual-expected)));
         gate=simOut.get(['DayAvailability_' p.id]);
         t=double(gate.Time(:))-readyStart; values=double(gate.Data(:));
-        use=t>1 & t<86400; index=min(24,max(1,floor(t(use)/3600)+1));
+        use=t>1 & t<86400 & abs(t-round(t/3600)*3600)>1e-6; index=min(24,max(1,floor((t(use)+1e-6)/3600)+1));
         expected=double(p.enabled(:)).*double(p.closed(:));
         check(any(use) && max(abs(values(use)-expected(index)))<1e-12,['availability_' p.id],sum(use));
         branch=simOut.get(['DaySwitch_' p.id]);
         bt=double(branch.Time(:))-readyStart; bv=double(branch.Data(:));
-        use=bt>1 & bt<86400; index=min(24,max(1,floor(bt(use)/3600)+1));
+        use=bt>1 & bt<86400 & abs(bt-round(bt/3600)*3600)>1e-6; index=min(24,max(1,floor((bt(use)+1e-6)/3600)+1));
         expected=double(p.closed(:));
         check(any(use) && max(abs(bv(use)-expected(index)))<1e-12,['switch_control_' p.id],sum(use));
         current=simOut.get(['DayCurrentA_' p.id]);
         ct=double(current.Time(:))-readyStart; cv=double(current.Data(:));
         steady=ct>120 & ct<86400 & mod(ct,3600)>120;
-        index=min(24,max(1,floor(ct/3600)+1));
+        index=min(24,max(1,floor((ct+1e-6)/3600)+1));
         isolated=steady & ~logical(p.closed(index));
         check(all(isfinite(cv)),['finite_actual_current_' p.id],numel(cv));
         if any(isolated)
@@ -69,12 +71,12 @@ cfg=read_day_configuration(fullfile(outputDir,'compiled.json'));
         end
         command=simOut.get(['DayTargetPower_' p.id]);
         pt=double(command.Time(:))-readyStart; pv=double(command.Data(:));
-        index=min(24,max(1,floor(pt/3600)+1));
-        off=pt>1 & pt<86400 & (~logical(p.enabled(index)) | ~logical(p.closed(index)));
+        index=min(24,max(1,floor((pt+1e-6)/3600)+1));
+        off=pt>1 & pt<86400 & abs(pt-round(pt/3600)*3600)>1e-6 & (~logical(p.enabled(index)) | ~logical(p.closed(index)));
         if any(off), check(max(abs(pv(off)))<1e-8,['off_actual_power_command_' p.id],max(abs(pv(off)))); end
         measured=simOut.get(['DayPowerW_' p.id]);
         mt=double(measured.Time(:))-readyStart; mv=double(measured.Data(:));
-        mi=min(24,max(1,floor(mt/3600)+1));
+        mi=min(24,max(1,floor((mt+1e-6)/3600)+1));
         offMeasured=mt>120 & mt<86400 & mod(mt,3600)>120 & ...
             (~logical(p.enabled(mi)) | ~logical(p.closed(mi)));
         check(all(isfinite(mv)),['finite_actual_power_' p.id],numel(mv));

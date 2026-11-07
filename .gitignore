@@ -37,13 +37,25 @@ Desktop.ini
 *.key
 
 # ==============================
-# RUNS: keep only Output and commands.txt
-# ==============================
+# RUNS: compact final results only
+# Full MAT/CSV/model dependencies stay local for re-export.
 /runs/*
 !/runs/*/
 /runs/*/*
-!/runs/*/Output/
 !/runs/*/commands.txt
-/# Machine-specific evidence and LabVIEW aliases
+!/runs/*/commands_manifest.json
+!/runs/*/run_result.json
+!/runs/*/initial_soc_verification.json
+!/runs/*/actual_day_signals.png
+
+# Machine-local state and transient logs
+/logs/
+/runtime/
+/config/environment.local.json
 /evidence/environment.json
 /labview/SandboxControl.aliases
+/evidence/launch_fix_*/
+/evidence/full_day_20261107/verifier_before.m
+/evidence/full_day_20261107/reverify.py
+/evidence/full_day_20261107/*.log
+/evidence/full_day_20261107/minute_export/display_ledger.json

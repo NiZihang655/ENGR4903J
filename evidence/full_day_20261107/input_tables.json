@@ -1,0 +1,1707 @@
+{
+  "schema_version": 1,
+  "scenario_id": "full_day_soc30_50_50_80",
+  "horizon_hours": 24,
+  "input_format": "table_v1",
+  "initial_table": [
+    [
+      "storage",
+      "DESD1",
+      "soc_percent",
+      "30"
+    ],
+    [
+      "storage",
+      "DESD2",
+      "soc_percent",
+      "50"
+    ],
+    [
+      "storage",
+      "DESD3",
+      "soc_percent",
+      "50"
+    ],
+    [
+      "storage",
+      "DESD4",
+      "soc_percent",
+      "80"
+    ]
+  ],
+  "event_table": [
+    [
+      "3",
+      "component",
+      "PV1",
+      "power_scale",
+      "0.5"
+    ],
+    [
+      "12",
+      "component",
+      "PV1",
+      "power_scale",
+      "1"
+    ],
+    [
+      "4",
+      "component",
+      "PV1",
+      "enabled",
+      "false"
+    ],
+    [
+      "5",
+      "component",
+      "PV1",
+      "enabled",
+      "true"
+    ],
+    [
+      "10",
+      "electrical_edge",
+      "E_PV1",
+      "closed",
+      "false"
+    ],
+    [
+      "11",
+      "electrical_edge",
+      "E_PV1",
+      "closed",
+      "true"
+    ],
+    [
+      "4",
+      "component",
+      "PV2",
+      "power_scale",
+      "0.5"
+    ],
+    [
+      "13",
+      "component",
+      "PV2",
+      "power_scale",
+      "1"
+    ],
+    [
+      "5",
+      "component",
+      "PV2",
+      "enabled",
+      "false"
+    ],
+    [
+      "6",
+      "component",
+      "PV2",
+      "enabled",
+      "true"
+    ],
+    [
+      "11",
+      "electrical_edge",
+      "E_PV2",
+      "closed",
+      "false"
+    ],
+    [
+      "12",
+      "electrical_edge",
+      "E_PV2",
+      "closed",
+      "true"
+    ],
+    [
+      "5",
+      "component",
+      "Hospital",
+      "power_scale",
+      "0.5"
+    ],
+    [
+      "14",
+      "component",
+      "Hospital",
+      "power_scale",
+      "1"
+    ],
+    [
+      "6",
+      "component",
+      "Hospital",
+      "enabled",
+      "false"
+    ],
+    [
+      "7",
+      "component",
+      "Hospital",
+      "enabled",
+      "true"
+    ],
+    [
+      "12",
+      "electrical_edge",
+      "E_Hospital",
+      "closed",
+      "false"
+    ],
+    [
+      "13",
+      "electrical_edge",
+      "E_Hospital",
+      "closed",
+      "true"
+    ],
+    [
+      "6",
+      "component",
+      "CommCenter",
+      "power_scale",
+      "0.5"
+    ],
+    [
+      "15",
+      "component",
+      "CommCenter",
+      "power_scale",
+      "1"
+    ],
+    [
+      "7",
+      "component",
+      "CommCenter",
+      "enabled",
+      "false"
+    ],
+    [
+      "8",
+      "component",
+      "CommCenter",
+      "enabled",
+      "true"
+    ],
+    [
+      "13",
+      "electrical_edge",
+      "E_CommCenter",
+      "closed",
+      "false"
+    ],
+    [
+      "14",
+      "electrical_edge",
+      "E_CommCenter",
+      "closed",
+      "true"
+    ],
+    [
+      "7",
+      "component",
+      "ResArea1",
+      "power_scale",
+      "0.5"
+    ],
+    [
+      "16",
+      "component",
+      "ResArea1",
+      "power_scale",
+      "1"
+    ],
+    [
+      "8",
+      "component",
+      "ResArea1",
+      "enabled",
+      "false"
+    ],
+    [
+      "9",
+      "component",
+      "ResArea1",
+      "enabled",
+      "true"
+    ],
+    [
+      "14",
+      "electrical_edge",
+      "E_ResArea1",
+      "closed",
+      "false"
+    ],
+    [
+      "15",
+      "electrical_edge",
+      "E_ResArea1",
+      "closed",
+      "true"
+    ],
+    [
+      "8",
+      "component",
+      "ResArea2",
+      "power_scale",
+      "0.5"
+    ],
+    [
+      "17",
+      "component",
+      "ResArea2",
+      "power_scale",
+      "1"
+    ],
+    [
+      "9",
+      "component",
+      "ResArea2",
+      "enabled",
+      "false"
+    ],
+    [
+      "10",
+      "component",
+      "ResArea2",
+      "enabled",
+      "true"
+    ],
+    [
+      "15",
+      "electrical_edge",
+      "E_ResArea2",
+      "closed",
+      "false"
+    ],
+    [
+      "16",
+      "electrical_edge",
+      "E_ResArea2",
+      "closed",
+      "true"
+    ],
+    [
+      "6",
+      "communication_edge",
+      "C01_02",
+      "closed",
+      "false"
+    ],
+    [
+      "16",
+      "communication_edge",
+      "C01_02",
+      "closed",
+      "true"
+    ],
+    [
+      "7",
+      "communication_edge",
+      "C03_04",
+      "closed",
+      "false"
+    ],
+    [
+      "17",
+      "communication_edge",
+      "C03_04",
+      "closed",
+      "true"
+    ],
+    [
+      "8",
+      "communication_edge",
+      "C06_07",
+      "closed",
+      "false"
+    ],
+    [
+      "18",
+      "communication_edge",
+      "C06_07",
+      "closed",
+      "true"
+    ],
+    [
+      "9",
+      "communication_edge",
+      "C10_12",
+      "closed",
+      "false"
+    ],
+    [
+      "19",
+      "communication_edge",
+      "C10_12",
+      "closed",
+      "true"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F101",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F101",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F101",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F101",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F101",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F101",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F101",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F101",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F101",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F101",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F101",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F101",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F101",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F102",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F102",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F102",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F102",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F102",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F102",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F102",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F102",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F102",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F102",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F102",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F102",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F102",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F103",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F103",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F103",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F103",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F103",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F103",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F103",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F103",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F103",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F103",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F103",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F103",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F103",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F104",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F104",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F104",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F104",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F104",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F104",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F104",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F104",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F104",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F104",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F104",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F104",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F104",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F105",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F105",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F105",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F105",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F105",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F105",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F105",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F105",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F105",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F105",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F105",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F105",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F105",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F106",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F106",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F106",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F106",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F106",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F106",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F106",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F106",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F106",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F106",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F106",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F106",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F106",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F107",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F107",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F107",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F107",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F107",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F107",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F107",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F107",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F107",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F107",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F107",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F107",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F107",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F108",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F108",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F108",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F108",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F108",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F108",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F108",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F108",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F108",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F108",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F108",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F108",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F108",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F109",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F109",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F109",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F109",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F109",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F109",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F109",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F109",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F109",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F109",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F109",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F109",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F109",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F110",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F110",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F110",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F110",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F110",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F110",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F110",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F110",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F110",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F110",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F110",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F110",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F110",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F111",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F111",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F111",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F111",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F111",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F111",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F111",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F111",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F111",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F111",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F111",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F111",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F111",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F112",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F112",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F112",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F112",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F112",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F112",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F112",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F112",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F112",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F112",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F112",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F112",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F112",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F113",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F113",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F113",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F113",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F113",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F113",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F113",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F113",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F113",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F113",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F113",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F113",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F113",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F114",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F114",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F114",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F114",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F114",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F114",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F114",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F114",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F114",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F114",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F114",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F114",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F114",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "02:15",
+      "display_feeder",
+      "F115",
+      "capacity",
+      "{\"value\": 0.4, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "03:15",
+      "display_feeder",
+      "F115",
+      "demand",
+      "{\"value\": 0.6, \"reason\": \"Coverage scenario demand\"}"
+    ],
+    [
+      "04:15",
+      "display_feeder",
+      "F115",
+      "fault",
+      "{\"value\": true, \"reason\": \"Coverage scenario fault\"}"
+    ],
+    [
+      "04:30",
+      "display_feeder",
+      "F115",
+      "connected",
+      "{\"value\": false, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "05:15",
+      "display_feeder",
+      "F115",
+      "repairing",
+      "{\"value\": true, \"reason\": \"Coverage scenario repairing\"}"
+    ],
+    [
+      "06:15",
+      "display_feeder",
+      "F115",
+      "repair_complete",
+      "{\"value\": true, \"reason\": \"Coverage scenario repair_complete\"}"
+    ],
+    [
+      "06:30",
+      "display_feeder",
+      "F115",
+      "connected",
+      "{\"value\": true, \"reason\": \"Coverage scenario connected\"}"
+    ],
+    [
+      "07:15",
+      "display_feeder",
+      "F115",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Coverage scenario capacity\"}"
+    ],
+    [
+      "08:15",
+      "display_feeder",
+      "F115",
+      "permitted",
+      "{\"value\": false, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "08:30",
+      "display_feeder",
+      "F115",
+      "permitted",
+      "{\"value\": true, \"reason\": \"Coverage scenario permitted\"}"
+    ],
+    [
+      "09:15",
+      "display_feeder",
+      "F115",
+      "shed",
+      "{\"value\": true, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "09:30",
+      "display_feeder",
+      "F115",
+      "shed",
+      "{\"value\": false, \"reason\": \"Coverage scenario shed\"}"
+    ],
+    [
+      "10:15",
+      "display_feeder",
+      "F115",
+      "demand",
+      "{\"value\": 1, \"reason\": \"Coverage scenario demand\"}"
+    ]
+  ]
+}

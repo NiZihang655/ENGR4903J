@@ -1,0 +1,162 @@
+{
+  "scenario_sha256": "1eac85334fa1b265d140fc7169ea91aac977d9c7bc6f558388efecb742528924",
+  "requested": {
+    "contract": "initial_soc_v1",
+    "source": "explicit_soc_percent",
+    "order": [
+      "DESD1",
+      "DESD2",
+      "DESD3",
+      "DESD4"
+    ],
+    "soc_percent": [
+      1.6666666666666667,
+      0,
+      0.625,
+      8
+    ],
+    "E_init_Wh": [
+      200,
+      0,
+      100,
+      800
+    ],
+    "E_min_Wh": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "E_max_Wh": [
+      12000,
+      9000,
+      16000,
+      10000
+    ]
+  },
+  "actual_model_receipt": {
+    "contract": "initial_soc_v1",
+    "source": "explicit_soc_percent",
+    "order": [
+      "DESD1",
+      "DESD2",
+      "DESD3",
+      "DESD4"
+    ],
+    "soc_percent": [
+      1.6666666666666667,
+      0,
+      0.625,
+      8
+    ],
+    "E_init_Wh": [
+      200,
+      0,
+      100,
+      800
+    ],
+    "E_min_Wh": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "E_max_Wh": [
+      12000,
+      9000,
+      16000,
+      10000
+    ],
+    "actual_E_init_Wh": [
+      200,
+      0,
+      100,
+      800
+    ],
+    "before_override_E_init_Wh": [
+      200,
+      0,
+      100,
+      800
+    ],
+    "actual_E_min_Wh": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "actual_E_max_Wh": [
+      12000,
+      9000,
+      16000,
+      10000
+    ],
+    "seed": 1,
+    "integrators": [
+      {
+        "id": "DESD1",
+        "path": "simulator_uncertainty/Scopes/SOC Monitor DESD1/EnergyWh",
+        "expression": "E_init(1)",
+        "resolved_Wh": 200
+      },
+      {
+        "id": "DESD2",
+        "path": "simulator_uncertainty/Scopes/SOC Monitor DESD2/EnergyWh",
+        "expression": "E_init(2)",
+        "resolved_Wh": 0
+      },
+      {
+        "id": "DESD3",
+        "path": "simulator_uncertainty/Scopes/SOC Monitor DESD3/EnergyWh",
+        "expression": "E_init(3)",
+        "resolved_Wh": 100
+      },
+      {
+        "id": "DESD4",
+        "path": "simulator_uncertainty/Scopes/SOC Monitor DESD4/EnergyWh",
+        "expression": "E_init(4)",
+        "resolved_Wh": 800
+      }
+    ],
+    "schedulers": [
+      {
+        "id": "DESD1",
+        "path": "simulator_uncertainty/DESDAgent1/Intelligence/Chart",
+        "parameter_scope": "Parameter",
+        "resolved_Wh": 200
+      },
+      {
+        "id": "DESD2",
+        "path": "simulator_uncertainty/DESDAgent2/Intelligence/Chart",
+        "parameter_scope": "Parameter",
+        "resolved_Wh": 0
+      },
+      {
+        "id": "DESD3",
+        "path": "simulator_uncertainty/DESDAgent3/Intelligence/Chart",
+        "parameter_scope": "Parameter",
+        "resolved_Wh": 100
+      },
+      {
+        "id": "DESD4",
+        "path": "simulator_uncertainty/DESDAgent4/Intelligence/Chart",
+        "parameter_scope": "Parameter",
+        "resolved_Wh": 800
+      }
+    ]
+  },
+  "ready_start_sim_seconds": 1.1973600000000009E+6,
+  "measured_start_percent": [
+    1.6666666666666667,
+    0,
+    0.625,
+    8
+  ],
+  "measured_end_percent": [
+    0.072415771715729715,
+    0.0678392581172271,
+    0.046794554864957073,
+    0.12696539154502684
+  ],
+  "tolerance_percent": 1E-6
+}
