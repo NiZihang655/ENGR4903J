@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "scenario_id": "demo_day",
+  "horizon_hours": 24,
+  "initial": {},
+  "events": [
+    {"hour": 8, "object_type": "component", "object_id": "PV1", "property": "enabled", "value": false},
+    {"hour": 12, "object_type": "component", "object_id": "PV1", "property": "enabled", "value": true},
+    {"hour": 10, "object_type": "component", "object_id": "ResArea1", "property": "power_scale", "value": 0.5},
+    {"hour": 14, "object_type": "electrical_edge", "object_id": "E_PV2", "property": "closed", "value": false},
+    {"hour": 16, "object_type": "electrical_edge", "object_id": "E_PV2", "property": "closed", "value": true},
+    {"hour": 18, "object_type": "communication_edge", "object_id": "C01_02", "property": "closed", "value": false},
+    {"hour": 20, "object_type": "communication_edge", "object_id": "C01_02", "property": "closed", "value": true}
+  ]
+}

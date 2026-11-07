@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-28",
+  "fresh_native_job": "07adfccd6d3045d99c0df919205a7ca3",
+  "checks": 69,
+  "all_checks_passed": true,
+  "same_input_repeat_max_abs_differences": {
+    "DaySOCPercent_DESD1.csv": 0.0,
+    "DayPowerW_DESD1.csv": 0.0,
+    "DaySOCPercent_DESD2.csv": 0.0,
+    "DayPowerW_DESD2.csv": 0.0,
+    "DaySOCPercent_DESD3.csv": 0.0,
+    "DayPowerW_DESD3.csv": 0.0,
+    "DaySOCPercent_DESD4.csv": 0.0,
+    "DayPowerW_DESD4.csv": 0.0
+  },
+  "command_count": 203,
+  "total_wait_ms": 60000,
+  "native_main_path": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\SOC_Input_Controller.vi",
+  "native_panel_path": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\SOC_Day_Control_Panel.vi",
+  "native_status": "results",
+  "native_errors": {
+    "error out": [
+      false,
+      0,
+      ""
+    ],
+    "PV1 parse error": [
+      false,
+      0,
+      ""
+    ],
+    "Load parse error": [
+      false,
+      0,
+      ""
+    ],
+    "Current parse error": [
+      false,
+      0,
+      ""
+    ],
+    "Switch parse error": [
+      false,
+      0,
+      ""
+    ],
+    "All power parse error": [
+      false,
+      0,
+      ""
+    ]
+  },
+  "startup_probe_repeated_twice_preserved_command_pointer": true,
+  "software_tests": 50,
+  "hardware_played": false,
+  "exit_lifecycle_fully_fixed": false
+}

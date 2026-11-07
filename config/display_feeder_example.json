@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "scenario_id": "display_test",
+  "horizon_hours": 24,
+  "input_format": "table_v1",
+  "initial_table": [],
+  "event_table": [
+    [
+      "10:15",
+      "display_feeder",
+      "F106",
+      "capacity",
+      "{\"value\":0.5,\"reason\":\"受限演示\"}"
+    ],
+    [
+      "10:16",
+      "display_feeder",
+      "F106",
+      "fault",
+      "{\"value\":true,\"reason\":\"故障提示演示\"}"
+    ],
+    [
+      "10:17",
+      "display_feeder",
+      "F106",
+      "connected",
+      "{\"value\":false,\"reason\":\"隔离演示\"}"
+    ]
+  ]
+}

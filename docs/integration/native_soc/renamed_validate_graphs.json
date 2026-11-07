@@ -1,0 +1,22 @@
+[
+  {
+    "graph": "PV1 power (kW)",
+    "cleared": true
+  },
+  {
+    "graph": "ResArea1 power (kW)",
+    "cleared": true
+  },
+  {
+    "graph": "PV2 current magnitude (A)",
+    "cleared": true
+  },
+  {
+    "graph": "PV2 switch (0=open, 1=closed)",
+    "cleared": true
+  },
+  {
+    "graph": "All node power (kW, signed)",
+    "cleared": true
+  }
+]

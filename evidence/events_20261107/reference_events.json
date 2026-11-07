@@ -1,0 +1,3905 @@
+[
+  {
+    "line": 6,
+    "minute": 360,
+    "description": "Baseline - all nodes normal, both overhead powerlines energised",
+    "commands": [
+      {
+        "line": 7,
+        "bytes": [
+          101,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 8,
+        "bytes": [
+          102,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 9,
+        "bytes": [
+          103,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 10,
+        "bytes": [
+          104,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 11,
+        "bytes": [
+          105,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 12,
+        "bytes": [
+          106,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 13,
+        "bytes": [
+          107,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 14,
+        "bytes": [
+          108,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 15,
+        "bytes": [
+          109,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 16,
+        "bytes": [
+          110,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 17,
+        "bytes": [
+          111,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 18,
+        "bytes": [
+          112,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 19,
+        "bytes": [
+          113,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 20,
+        "bytes": [
+          114,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 21,
+        "bytes": [
+          115,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 22,
+        "bytes": [
+          51,
+          90,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 23,
+        "bytes": [
+          52,
+          90,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 24,
+        "bytes": [
+          53,
+          90,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 25,
+        "bytes": [
+          54,
+          90,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 26,
+        "bytes": [
+          91,
+          255,
+          63,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 27,
+        "bytes": [
+          81,
+          180,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 2406
+      }
+    ]
+  },
+  {
+    "line": 29,
+    "minute": 615,
+    "description": "Rain begins - PV2 output dips to 50 percent; feeder 114 warning",
+    "commands": [
+      {
+        "line": 30,
+        "bytes": [
+          105,
+          1,
+          32,
+          160,
+          35,
+          15
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 31,
+        "bytes": [
+          113,
+          1,
+          32,
+          160,
+          35,
+          15
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 32,
+        "bytes": [
+          114,
+          1,
+          32,
+          180,
+          35,
+          15
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 33,
+        "bytes": [
+          51,
+          90,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 34,
+        "bytes": [
+          53,
+          90,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 47
+      }
+    ]
+  },
+  {
+    "line": 36,
+    "minute": 620,
+    "description": "CoDEMS proactive rebalance - DESD1 and DESD3 standby ready",
+    "commands": [
+      {
+        "line": 37,
+        "bytes": [
+          112,
+          1,
+          32,
+          160,
+          35,
+          18
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 38,
+        "bytes": [
+          106,
+          1,
+          32,
+          160,
+          35,
+          18
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 39,
+        "bytes": [
+          114,
+          1,
+          32,
+          200,
+          35,
+          15
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 40,
+        "bytes": [
+          51,
+          88,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 41,
+        "bytes": [
+          53,
+          88,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 42,
+        "bytes": [
+          91,
+          255,
+          63,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 4906
+      }
+    ]
+  },
+  {
+    "line": 44,
+    "minute": 1140,
+    "description": "Evening stable - storm warning upgraded, both powerlines intact",
+    "commands": [
+      {
+        "line": 45,
+        "bytes": [
+          105,
+          1,
+          128,
+          120,
+          35,
+          35
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 46,
+        "bytes": [
+          113,
+          1,
+          128,
+          120,
+          35,
+          35
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 47,
+        "bytes": [
+          114,
+          1,
+          32,
+          150,
+          35,
+          30
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 48,
+        "bytes": [
+          115,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 49,
+        "bytes": [
+          91,
+          255,
+          63,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 7358
+      }
+    ]
+  },
+  {
+    "line": 51,
+    "minute": 1920,
+    "description": "Rainstorm intensifies - PV2 offline, east feeders 105 and 113 fault/dim",
+    "commands": [
+      {
+        "line": 52,
+        "bytes": [
+          105,
+          1,
+          0,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 53,
+        "bytes": [
+          113,
+          1,
+          0,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 54,
+        "bytes": [
+          91,
+          255,
+          61,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 47
+      }
+    ]
+  },
+  {
+    "line": 56,
+    "minute": 1925,
+    "description": "CoDEMS PV2-loss rebalance - Gen1/Gen2 60 percent, DESD1/DESD3 partial discharge",
+    "commands": [
+      {
+        "line": 57,
+        "bytes": [
+          109,
+          1,
+          128,
+          180,
+          35,
+          15
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 58,
+        "bytes": [
+          104,
+          1,
+          128,
+          180,
+          35,
+          15
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 59,
+        "bytes": [
+          112,
+          1,
+          128,
+          170,
+          35,
+          15
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 60,
+        "bytes": [
+          106,
+          1,
+          128,
+          170,
+          35,
+          15
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 61,
+        "bytes": [
+          51,
+          85,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 62,
+        "bytes": [
+          53,
+          82,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 63,
+        "bytes": [
+          91,
+          255,
+          61,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 47
+      }
+    ]
+  },
+  {
+    "line": 65,
+    "minute": 1930,
+    "description": "Redispatch - Gen1 and Gen2 active, all DESDs discharging",
+    "commands": [
+      {
+        "line": 66,
+        "bytes": [
+          109,
+          1,
+          128,
+          220,
+          35,
+          10
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 67,
+        "bytes": [
+          104,
+          1,
+          128,
+          220,
+          35,
+          10
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 68,
+        "bytes": [
+          112,
+          1,
+          128,
+          220,
+          35,
+          12
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 69,
+        "bytes": [
+          110,
+          1,
+          128,
+          220,
+          35,
+          12
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 70,
+        "bytes": [
+          106,
+          1,
+          128,
+          220,
+          35,
+          12
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 71,
+        "bytes": [
+          101,
+          1,
+          128,
+          220,
+          35,
+          12
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 72,
+        "bytes": [
+          51,
+          82,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 73,
+        "bytes": [
+          52,
+          85,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 74,
+        "bytes": [
+          53,
+          80,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 75,
+        "bytes": [
+          54,
+          83,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 76,
+        "bytes": [
+          91,
+          255,
+          61,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 3585
+      }
+    ]
+  },
+  {
+    "line": 78,
+    "minute": 2310,
+    "description": "Feeder 114 trips - central backbone fault, zones split",
+    "commands": [
+      {
+        "line": 79,
+        "bytes": [
+          114,
+          1,
+          0,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 80,
+        "bytes": [
+          91,
+          255,
+          61,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 1226
+      }
+    ]
+  },
+  {
+    "line": 82,
+    "minute": 2440,
+    "description": "Ground saturation near feeders 106 and 107 - warning, no underground fault yet",
+    "commands": [
+      {
+        "line": 83,
+        "bytes": [
+          106,
+          1,
+          32,
+          255,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 84,
+        "bytes": [
+          107,
+          1,
+          32,
+          255,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 85,
+        "bytes": [
+          51,
+          70,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 86,
+        "bytes": [
+          52,
+          74,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 87,
+        "bytes": [
+          53,
+          68,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 88,
+        "bytes": [
+          54,
+          72,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 89,
+        "bytes": [
+          114,
+          1,
+          0,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 3019
+      }
+    ]
+  },
+  {
+    "line": 91,
+    "minute": 2760,
+    "description": "Overnight - PV2 offline, feeder 114 faulted, DESDs low, flood risk critical",
+    "commands": [
+      {
+        "line": 92,
+        "bytes": [
+          105,
+          1,
+          0,
+          220,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 93,
+        "bytes": [
+          113,
+          1,
+          0,
+          220,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 94,
+        "bytes": [
+          114,
+          1,
+          0,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 95,
+        "bytes": [
+          106,
+          1,
+          32,
+          255,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 96,
+        "bytes": [
+          107,
+          1,
+          32,
+          255,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 97,
+        "bytes": [
+          109,
+          1,
+          128,
+          180,
+          35,
+          18
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 98,
+        "bytes": [
+          104,
+          1,
+          128,
+          180,
+          35,
+          18
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 99,
+        "bytes": [
+          51,
+          58,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 100,
+        "bytes": [
+          52,
+          62,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 101,
+        "bytes": [
+          53,
+          55,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 102,
+        "bytes": [
+          54,
+          60,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 103,
+        "bytes": [
+          91,
+          255,
+          61,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 6887
+      }
+    ]
+  },
+  {
+    "line": 105,
+    "minute": 3490,
+    "description": "PV1 offline - both PV arrays offline",
+    "commands": [
+      {
+        "line": 106,
+        "bytes": [
+          110,
+          1,
+          0,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 107,
+        "bytes": [
+          111,
+          1,
+          0,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 108,
+        "bytes": [
+          105,
+          1,
+          0,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 109,
+        "bytes": [
+          113,
+          1,
+          0,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 110,
+        "bytes": [
+          91,
+          255,
+          60,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 47
+      }
+    ]
+  },
+  {
+    "line": 112,
+    "minute": 3495,
+    "description": "CoDEMS generation rebalance without PV - gens to 100 percent, DESDs stronger discharge, WT available",
+    "commands": [
+      {
+        "line": 113,
+        "bytes": [
+          109,
+          1,
+          128,
+          255,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 114,
+        "bytes": [
+          104,
+          1,
+          128,
+          255,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 115,
+        "bytes": [
+          112,
+          1,
+          128,
+          230,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 116,
+        "bytes": [
+          110,
+          1,
+          128,
+          230,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 117,
+        "bytes": [
+          106,
+          1,
+          128,
+          230,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 118,
+        "bytes": [
+          101,
+          1,
+          128,
+          230,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 119,
+        "bytes": [
+          103,
+          1,
+          128,
+          220,
+          35,
+          12
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 120,
+        "bytes": [
+          102,
+          1,
+          128,
+          180,
+          35,
+          18
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 121,
+        "bytes": [
+          51,
+          50,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 122,
+        "bytes": [
+          52,
+          55,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 123,
+        "bytes": [
+          53,
+          48,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 124,
+        "bytes": [
+          54,
+          52,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 125,
+        "bytes": [
+          81,
+          220,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 126,
+        "bytes": [
+          91,
+          255,
+          60,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 47
+      }
+    ]
+  },
+  {
+    "line": 128,
+    "minute": 3500,
+    "description": "Redispatch - Gen1/Gen2 full rated output, all DESDs maximum discharge",
+    "commands": [
+      {
+        "line": 129,
+        "bytes": [
+          109,
+          1,
+          128,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 130,
+        "bytes": [
+          104,
+          1,
+          128,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 131,
+        "bytes": [
+          112,
+          1,
+          128,
+          255,
+          35,
+          6
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 132,
+        "bytes": [
+          110,
+          1,
+          128,
+          255,
+          35,
+          6
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 133,
+        "bytes": [
+          106,
+          1,
+          128,
+          255,
+          35,
+          6
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 134,
+        "bytes": [
+          101,
+          1,
+          128,
+          255,
+          35,
+          6
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 135,
+        "bytes": [
+          51,
+          45,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 136,
+        "bytes": [
+          52,
+          50,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 137,
+        "bytes": [
+          53,
+          44,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 138,
+        "bytes": [
+          54,
+          48,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 139,
+        "bytes": [
+          81,
+          220,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 140,
+        "bytes": [
+          91,
+          255,
+          60,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 566
+      }
+    ]
+  },
+  {
+    "line": 142,
+    "minute": 3560,
+    "description": "Feeder 115 trips while 114 remains down - island mode",
+    "commands": [
+      {
+        "line": 143,
+        "bytes": [
+          115,
+          1,
+          0,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 144,
+        "bytes": [
+          114,
+          1,
+          0,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 145,
+        "bytes": [
+          91,
+          255,
+          44,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 19
+      }
+    ]
+  },
+  {
+    "line": 147,
+    "minute": 3562,
+    "description": "CoDEMS emergency dual-island survival - utility and backbone removed",
+    "commands": [
+      {
+        "line": 148,
+        "bytes": [
+          115,
+          1,
+          0,
+          255,
+          35,
+          3
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 149,
+        "bytes": [
+          114,
+          1,
+          0,
+          255,
+          35,
+          3
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 150,
+        "bytes": [
+          109,
+          1,
+          128,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 151,
+        "bytes": [
+          104,
+          1,
+          128,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 152,
+        "bytes": [
+          101,
+          1,
+          128,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 153,
+        "bytes": [
+          112,
+          1,
+          128,
+          240,
+          35,
+          6
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 154,
+        "bytes": [
+          110,
+          1,
+          128,
+          240,
+          35,
+          6
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 155,
+        "bytes": [
+          91,
+          255,
+          44,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 28
+      }
+    ]
+  },
+  {
+    "line": 157,
+    "minute": 3565,
+    "description": "Redispatch - Communication Center shed, dual-island mode active",
+    "commands": [
+      {
+        "line": 158,
+        "bytes": [
+          104,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 159,
+        "bytes": [
+          105,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 160,
+        "bytes": [
+          109,
+          1,
+          128,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 161,
+        "bytes": [
+          101,
+          1,
+          128,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 162,
+        "bytes": [
+          102,
+          1,
+          128,
+          220,
+          35,
+          10
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 163,
+        "bytes": [
+          103,
+          1,
+          128,
+          220,
+          35,
+          10
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 164,
+        "bytes": [
+          51,
+          40,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 165,
+        "bytes": [
+          52,
+          45,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 166,
+        "bytes": [
+          54,
+          42,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 167,
+        "bytes": [
+          91,
+          255,
+          12,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 519
+      }
+    ]
+  },
+  {
+    "line": 169,
+    "minute": 3620,
+    "description": "Feeders 106 and 107 shorted - DESD3 isolated, south island further stressed",
+    "commands": [
+      {
+        "line": 170,
+        "bytes": [
+          106,
+          1,
+          0,
+          255,
+          35,
+          3
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 171,
+        "bytes": [
+          107,
+          1,
+          0,
+          255,
+          35,
+          3
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 172,
+        "bytes": [
+          53,
+          0,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 173,
+        "bytes": [
+          91,
+          251,
+          12,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 47
+      }
+    ]
+  },
+  {
+    "line": 175,
+    "minute": 3625,
+    "description": "CoDEMS south island fault reroute - 106 and 107 removed, Hospital protected through 109",
+    "commands": [
+      {
+        "line": 176,
+        "bytes": [
+          106,
+          1,
+          0,
+          255,
+          35,
+          3
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 177,
+        "bytes": [
+          107,
+          1,
+          0,
+          255,
+          35,
+          3
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 178,
+        "bytes": [
+          109,
+          1,
+          128,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 179,
+        "bytes": [
+          101,
+          1,
+          128,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 180,
+        "bytes": [
+          54,
+          38,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 181,
+        "bytes": [
+          51,
+          35,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 182,
+        "bytes": [
+          52,
+          38,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 183,
+        "bytes": [
+          53,
+          0,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 184,
+        "bytes": [
+          91,
+          251,
+          12,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 47
+      }
+    ]
+  },
+  {
+    "line": 186,
+    "minute": 3630,
+    "description": "Redispatch - DESD3 isolated, 106/107 extinguished, Hospital via feeder 109",
+    "commands": [
+      {
+        "line": 187,
+        "bytes": [
+          106,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 188,
+        "bytes": [
+          107,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 189,
+        "bytes": [
+          109,
+          1,
+          128,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 190,
+        "bytes": [
+          101,
+          1,
+          128,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 191,
+        "bytes": [
+          51,
+          35,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 192,
+        "bytes": [
+          52,
+          35,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 193,
+        "bytes": [
+          53,
+          0,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 194,
+        "bytes": [
+          54,
+          35,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 195,
+        "bytes": [
+          91,
+          251,
+          12,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 1509
+      }
+    ]
+  },
+  {
+    "line": 197,
+    "minute": 3790,
+    "description": "Feeder 115 repaired - Main Grid restored, island mode ends; 114/106/107 still faulted",
+    "commands": [
+      {
+        "line": 198,
+        "bytes": [
+          115,
+          1,
+          128,
+          220,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 199,
+        "bytes": [
+          114,
+          1,
+          0,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 200,
+        "bytes": [
+          106,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 201,
+        "bytes": [
+          107,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 202,
+        "bytes": [
+          104,
+          1,
+          128,
+          190,
+          35,
+          15
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 203,
+        "bytes": [
+          109,
+          1,
+          128,
+          190,
+          35,
+          15
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 204,
+        "bytes": [
+          91,
+          251,
+          60,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 47
+      }
+    ]
+  },
+  {
+    "line": 206,
+    "minute": 3795,
+    "description": "CoDEMS post-reconnection - grid import, gens down to 70 percent, available DESDs recharge, DESD3 isolated",
+    "commands": [
+      {
+        "line": 207,
+        "bytes": [
+          115,
+          1,
+          128,
+          220,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 208,
+        "bytes": [
+          104,
+          1,
+          128,
+          180,
+          35,
+          18
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 209,
+        "bytes": [
+          109,
+          1,
+          128,
+          180,
+          35,
+          18
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 210,
+        "bytes": [
+          101,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 211,
+        "bytes": [
+          110,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 212,
+        "bytes": [
+          112,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 213,
+        "bytes": [
+          114,
+          1,
+          0,
+          255,
+          35,
+          5
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 214,
+        "bytes": [
+          106,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 215,
+        "bytes": [
+          107,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 216,
+        "bytes": [
+          51,
+          38,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 217,
+        "bytes": [
+          52,
+          42,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 218,
+        "bytes": [
+          53,
+          0,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 219,
+        "bytes": [
+          54,
+          35,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 220,
+        "bytes": [
+          91,
+          251,
+          60,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 4943
+      }
+    ]
+  },
+  {
+    "line": 222,
+    "minute": 4319,
+    "description": "End of Day 3 - feeder 115 stable; 114, 106, 107 remain faulted overnight",
+    "commands": [
+      {
+        "line": 223,
+        "bytes": [
+          115,
+          1,
+          128,
+          200,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 224,
+        "bytes": [
+          114,
+          1,
+          0,
+          220,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 225,
+        "bytes": [
+          106,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 226,
+        "bytes": [
+          107,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 227,
+        "bytes": [
+          104,
+          1,
+          128,
+          160,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 228,
+        "bytes": [
+          109,
+          1,
+          128,
+          160,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 229,
+        "bytes": [
+          51,
+          38,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 230,
+        "bytes": [
+          52,
+          42,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 231,
+        "bytes": [
+          53,
+          0,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 232,
+        "bytes": [
+          54,
+          35,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 233,
+        "bytes": [
+          91,
+          251,
+          60,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 3972
+      }
+    ]
+  },
+  {
+    "line": 235,
+    "minute": 4740,
+    "description": "Skies clearing - PV1 recovering, PV2 partial; 115 stable; 114 crew en route",
+    "commands": [
+      {
+        "line": 236,
+        "bytes": [
+          110,
+          1,
+          128,
+          150,
+          35,
+          30
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 237,
+        "bytes": [
+          111,
+          1,
+          128,
+          150,
+          35,
+          30
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 238,
+        "bytes": [
+          113,
+          1,
+          128,
+          100,
+          35,
+          35
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 239,
+        "bytes": [
+          105,
+          1,
+          128,
+          100,
+          35,
+          35
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 240,
+        "bytes": [
+          115,
+          1,
+          128,
+          220,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 241,
+        "bytes": [
+          114,
+          1,
+          0,
+          220,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 242,
+        "bytes": [
+          106,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 243,
+        "bytes": [
+          107,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 244,
+        "bytes": [
+          91,
+          251,
+          63,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 1981
+      }
+    ]
+  },
+  {
+    "line": 246,
+    "minute": 4950,
+    "description": "Feeders 114 and 107 repaired - zones reunified; 106 still isolated",
+    "commands": [
+      {
+        "line": 247,
+        "bytes": [
+          114,
+          1,
+          128,
+          220,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 248,
+        "bytes": [
+          107,
+          1,
+          128,
+          220,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 249,
+        "bytes": [
+          106,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 250,
+        "bytes": [
+          53,
+          0,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 251,
+        "bytes": [
+          91,
+          251,
+          63,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 47
+      }
+    ]
+  },
+  {
+    "line": 253,
+    "minute": 4955,
+    "description": "CoDEMS reunified-network optimisation - Gen1/Gen2 at 40 percent, DESD1/2/4 charging",
+    "commands": [
+      {
+        "line": 254,
+        "bytes": [
+          109,
+          1,
+          128,
+          140,
+          35,
+          30
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 255,
+        "bytes": [
+          104,
+          1,
+          128,
+          140,
+          35,
+          30
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 256,
+        "bytes": [
+          111,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 257,
+        "bytes": [
+          110,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 258,
+        "bytes": [
+          112,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 259,
+        "bytes": [
+          101,
+          1,
+          128,
+          180,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 260,
+        "bytes": [
+          114,
+          1,
+          128,
+          220,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 261,
+        "bytes": [
+          107,
+          1,
+          128,
+          220,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 262,
+        "bytes": [
+          106,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 263,
+        "bytes": [
+          51,
+          48,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 264,
+        "bytes": [
+          52,
+          52,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 265,
+        "bytes": [
+          53,
+          0,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 266,
+        "bytes": [
+          54,
+          45,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 267,
+        "bytes": [
+          91,
+          251,
+          63,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 94
+      }
+    ]
+  },
+  {
+    "line": 269,
+    "minute": 4965,
+    "description": "Redispatch - diesel stand-down, DESD1/DESD2/DESD4 recharge; feeder106 still isolated",
+    "commands": [
+      {
+        "line": 270,
+        "bytes": [
+          109,
+          1,
+          128,
+          100,
+          35,
+          40
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 271,
+        "bytes": [
+          104,
+          1,
+          128,
+          100,
+          35,
+          40
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 272,
+        "bytes": [
+          112,
+          1,
+          128,
+          200,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 273,
+        "bytes": [
+          110,
+          1,
+          128,
+          200,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 274,
+        "bytes": [
+          101,
+          1,
+          128,
+          200,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 275,
+        "bytes": [
+          106,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 276,
+        "bytes": [
+          51,
+          55,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 277,
+        "bytes": [
+          52,
+          58,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 278,
+        "bytes": [
+          53,
+          0,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 279,
+        "bytes": [
+          54,
+          52,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 280,
+        "bytes": [
+          91,
+          251,
+          63,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 1557
+      }
+    ]
+  },
+  {
+    "line": 282,
+    "minute": 5130,
+    "description": "Feeder106 crew on site - underground cable repair underway",
+    "commands": [
+      {
+        "line": 283,
+        "bytes": [
+          106,
+          1,
+          32,
+          220,
+          35,
+          10
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 284,
+        "bytes": [
+          53,
+          0,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 285,
+        "bytes": [
+          114,
+          1,
+          128,
+          200,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 286,
+        "bytes": [
+          107,
+          1,
+          128,
+          200,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 287,
+        "bytes": [
+          91,
+          251,
+          63,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 3679
+      }
+    ]
+  },
+  {
+    "line": 289,
+    "minute": 5520,
+    "description": "Evening stable - DESD1 at 65 percent, DESD3 isolated overnight",
+    "commands": [
+      {
+        "line": 290,
+        "bytes": [
+          106,
+          1,
+          0,
+          220,
+          35,
+          8
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 291,
+        "bytes": [
+          115,
+          1,
+          128,
+          200,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 292,
+        "bytes": [
+          114,
+          1,
+          128,
+          200,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 293,
+        "bytes": [
+          107,
+          1,
+          128,
+          200,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 294,
+        "bytes": [
+          109,
+          1,
+          128,
+          100,
+          35,
+          40
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 295,
+        "bytes": [
+          104,
+          1,
+          128,
+          100,
+          35,
+          40
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 296,
+        "bytes": [
+          51,
+          65,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 297,
+        "bytes": [
+          52,
+          68,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 298,
+        "bytes": [
+          53,
+          0,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 299,
+        "bytes": [
+          54,
+          62,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 300,
+        "bytes": [
+          91,
+          251,
+          63,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 7358
+      }
+    ]
+  },
+  {
+    "line": 302,
+    "minute": 6300,
+    "description": "Feeder106 repair complete - DESD3 reconnected, south ring restored",
+    "commands": [
+      {
+        "line": 303,
+        "bytes": [
+          106,
+          1,
+          128,
+          220,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 304,
+        "bytes": [
+          53,
+          45,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 305,
+        "bytes": [
+          107,
+          1,
+          128,
+          220,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 306,
+        "bytes": [
+          114,
+          1,
+          128,
+          220,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 307,
+        "bytes": [
+          115,
+          1,
+          128,
+          220,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 308,
+        "bytes": [
+          91,
+          255,
+          63,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 1132
+      }
+    ]
+  },
+  {
+    "line": 310,
+    "minute": 6420,
+    "description": "PV1 and PV2 fully recovered; WT full rated output",
+    "commands": [
+      {
+        "line": 311,
+        "bytes": [
+          110,
+          1,
+          128,
+          230,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 312,
+        "bytes": [
+          111,
+          1,
+          128,
+          230,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 313,
+        "bytes": [
+          113,
+          1,
+          128,
+          230,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 314,
+        "bytes": [
+          105,
+          1,
+          128,
+          230,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 315,
+        "bytes": [
+          103,
+          1,
+          128,
+          230,
+          35,
+          18
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 316,
+        "bytes": [
+          81,
+          255,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 317,
+        "bytes": [
+          91,
+          255,
+          63,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 566
+      }
+    ]
+  },
+  {
+    "line": 319,
+    "minute": 6480,
+    "description": "Final CoDEMS steady-state - grid, PV, wind cover demand; gens standby; all DESDs charge",
+    "commands": [
+      {
+        "line": 320,
+        "bytes": [
+          109,
+          1,
+          128,
+          80,
+          35,
+          45
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 321,
+        "bytes": [
+          104,
+          1,
+          128,
+          80,
+          35,
+          45
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 322,
+        "bytes": [
+          101,
+          1,
+          128,
+          220,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 323,
+        "bytes": [
+          106,
+          1,
+          128,
+          220,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 324,
+        "bytes": [
+          110,
+          1,
+          128,
+          220,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 325,
+        "bytes": [
+          112,
+          1,
+          128,
+          220,
+          35,
+          25
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 326,
+        "bytes": [
+          51,
+          72,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 327,
+        "bytes": [
+          52,
+          72,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 328,
+        "bytes": [
+          53,
+          65,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 329,
+        "bytes": [
+          54,
+          70,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 330,
+        "bytes": [
+          91,
+          255,
+          63,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 94
+      }
+    ]
+  },
+  {
+    "line": 332,
+    "minute": 6490,
+    "description": "Final redispatch - normal operation resumed; all feeders full normal flow",
+    "commands": [
+      {
+        "line": 333,
+        "bytes": [
+          101,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 334,
+        "bytes": [
+          102,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 335,
+        "bytes": [
+          103,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 336,
+        "bytes": [
+          104,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 337,
+        "bytes": [
+          105,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 338,
+        "bytes": [
+          106,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 339,
+        "bytes": [
+          107,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 340,
+        "bytes": [
+          108,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 341,
+        "bytes": [
+          109,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 342,
+        "bytes": [
+          110,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 343,
+        "bytes": [
+          111,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 344,
+        "bytes": [
+          112,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 345,
+        "bytes": [
+          113,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 346,
+        "bytes": [
+          114,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 347,
+        "bytes": [
+          115,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 348,
+        "bytes": [
+          51,
+          80,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 349,
+        "bytes": [
+          52,
+          78,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 350,
+        "bytes": [
+          53,
+          75,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 351,
+        "bytes": [
+          54,
+          80,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 352,
+        "bytes": [
+          81,
+          255,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 353,
+        "bytes": [
+          91,
+          255,
+          63,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 2173
+      }
+    ]
+  },
+  {
+    "line": 355,
+    "minute": 6720,
+    "description": "Demonstration complete - all feeders lit, all 14 nodes operational, Hospital never lost power",
+    "commands": [
+      {
+        "line": 356,
+        "bytes": [
+          101,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 357,
+        "bytes": [
+          102,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 358,
+        "bytes": [
+          103,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 359,
+        "bytes": [
+          104,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 360,
+        "bytes": [
+          105,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 361,
+        "bytes": [
+          106,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 362,
+        "bytes": [
+          107,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 363,
+        "bytes": [
+          108,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 364,
+        "bytes": [
+          109,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 365,
+        "bytes": [
+          110,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 366,
+        "bytes": [
+          111,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 367,
+        "bytes": [
+          112,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 368,
+        "bytes": [
+          113,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 369,
+        "bytes": [
+          114,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 370,
+        "bytes": [
+          115,
+          1,
+          128,
+          255,
+          35,
+          20
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 371,
+        "bytes": [
+          51,
+          85,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 372,
+        "bytes": [
+          52,
+          82,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 373,
+        "bytes": [
+          53,
+          80,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 374,
+        "bytes": [
+          54,
+          84,
+          255,
+          255,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 375,
+        "bytes": [
+          81,
+          255,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      },
+      {
+        "line": 376,
+        "bytes": [
+          91,
+          255,
+          63,
+          0,
+          0,
+          0
+        ],
+        "wait_ms": 0
+      }
+    ]
+  }
+]

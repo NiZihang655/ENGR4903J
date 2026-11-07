@@ -1,0 +1,1 @@
+﻿test_id,job_id,TXT_sha256,device_id,target_IP,simulation_time,expected_play_ms,actual_send_time,actual_reply_time,actual_action_time,expected_parameters,observed,pass_fail_未测,evidence_file,issue,retry

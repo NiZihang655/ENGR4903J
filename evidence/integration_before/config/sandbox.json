@@ -1,0 +1,257 @@
+{
+  "io_device": {
+    "device_id": "91"
+  },
+  "nodes": {
+    "PV1": {
+      "agent_name": "PVAgent1",
+      "type": "PV",
+      "io_bit": 4,
+      "power_signal": "Power_PV1",
+      "current_signal": "IScopeFrom_PV1",
+      "rated_w": 2300
+    },
+    "PV2": {
+      "agent_name": "PVAgent2",
+      "type": "PV",
+      "io_bit": 5,
+      "power_signal": "Power_PV2",
+      "current_signal": "IScopeFrom_PV2",
+      "rated_w": 3000
+    },
+    "WT1": {
+      "agent_name": "WTAgent1",
+      "type": "WT",
+      "io_bit": 12,
+      "device_id": "81",
+      "rated_wind_speed_ms": 12,
+      "power_signal": "Power_WT1",
+      "current_signal": "IScopeFrom_WT1",
+      "rated_w": 1050
+    },
+    "Gen1": {
+      "agent_name": "GenAgent1",
+      "type": "Gen",
+      "io_bit": 6,
+      "power_signal": "Power_Gen1",
+      "current_signal": "IScopeFrom_Gen1",
+      "rated_w": 4000
+    },
+    "Gen2": {
+      "agent_name": "GenAgent2",
+      "type": "Gen",
+      "io_bit": 7,
+      "power_signal": "Power_Gen2",
+      "current_signal": "IScopeFrom_Gen2",
+      "rated_w": 6000
+    },
+    "DESD1": {
+      "agent_name": "DESDAgent1",
+      "type": "DESD",
+      "io_bit": 8,
+      "device_id": "SCREEN51",
+      "power_signal": "Power_DESD1",
+      "soc_signal": "SOCMonitorDESD1",
+      "voltage_signal": "VScopeFrom_DESD1",
+      "current_signal": "IScopeFrom_DESD1",
+      "rated_w": 3000,
+      "capacity_wh": 12000
+    },
+    "DESD2": {
+      "agent_name": "DESDAgent2",
+      "type": "DESD",
+      "io_bit": 9,
+      "device_id": "SCREEN52",
+      "power_signal": "Power_DESD2",
+      "soc_signal": "SOCMonitorDESD2",
+      "voltage_signal": "VScopeFrom_DESD2",
+      "current_signal": "IScopeFrom_DESD2",
+      "rated_w": 1800,
+      "capacity_wh": 9000
+    },
+    "DESD3": {
+      "agent_name": "DESDAgent3",
+      "type": "DESD",
+      "io_bit": 10,
+      "device_id": "SCREEN53",
+      "power_signal": "Power_DESD3",
+      "soc_signal": "SOCMonitorDESD3",
+      "voltage_signal": "VScopeFrom_DESD3",
+      "current_signal": "IScopeFrom_DESD3",
+      "rated_w": 4000,
+      "capacity_wh": 16000
+    },
+    "DESD4": {
+      "agent_name": "DESDAgent4",
+      "type": "DESD",
+      "io_bit": 11,
+      "device_id": "SCREEN54",
+      "power_signal": "Power_DESD4",
+      "soc_signal": "SOCMonitorDESD4",
+      "voltage_signal": "VScopeFrom_DESD4",
+      "current_signal": "IScopeFrom_DESD4",
+      "rated_w": 2000,
+      "capacity_wh": 10000
+    },
+    "Hospital": {
+      "agent_name": "LoadAgent2",
+      "type": "Load",
+      "priority": "P1",
+      "io_bit": 0,
+      "power_signal": "Power_Load2",
+      "current_signal": "IScopeFrom_Load2",
+      "rated_w": 525
+    },
+    "CommCenter": {
+      "agent_name": "LoadAgent4",
+      "type": "Load",
+      "priority": "P2",
+      "io_bit": 1,
+      "colocated_with_feeder_node": "Gen2",
+      "power_signal": "Power_Load4",
+      "current_signal": "IScopeFrom_Load4",
+      "rated_w": 8000
+    },
+    "ResArea1": {
+      "agent_name": "LoadAgent1",
+      "type": "Load",
+      "priority": "P3",
+      "io_bit": 2,
+      "power_signal": "Power_Load1",
+      "current_signal": "IScopeFrom_Load1",
+      "rated_w": 180
+    },
+    "ResArea2": {
+      "agent_name": "LoadAgent3",
+      "type": "Load",
+      "priority": "P4",
+      "io_bit": 3,
+      "power_signal": "Power_Load3",
+      "current_signal": "IScopeFrom_Load3",
+      "rated_w": 1300
+    },
+    "GRID": {
+      "agent_name": null,
+      "type": "Grid",
+      "io_bit": 13,
+      "rated_w": 20000
+    }
+  },
+  "feeders": {
+    "101": {
+      "device_id": "101",
+      "from": "DESD4",
+      "to": "ResArea2",
+      "led_length_max": 100,
+      "rated_w": 8000
+    },
+    "102": {
+      "device_id": "102",
+      "from": "ResArea2",
+      "to": "WT1",
+      "led_length_max": 100,
+      "rated_w": 8000
+    },
+    "103": {
+      "device_id": "103",
+      "from": "WT1",
+      "to": "DESD3",
+      "led_length_max": 100,
+      "rated_w": 4000
+    },
+    "104": {
+      "device_id": "104",
+      "from": "Gen2",
+      "to": "Gen1",
+      "led_length_max": 100,
+      "rated_w": 6000
+    },
+    "105": {
+      "device_id": "105",
+      "from": "PV2",
+      "to": "Gen2",
+      "led_length_max": 100,
+      "rated_w": 6000
+    },
+    "106": {
+      "device_id": "106",
+      "from": "DESD3",
+      "to": "Gen2",
+      "led_length_max": 100,
+      "rated_w": 6000
+    },
+    "107": {
+      "device_id": "107",
+      "from": "Hospital",
+      "to": "DESD3",
+      "led_length_max": 100,
+      "rated_w": 4000
+    },
+    "108": {
+      "device_id": "108",
+      "from": "DESD2",
+      "to": "Gen1",
+      "led_length_max": 100,
+      "rated_w": 4000
+    },
+    "109": {
+      "device_id": "109",
+      "from": "Gen1",
+      "to": "Hospital",
+      "led_length_max": 100,
+      "rated_w": 4000
+    },
+    "110": {
+      "device_id": "110",
+      "from": "DESD2",
+      "to": "PV1",
+      "led_length_max": 100,
+      "rated_w": 2300
+    },
+    "111": {
+      "device_id": "111",
+      "from": "PV1",
+      "to": "DESD1",
+      "led_length_max": 100,
+      "rated_w": 3000
+    },
+    "112": {
+      "device_id": "112",
+      "from": "DESD1",
+      "to": "ResArea1",
+      "led_length_max": 100,
+      "rated_w": 8000
+    },
+    "113": {
+      "device_id": "113",
+      "from": "ResArea1",
+      "to": "PV2",
+      "led_length_max": 100,
+      "rated_w": 8000
+    },
+    "114": {
+      "device_id": "114",
+      "from": "ResArea1",
+      "to": "Hospital",
+      "led_length_max": 150,
+      "role": "backbone",
+      "rated_w": 15000
+    },
+    "115": {
+      "device_id": "115",
+      "from": "GRID",
+      "to": "ResArea1",
+      "led_length_max": 150,
+      "role": "main_grid_tie",
+      "rated_w": 20000
+    }
+  },
+  "schema": "sandbox_mapping_v1",
+  "mapping_profile": "report16_v1",
+  "direction_forward": 0,
+  "notes": [
+    "Report page16 names; W, Wh, SOC percent.",
+    "Feeder flows are visual proxies, not measured branch flows.",
+    "Direction 0 forward follows operation manual page2; hardware calibration pending."
+  ]
+}

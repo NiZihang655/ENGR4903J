@@ -1,0 +1,18 @@
+{
+  "test": "actual native SendUDP copied VI, explicitly configured localhost",
+  "target": "127.0.0.1:18008",
+  "raw_hex": "aa 01 01 0b 16 21 2c 37 bb",
+  "bytes": [
+    170,
+    1,
+    1,
+    11,
+    22,
+    33,
+    44,
+    55,
+    187
+  ],
+  "length": 9,
+  "hardware_sent": false
+}

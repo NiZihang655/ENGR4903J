@@ -1,0 +1,115 @@
+<VI syntaxVersion=12 LVversion=26008000 revision=4 name="SendUDP.vi" encoding="UTF-8">
+<TITLE><NO_TITLE name="SendUDP.vi"></TITLE>
+<HELP_PATH></HELP_PATH>
+<HELP_TAG></HELP_TAG>
+<RTM_PATH type="default"></RTM_PATH>
+<DESC></DESC>
+<CONTENT>
+	<GROUPER>
+		<PARTS>
+		</PARTS></GROUPER>
+	<CONTROL ID=80 type="Numeric" name="Arg3">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>Arg3</STEXT></LABEL></PART>
+		</PARTS>
+	</CONTROL>
+	<CONTROL ID=80 type="Numeric" name="Arg4">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>Arg4</STEXT></LABEL></PART>
+		</PARTS>
+	</CONTROL>
+	<CONTROL ID=80 type="Numeric" name="Arg5">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>Arg5</STEXT></LABEL></PART>
+		</PARTS>
+	</CONTROL>
+	<CONTROL ID=80 type="Numeric" name="Arg6">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>Arg6</STEXT></LABEL></PART>
+		</PARTS>
+	</CONTROL>
+	<CONTROL ID=80 type="Numeric" name="Arg7">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>Arg7</STEXT></LABEL></PART>
+		</PARTS>
+	</CONTROL>
+	<CONTROL ID=81 type="String" name="IP">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>IP</STEXT></LABEL></PART>
+		</PARTS>
+		<DEFAULT><SAME_AS_LABEL></DEFAULT>
+	</CONTROL>
+	<CONTROL ID=80 type="Numeric" name="Port">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>Port</STEXT></LABEL></PART>
+		</PARTS>
+	</CONTROL>
+</CONTENT>
+<BDCONTENT>
+	<CONTROL ID=80 type="Numeric Constant" >
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+		</PARTS>
+	</CONTROL>
+	<CONTROL ID=80 type="Numeric Constant" >
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+		</PARTS>
+	</CONTROL>
+	<CONTROL ID=80 type="Numeric Constant" >
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+		</PARTS>
+	</CONTROL>
+	<CONTROL ID=80 type="Numeric Constant" >
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+		</PARTS>
+	</CONTROL>
+	<NODE ID=58 type="Build Array">
+		<DESC></DESC>
+	</NODE>
+	<NODE ID=47 type="Function" primID=20243855 primName="Byte Array To String">
+		<DESC></DESC>
+	</NODE>
+	<CONTROL ID=80 type="Numeric Constant" name="timeout ms (25000)">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+		</PARTS>
+	</CONTROL>
+	<NODE ID=47 type="Function" primID=50495354 primName="String To IP">
+		<DESC></DESC>
+	</NODE>
+	<NODE ID=47 type="Function" primID=43504455 primName="UDP Close">
+		<DESC></DESC>
+	</NODE>
+	<NODE ID=47 type="Function" primID=57504455 primName="UDP Write">
+		<DESC></DESC>
+	</NODE>
+	<NODE ID=47 type="Function" primID=4F504455 primName="UDP Open">
+		<DESC></DESC>
+	</NODE>
+</BDCONTENT>
+</VI>
+
+

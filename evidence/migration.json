@@ -1,0 +1,8 @@
+{
+  "path": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v5_sandbox_preflight\\migration test space",
+  "returncode": 0,
+  "stdout": "Integrity OK. No network packets sent. Read docs/现场手册.md before field operation.\n",
+  "stderr": "",
+  "native_migration_tested": false,
+  "scope": "Python verifier, parser and relative playback dependencies; native VI relocation not tested"
+}

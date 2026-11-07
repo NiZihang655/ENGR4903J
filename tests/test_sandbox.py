@@ -1,0 +1,91 @@
+"""Synthetic protocol fixtures only; these tests are NOT physical-run evidence."""
+import csv
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from scenario import compile_scenario,load_scenario,write_json
+from day_results import ALL_POWER_NODES
+from sandbox import export_commands,read_commands,_parameters
+from project_config import ROOT
+
+
+class SandboxTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory(dir=ROOT/'runs');self.folder=Path(self.temp.name)
+        self.compiled=compile_scenario(load_scenario(ROOT/'scenarios/demo_day.json'))
+        # Explicitly synthetic SOC receipt: protocol fixture, not model evidence.
+        fixture_soc=self.compiled['storage_initialization']
+        write_json(self.folder/'initial_soc_verification.json',dict(
+            scenario_sha256=self.compiled['scenario_sha256'],requested=fixture_soc,
+            actual_model_receipt=dict(actual_E_init_Wh=fixture_soc['E_init_Wh']),
+            measured_start_percent=fixture_soc['soc_percent'],measured_end_percent=fixture_soc['soc_percent'],synthetic_fixture=True))
+        write_json(self.folder/'compiled.json',self.compiled)
+        write_json(self.folder/'run_result.json',dict(status='completed',mapping_profile='report16_v1',
+            simulation_executed=True,timed_events_executed=True,scenario_sha256=self.compiled['scenario_sha256'],
+            effective_day_seconds=86400,ready_start_sim_seconds=120000,
+            checks=[dict(name='SYNTHETIC_PROTOCOL_FIXTURE_ONLY',passed=True)]))
+        write_json(self.folder/'model_build.json',dict(all_power_nodes=list(ALL_POWER_NODES)))
+        names=[*(f'DayPowerW_{n}' for n in ALL_POWER_NODES),
+               'DayTargetPower_PV1','DayTargetPower_ResArea1','DayCurrentA_PV2','DaySwitch_PV2',
+               *(f'DaySOCPercent_DESD{i}' for i in range(1,5)),
+               *(f'DayVoltageV_DESD{i}' for i in range(1,5))]
+        for name in names:
+            value=50 if 'SOCPercent' in name else 500 if 'Voltage' in name else 1 if 'Switch' in name else 100
+            with (self.folder/(name+'.csv')).open('w',newline='') as f:
+                csv.writer(f).writerows((120000+t,t,value) for t in range(0,86401,60))
+        # Keep each test's latest pointer inside its own disposable version directory.
+        self.root_patch=patch('sandbox.ROOT',self.folder);self.root_patch.start()
+        (self.folder/'runs').mkdir();(self.folder/'config').mkdir()
+        (self.folder/'config/sandbox.json').write_bytes((ROOT/'config/sandbox.json').read_bytes())
+
+    def tearDown(self):
+        self.root_patch.stop();self.temp.cleanup()
+
+    def test_time_compression_sends_event_at_exact_proportional_boundary(self):
+        manifest=export_commands(self.folder,demo_ms=60000)
+        rows=read_commands(self.folder/'commands.txt')
+        self.assertEqual(sum(r[-1] for r in rows),60000)
+        self.assertEqual(len({r[0] for r in rows}),21)
+        elapsed=0;off_times=[]
+        for row in rows:
+            if row[0]==91 and not row[1] & (1<<4):off_times.append(elapsed)
+            elapsed+=row[-1]
+        self.assertIn(20000,off_times)  # 08:00 / 24 hours * 60 seconds
+        self.assertEqual(manifest['mapping_profile'],'report16_v1')
+        self.assertEqual(manifest['power_unit'],'W')
+
+    def test_endpoint_is_verified_but_not_a_1441st_interval(self):
+        manifest=export_commands(self.folder,demo_ms=60001,step_seconds=60)
+        ledger=json.loads((self.folder/'display_ledger.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(ledger['intervals']),1440)
+        self.assertEqual(ledger['intervals'][-1]['effective_end_seconds'],86400)
+        self.assertEqual(manifest['total_wait_ms'],60001)
+
+    def test_rejects_missing_soc_instead_of_inventing_empty_battery(self):
+        (self.folder/'DaySOCPercent_DESD2.csv').unlink()
+        with self.assertRaises(FileNotFoundError):export_commands(self.folder)
+
+    def test_rejects_historical_building_mapping(self):
+        result=json.loads((self.folder/'run_result.json').read_text())
+        result.pop('mapping_profile');write_json(self.folder/'run_result.json',result)
+        with self.assertRaisesRegex(ValueError,'Historical|historical'):export_commands(self.folder)
+
+    def test_voltage_bytes_are_bounded_and_offline_screen_is_explicit(self):
+        topology=json.loads((ROOT/'config/sandbox.json').read_text(encoding='utf-8'))
+        records={n:dict(P=100,status='NORMAL',soc_pct=50,voltage_v=1000) for n in topology['nodes']}
+        commands=_parameters(records,topology)
+        self.assertEqual(commands[51],(50,255,255,0,0))
+        records['DESD1']['status']='OFFLINE'
+        self.assertEqual(_parameters(records,topology)[51],(0,0,0,0,0))
+
+    def test_report_names_resolve_to_the_physical_load_rows(self):
+        expected={'Hospital':('LoadAgent2',2),'CommCenter':('LoadAgent4',4),
+                  'ResArea1':('LoadAgent1',1),'ResArea2':('LoadAgent3',3)}
+        for row in self.compiled['components']:
+            if row['id'] in expected:self.assertEqual((row['agent'],row['forecast_row']),expected[row['id']])
+
+
+if __name__=='__main__':unittest.main()

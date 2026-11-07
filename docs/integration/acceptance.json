@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-31",
+  "version": "v5_integrated",
+  "scope": "Local main terminal; Raspberry/CHIL excluded by user; no physical hardware commands",
+  "real_simulation": {
+    "job_id": "9654070f402b47db8524834f7dd64a66",
+    "model_checks_passed": 69,
+    "commands": 203,
+    "total_wait_ms": 60000
+  },
+  "regression": {
+    "tests": 51,
+    "failures": 0,
+    "errors": 0,
+    "log": "logs/regression_final.log"
+  },
+  "native_graphs": {
+    "count": 5,
+    "exact_match": true,
+    "evidence": "docs/integration/native_soc/restart_results80_graphs.json"
+  },
+  "normal_stop": "docs/integration/normal_stop.json",
+  "restart": "docs/integration/restart.json",
+  "native_udp_single_frame": "docs/integration/native_sendudp_loopback.json",
+  "reopen_running_window_preserves_current_task": true,
+  "source_preservation": "docs/integration/source_preservation.json",
+  "not_verified": [
+    "Full native main-VI TXT sequence loopback",
+    "Physical devices and network",
+    "Cross-machine native VI migration"
+  ],
+  "not_implemented": [
+    "Missing Raspberry/CHIL backend",
+    "Legacy topology/timeline controls bidirectional synchronization with Day Simulation"
+  ]
+}

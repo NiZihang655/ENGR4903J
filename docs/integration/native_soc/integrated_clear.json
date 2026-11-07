@@ -1,0 +1,82 @@
+{
+  "operation": "validate",
+  "input_rows": [
+    [
+      "storage",
+      "DESD1",
+      "soc_percent",
+      "80"
+    ],
+    [
+      "storage",
+      "DESD2",
+      "soc_percent",
+      "80"
+    ],
+    [
+      "storage",
+      "DESD3",
+      "soc_percent",
+      "80"
+    ],
+    [
+      "storage",
+      "DESD4",
+      "soc_percent",
+      "80"
+    ]
+  ],
+  "response": {
+    "status": "validated",
+    "terminal": true,
+    "simulation_executed": false,
+    "scenario_sha256": "b3d4eb9c3ec033f1bc028183c515f8dcb2d5d51902b41456845f53e86a704b60",
+    "storage_initialization": {
+      "contract": "initial_soc_v1",
+      "source": "explicit_soc_percent",
+      "order": [
+        "DESD1",
+        "DESD2",
+        "DESD3",
+        "DESD4"
+      ],
+      "soc_percent": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "E_init_Wh": [
+        9600.0,
+        7200.0,
+        12800.0,
+        8000.0
+      ],
+      "E_min_Wh": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "E_max_Wh": [
+        12000.0,
+        9000.0,
+        16000.0,
+        10000.0
+      ]
+    },
+    "result_available": false,
+    "result_all_power_available": false,
+    "plot_pv1_tsv": "",
+    "plot_load3_tsv": "",
+    "plot_pv2_current_tsv": "",
+    "plot_pv2_switch_tsv": "",
+    "plot_all_power_tsv": "",
+    "commands_available": false,
+    "commands_file": "",
+    "server_version": "v5_integrated",
+    "server_root": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v5_sandbox_preflight",
+    "server_pid": 49724
+  },
+  "main_panel_path": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v5_sandbox_preflight\\labview\\V5_Day_Control_Panel.vi"
+}

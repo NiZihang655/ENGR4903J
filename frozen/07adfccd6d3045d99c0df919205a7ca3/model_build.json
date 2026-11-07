@@ -1,0 +1,23 @@
+{
+  "model": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\runs\\07adfccd6d3045d99c0df919205a7ca3\\simulator_uncertainty.slx",
+  "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\simulink\\simulator_uncertainty.slx",
+  "communication_adapters": 13,
+  "controlled_existing_switches": 12,
+  "native_update_passed": true,
+  "all_power_nodes": [
+    "PV1",
+    "Hospital",
+    "Gen1",
+    "WT1",
+    "CommCenter",
+    "DESD1",
+    "DESD2",
+    "Gen2",
+    "ResArea1",
+    "DESD3",
+    "PV2",
+    "DESD4",
+    "ResArea2"
+  ],
+  "mapping_profile": "report16_v1"
+}

@@ -1,0 +1,1 @@
+{"status":"stage2_backend_integrated_native_pending","completed":["table_parser_display_feeder","minute_boundary_export","event_trace","59_tests_pass","real_TCP_validate","legacy_real_CSV_identical_export"],"pending":["native_UI_acceptance","real_new_simulation","five_day_physical_execution","SOC_carry","native_playback_loopback"],"hardware_sent":false}

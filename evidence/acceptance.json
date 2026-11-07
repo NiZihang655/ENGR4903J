@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-31",
+  "A": "passed",
+  "B": "passed_python_60_seconds_only",
+  "C": "partial_native_binding_readback_only",
+  "native_udp": "not_run_isolation_not_proven",
+  "physical_devices": "not_tested",
+  "source_preserved": true,
+  "new_simulation": false,
+  "job_id": "07adfccd6d3045d99c0df919205a7ca3",
+  "blockers": [
+    "Complete native network address/port isolation not established from VI string exports; no native Run attempted."
+  ],
+  "evidence": [
+    "offline.json",
+    "loopback.json",
+    "udp_raw.json",
+    "native.json",
+    "migration.json",
+    "source_preservation.json"
+  ]
+}

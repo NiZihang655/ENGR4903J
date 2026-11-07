@@ -1,0 +1,499 @@
+<VI syntaxVersion=12 LVversion=26008000 revision=30 name="SOC_system_config_e54e21487b.vi" encoding="UTF-8">
+<TITLE><NO_TITLE name="SOC_system_config_e54e21487b.vi"></TITLE>
+<HELP_PATH></HELP_PATH>
+<HELP_TAG></HELP_TAG>
+<RTM_PATH type="default"></RTM_PATH>
+<DESC></DESC>
+<CONTENT>
+	<GROUPER>
+		<PARTS>
+		</PARTS></GROUPER>
+	<LABEL><STEXT><FONT size=24>Scenario Global Settings</STEXT></LABEL>
+	<LABEL><STEXT><FONT size=24>Actions</STEXT></LABEL>
+	<CONTROL ID=91 type="Path" name="Save Path ">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=8019 order=0 type="Browse Button">
+				<CONTROL ID=79 type="Boolean" name="">
+					<DESC></DESC>
+					<TIP></TIP>
+					<PARTS>
+						<PART ID=22 order=0 type="Boolean Text"><MLABEL><FONT predef=DLGFONT size=14 color=1000006><STRINGS><STRING>OK</STRING></STRINGS></MLABEL></PART>
+						<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT predef=DLGFONT size=14 color=100000C></STEXT></LABEL></PART>
+					</PARTS>
+				</CONTROL>
+			</PART>
+			<PART ID=11 order=0 type="Text"><LABEL><STEXT><FONT size=14></STEXT></LABEL></PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14>Save Path </STEXT></LABEL></PART>
+		</PARTS>
+		<PRIV>
+			<PROMPT></PROMPT>
+			<MTCH_PTN></MTCH_PTN>
+			<PTN_LBEL></PTN_LBEL>
+			<STRT_PTH><PATH type="absolute"></PATH></STRT_PTH>
+			<PTH_BTN_LBL></PTH_BTN_LBL>
+		</PRIV>
+		<DEFAULT>
+			<PATH type="absolute"></PATH>
+		</DEFAULT>
+	</CONTROL>
+	<CONTROL ID=81 type="String" name="Status Message">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=11 order=0 type="Text"><LABEL><STEXT><FONT size=14></STEXT></LABEL></PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14>Status Message</STEXT></LABEL></PART>
+		</PARTS>
+		<DEFAULT><SAME_AS_LABEL></DEFAULT>
+	</CONTROL>
+	<CONTROL ID=79 type="Boolean" name="">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=22 order=0 type="Boolean Text"><MLABEL><FONT size=14 color=FF0000><STRINGS><STRING>STOP</STRING></STRINGS></MLABEL></PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14></STEXT></LABEL></PART>
+		</PARTS>
+	</CONTROL>
+	<CONTROL ID=79 type="Boolean" name="Generate JSON">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=22 order=0 type="Boolean Text"><MLABEL><FONT size=14 color=FAFAFA><STRINGS><STRING>OK</STRING></STRINGS></MLABEL></PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14>Generate JSON</STEXT></LABEL></PART>
+		</PARTS>
+	</CONTROL>
+	<CONTROL ID=79 type="Boolean" name="Clear / Reset">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=22 order=0 type="Boolean Text"><MLABEL><FONT size=14 color=FAFAFA><STRINGS><STRING>Cancel</STRING></STRINGS></MLABEL></PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14>Clear / Reset</STEXT></LABEL></PART>
+		</PARTS>
+	</CONTROL>
+	<CONTROL ID=82 type="Array" name="Nodes">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=24>Nodes</STEXT></LABEL></PART>
+		</PARTS>
+		<DEFAULT>
+			<ARRAY nElems=0>
+			</ARRAY>
+		</DEFAULT>
+		<CONTENT>
+			<CONTROL ID=83 type="Cluster" name="">
+				<DESC></DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT name="Segoe UI" style='' size=14></STEXT></LABEL></PART>
+				</PARTS>
+				<CONTENT>
+					<GROUPER>
+						<PARTS>
+						</PARTS></GROUPER>
+					<CONTROL ID=87 type="Enum" name="type">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=12 order=0 type="Ring Text"><MLABEL><FONT predef=DLGFONT size=14 color=100000C><STRINGS></STRINGS></MLABEL></PART>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT predef=DLGFONT size=14 color=100000C>Node Type</STEXT></LABEL></PART>
+						</PARTS>
+					</CONTROL>
+					<CONTROL ID=81 type="String" name="name">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT><FONT predef=DLGFONT size=14 color=100000C></STEXT></LABEL></PART>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT predef=DLGFONT size=14 color=100000C>Node Name</STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><SAME_AS_LABEL></DEFAULT>
+					</CONTROL>
+					<CONTROL ID=81 type="String" name="ssh_user">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT><FONT predef=DLGFONT size=14 color=100000C></STEXT></LABEL></PART>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT predef=DLGFONT size=14 color=100000C>SSH User</STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><SAME_AS_LABEL></DEFAULT>
+					</CONTROL>
+					<CONTROL ID=80 type="Numeric" name="peer_port">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14>Peer Port</STEXT></LABEL></PART>
+						</PARTS>
+					</CONTROL>
+					<CONTROL ID=81 type="String" name="ip">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT><FONT predef=DLGFONT size=14 color=100000C></STEXT></LABEL></PART>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT predef=DLGFONT size=14 color=100000C>IP Address</STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><SAME_AS_LABEL></DEFAULT>
+					</CONTROL>
+					<CONTROL ID=80 type="Numeric" name="a">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14> Cost coefficient a</STEXT></LABEL></PART>
+						</PARTS>
+					</CONTROL>
+					<CONTROL ID=80 type="Numeric" name="b">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14> Cost coefficient b</STEXT></LABEL></PART>
+						</PARTS>
+					</CONTROL>
+					<CONTROL ID=80 type="Numeric" name="c">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14>Cost coefficient c</STEXT></LABEL></PART>
+						</PARTS>
+					</CONTROL>
+					<CONTROL ID=80 type="Numeric" name="e_min">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14>E min (kWh)</STEXT></LABEL></PART>
+						</PARTS>
+					</CONTROL>
+					<CONTROL ID=80 type="Numeric" name="p_min">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14> P min (kW)</STEXT></LABEL></PART>
+						</PARTS>
+					</CONTROL>
+					<CONTROL ID=80 type="Numeric" name="ramp_up">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14> Ramp Up</STEXT></LABEL></PART>
+						</PARTS>
+					</CONTROL>
+					<CONTROL ID=80 type="Numeric" name="e_max">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14>E max (kWh)</STEXT></LABEL></PART>
+						</PARTS>
+					</CONTROL>
+					<CONTROL ID=80 type="Numeric" name="p_max">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14> P max (kW) </STEXT></LABEL></PART>
+						</PARTS>
+					</CONTROL>
+					<CONTROL ID=80 type="Numeric" name="ramp_down">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14> Ramp Down</STEXT></LABEL></PART>
+						</PARTS>
+					</CONTROL>
+					<CONTROL ID=80 type="Numeric" name="e_init">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14>Initial SoC (kWh)</STEXT></LABEL></PART>
+						</PARTS>
+					</CONTROL>
+					<CONTROL ID=82 type="Array" name="profile">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14>Power Profile</STEXT></LABEL></PART>
+						</PARTS>
+						<CONTENT>
+							<CONTROL ID=80 type="Numeric" name="Numeric Control">
+								<DESC></DESC>
+								<TIP></TIP>
+								<PARTS>
+									<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT name="Segoe UI" style='' size=14>Numeric Control</STEXT></LABEL></PART>
+								</PARTS>
+							</CONTROL>
+						</CONTENT>
+					</CONTROL>
+					<CONTROL ID=82 type="Array" name="neighbors">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14>Neighbors</STEXT></LABEL></PART>
+						</PARTS>
+						<CONTENT>
+							<CONTROL ID=80 type="Numeric" name="Numeric Control">
+								<DESC></DESC>
+								<TIP></TIP>
+								<PARTS>
+									<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT name="Segoe UI" style='' size=14>Numeric Control</STEXT></LABEL></PART>
+								</PARTS>
+							</CONTROL>
+						</CONTENT>
+					</CONTROL>
+				</CONTENT>
+			</CONTROL>
+		</CONTENT>
+	</CONTROL>
+	<CONTROL ID=81 type="String" name="Preview">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=11 order=0 type="Text"><LABEL><STEXT><FONT size=14></STEXT></LABEL></PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14></STEXT></LABEL></PART>
+		</PARTS>
+		<DEFAULT><SAME_AS_LABEL></DEFAULT>
+	</CONTROL>
+	<CONTROL ID=80 type="Numeric" name="Number of Nodes">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14>Number of Nodes</STEXT></LABEL></PART>
+		</PARTS>
+	</CONTROL>
+	<CONTROL ID=83 type="Cluster" name="">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT name="Segoe UI" style='' size=14></STEXT></LABEL></PART>
+		</PARTS>
+		<CONTENT>
+			<GROUPER>
+				<PARTS>
+				</PARTS></GROUPER>
+			<CONTROL ID=81 type="String" name="name">
+				<DESC></DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=11 order=0 type="Text"><LABEL><STEXT><FONT predef=DLGFONT size=14 color=100000C></STEXT></LABEL></PART>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT predef=DLGFONT size=14 color=100000C>Scenario Name</STEXT></LABEL></PART>
+				</PARTS>
+				<DEFAULT><SAME_AS_LABEL></DEFAULT>
+			</CONTROL>
+			<CONTROL ID=80 type="Numeric" name="horizon">
+				<DESC></DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14>Horizon</STEXT></LABEL></PART>
+				</PARTS>
+			</CONTROL>
+			<CONTROL ID=83 type="Cluster" name="">
+				<DESC></DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT name="Segoe UI" style='' size=14></STEXT></LABEL></PART>
+				</PARTS>
+				<CONTENT>
+					<GROUPER>
+						<PARTS>
+						</PARTS></GROUPER>
+					<CONTROL ID=80 type="Numeric" name="mode">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT size=14>Consensus Mode</STEXT></LABEL></PART>
+						</PARTS>
+					</CONTROL>
+				</CONTENT>
+			</CONTROL>
+		</CONTENT>
+	</CONTROL>
+</CONTENT>
+<BDCONTENT>
+	<NODE ID=33 type="While Loop">
+		<DESC></DESC>
+		<BDCONTENT>
+			<NODE ID=213 type="Event Struct">
+				<DESC></DESC>
+				<BDCONTENT>
+				</BDCONTENT>
+				<BDCONTENT>
+					<CONTROL ID=79 type="Boolean Constant" name="Enums As String (F)">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+						</PARTS>
+					</CONTROL>
+					<NODE ID=47 type="Function" primID=4C455342 primName="Select">
+						<DESC></DESC>
+					</NODE>
+					<CONTROL ID=81 type="String Constant" >
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT>Error: could not save file </STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><SAME_AS_LABEL></DEFAULT>
+					</CONTROL>
+					<CONTROL ID=81 type="String Constant" >
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT>Saved successfully!</STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><SAME_AS_LABEL></DEFAULT>
+					</CONTROL>
+					<NODE ID=50 type="Global Variable">
+						<DESC></DESC>
+					</NODE>
+					<NODE ID=47 type="Function" primID=54575046 primName="Write to Text File">
+						<DESC></DESC>
+					</NODE>
+					<CONTROL ID=81 type="String Constant" >
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT>,<LF>
+</STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><SAME_AS_LABEL></DEFAULT>
+					</CONTROL>
+					<NODE ID=47 type="Function" primID=20425553 primName="Subtract">
+						<DESC></DESC>
+					</NODE>
+					<NODE ID=47 type="Function" primID=4E454C24 primName="String Length">
+						<DESC></DESC>
+					</NODE>
+					<CONTROL ID=80 type="Numeric Constant" >
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+						</PARTS>
+					</CONTROL>
+					<NODE ID=47 type="Function" primID=42555324 primName="String Subset">
+						<DESC></DESC>
+					</NODE>
+					<NODE ID=49 type="SubVI" subVIName="Flatten To JSON String.vi">
+						<DESC></DESC>
+					</NODE>
+					<CONTROL ID=81 type="String Constant" >
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT>}}</STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><SAME_AS_LABEL></DEFAULT>
+					</CONTROL>
+					<NODE ID=62 type="Concatenate Strings">
+						<DESC></DESC>
+					</NODE>
+					<CONTROL ID=81 type="String Constant" >
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT>""nodes"":{<LF>
+ </STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><SAME_AS_LABEL></DEFAULT>
+					</CONTROL>
+					<NODE ID=32 type="For Loop">
+						<DESC></DESC>
+						<BDCONTENT>
+							<CONTROL ID=79 type="Boolean Constant" name="Enums As String (F)">
+								<DESC></DESC>
+								<TIP></TIP>
+								<PARTS>
+								</PARTS>
+							</CONTROL>
+							<NODE ID=49 type="SubVI" subVIName="Flatten To JSON String.vi">
+								<DESC></DESC>
+							</NODE>
+							<NODE ID=62 type="Concatenate Strings">
+								<DESC></DESC>
+							</NODE>
+							<CONTROL ID=81 type="String Constant" >
+								<DESC></DESC>
+								<TIP></TIP>
+								<PARTS>
+									<PART ID=11 order=0 type="Text"><LABEL><STEXT>,<LF>
+</STEXT></LABEL></PART>
+								</PARTS>
+								<DEFAULT><SAME_AS_LABEL></DEFAULT>
+							</CONTROL>
+							<NODE ID=62 type="Concatenate Strings">
+								<DESC></DESC>
+							</NODE>
+							<NODE ID=47 type="Function" primID=4C455342 primName="Select">
+								<DESC></DESC>
+							</NODE>
+							<NODE ID=47 type="Function" primID=20205145 primName="Equal?">
+								<DESC></DESC>
+							</NODE>
+							<CONTROL ID=81 type="String Constant" >
+								<DESC></DESC>
+								<TIP></TIP>
+								<PARTS>
+									<PART ID=11 order=0 type="Text"><LABEL><STEXT>"":</STEXT></LABEL></PART>
+								</PARTS>
+								<DEFAULT><SAME_AS_LABEL></DEFAULT>
+							</CONTROL>
+							<NODE ID=62 type="Concatenate Strings">
+								<DESC></DESC>
+							</NODE>
+							<CONTROL ID=81 type="String Constant" >
+								<DESC></DESC>
+								<TIP></TIP>
+								<PARTS>
+									<PART ID=11 order=0 type="Text"><LABEL><STEXT>""</STEXT></LABEL></PART>
+								</PARTS>
+								<DEFAULT><SAME_AS_LABEL></DEFAULT>
+							</CONTROL>
+							<NODE ID=47 type="Function" primID=20442523 primName="Number To Decimal String">
+								<DESC></DESC>
+							</NODE>
+							<CONTROL ID=80 type="Numeric Constant" >
+								<DESC></DESC>
+								<TIP></TIP>
+								<PARTS>
+								</PARTS>
+							</CONTROL>
+							<NODE ID=47 type="Function" primID=20444441 primName="Add">
+								<DESC></DESC>
+							</NODE>
+						</BDCONTENT>
+					</NODE>
+				</BDCONTENT>
+				<BDCONTENT>
+					<CONTROL ID=81 type="String Constant" >
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT>Panel Cleared</STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><SAME_AS_LABEL></DEFAULT>
+					</CONTROL>
+					<CONTROL ID=81 type="String Constant" >
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><SAME_AS_LABEL></DEFAULT>
+					</CONTROL>
+					<NODE ID=50 type="Global Variable">
+						<DESC></DESC>
+					</NODE>
+					<CONTROL ID=81 type="String Constant" >
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><SAME_AS_LABEL></DEFAULT>
+					</CONTROL>
+					<NODE ID=50 type="Global Variable">
+						<DESC></DESC>
+					</NODE>
+				</BDCONTENT>
+			</NODE>
+		</BDCONTENT>
+	</NODE>
+</BDCONTENT>
+</VI>
+
+

@@ -1,0 +1,945 @@
+{
+  "original_root": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input",
+  "files": [
+    {
+      "file": "config\\environment.example.json",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\config\\environment.example.json",
+      "modified": false
+    },
+    {
+      "file": "config\\environment.json",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\config\\environment.json",
+      "modified": false
+    },
+    {
+      "file": "config\\sandbox.json",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\config\\sandbox.json",
+      "modified": false
+    },
+    {
+      "file": "docs\\变更与限制.md",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "docs\\现场手册.md",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\acceptance.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\environment.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\historical_acceptance.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\historical_analysis.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\historical_run_matrix.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\input_boundary.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\loopback.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\manual_text.txt",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\migration.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\native.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\native_export.log",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\native_ReceiveUDP.xml",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\native_SendUDP.xml",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\native_SOC_Day_Control_Panel_e54e21487b.xml",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\native_SOC_monitoring_center_e54e21487b.xml",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\native_SOC_raspberry_pi_control_panel_e54e21487b.xml",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\native_SOC_system_config_e54e21487b.xml",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\native_SOC_timeline_config_e54e21487b.xml",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\native_SOC_topology_config_e54e21487b.xml",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\native_SOC_translation_control_panel_e54e21487b.xml",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\offline.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\provenance.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\source_before.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\source_preservation.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "evidence\\udp_raw.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\applied_configuration.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\build_progress.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\commands.txt",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\commands_manifest.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\compiled.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayAvailability_CommCenter.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayAvailability_Hospital.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayAvailability_PV1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayAvailability_PV2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayAvailability_ResArea1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayAvailability_ResArea2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayCommProbe.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayCurrentA_CommCenter.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayCurrentA_Hospital.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayCurrentA_PV1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayCurrentA_PV2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayCurrentA_ResArea1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayCurrentA_ResArea2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayPowerW_CommCenter.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayPowerW_DESD1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayPowerW_DESD2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayPowerW_DESD3.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayPowerW_DESD4.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayPowerW_Gen1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayPowerW_Gen2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayPowerW_Hospital.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayPowerW_PV1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayPowerW_PV2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayPowerW_ResArea1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayPowerW_ResArea2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayPowerW_WT1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DaySOCPercent_DESD1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DaySOCPercent_DESD2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DaySOCPercent_DESD3.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DaySOCPercent_DESD4.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DaySwitch_CommCenter.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DaySwitch_Hospital.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DaySwitch_PV1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DaySwitch_PV2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DaySwitch_ResArea1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DaySwitch_ResArea2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayTargetPower_CommCenter.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayTargetPower_Hospital.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayTargetPower_PV1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayTargetPower_PV2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayTargetPower_ResArea1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayTargetPower_ResArea2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayTime.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayVoltageV_CommCenter.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayVoltageV_DESD1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayVoltageV_DESD2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayVoltageV_DESD3.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayVoltageV_DESD4.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayVoltageV_Hospital.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayVoltageV_PV1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayVoltageV_PV2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayVoltageV_ResArea1.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\DayVoltageV_ResArea2.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\display_ledger.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\initial_soc_receipt.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\initial_soc_verification.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\labview_result.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\matlab_messages.txt",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\model_build.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\run_progress.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\run_result.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\scenario.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "frozen\\07adfccd6d3045d99c0df919205a7ca3\\status.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "labview\\Basic.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\Basic.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\blankBlock.png",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\blankBlock.png",
+      "modified": false
+    },
+    {
+      "file": "labview\\Block.ctl",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\Block.ctl",
+      "modified": false
+    },
+    {
+      "file": "labview\\BlockXControl.xctl",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\BlockXControl.xctl",
+      "modified": false
+    },
+    {
+      "file": "labview\\BlockXControl_Data.ctl",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\BlockXControl_Data.ctl",
+      "modified": false
+    },
+    {
+      "file": "labview\\BlockXControl_Facade.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\BlockXControl_Facade.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\BlockXControl_Init.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\BlockXControl_Init.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\BlockXControl_State.ctl",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\BlockXControl_State.ctl",
+      "modified": false
+    },
+    {
+      "file": "labview\\BuildWindTurbineFrame.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\BuildWindTurbineFrame.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\config\\mode1.ini",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\config\\mode1.ini",
+      "modified": false
+    },
+    {
+      "file": "labview\\config\\userdefine.json",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\config\\userdefine.json",
+      "modified": false
+    },
+    {
+      "file": "labview\\ControllerGUI.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\ControllerGUI.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\ControllerUI_New - 鍓湰.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\ControllerUI_New - 鍓湰.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\ControllerUI_New_with_command_read.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\ControllerUI_New_with_command_read.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\Day_Build_Request.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\Day_Build_Request.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\Day_ControlCenter.lvproj",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\Day_ControlCenter.lvproj",
+      "modified": false
+    },
+    {
+      "file": "labview\\Day_Scenario_Table_Editor.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\Day_Scenario_Table_Editor.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\GlobalMenuStatusStorage2.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\GlobalMenuStatusStorage2.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\greyBlock.png",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\greyBlock.png",
+      "modified": false
+    },
+    {
+      "file": "labview\\IO.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\IO.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\IOBlockWithMenu.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\IOBlockWithMenu.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\IOMenu.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\IOMenu.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\ip-2D-final.png",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\ip-2D-final.png",
+      "modified": false
+    },
+    {
+      "file": "labview\\ip-2D.png",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\ip-2D.png",
+      "modified": false
+    },
+    {
+      "file": "labview\\LED.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\LED.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\LEDBlockWithMenu.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\LEDBlockWithMenu.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\LEDIndicator.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\LEDIndicator.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\LEDMenu.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\LEDMenu.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\Monitor.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\Monitor.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\MonitorGUI.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\MonitorGUI.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\NodeCluster.ctl",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\NodeCluster.ctl",
+      "modified": false
+    },
+    {
+      "file": "labview\\ReceiveUDP.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\ReceiveUDP.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\RGBToHSV.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\RGBToHSV.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\SandboxControl.lvproj",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\SandboxControl.lvproj",
+      "modified": false
+    },
+    {
+      "file": "labview\\ScreenBlockWithMenu.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\ScreenBlockWithMenu.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\ScreenMenu.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\ScreenMenu.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\SendUDP.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\SendUDP.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\SetMode.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\SetMode.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\SOC_Day_Control_Panel.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\SOC_Day_Control_Panel.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\SOC_Input_Controller.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\SOC_Input_Controller.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\SOC_monitoring_center.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\SOC_monitoring_center.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\SOC_raspberry_pi_control_panel.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\SOC_raspberry_pi_control_panel.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\SOC_system_config.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\SOC_system_config.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\SOC_timeline_config.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\SOC_timeline_config.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\SOC_topology_config.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\SOC_topology_config.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\SOC_translation_control_panel.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\SOC_translation_control_panel.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\Sreen.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\Sreen.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\TCP_Read_Frame.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\TCP_Read_Frame.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\TCP_Write_Frame.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\TCP_Write_Frame.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\WindTurbine.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\WindTurbine.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\WindTurbineBlockWithMenu.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\WindTurbineBlockWithMenu.vi",
+      "modified": false
+    },
+    {
+      "file": "labview\\WindTurbineMenu.vi",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\labview\\WindTurbineMenu.vi",
+      "modified": false
+    },
+    {
+      "file": "playback\\60000\\commands.txt",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "playback\\60000\\commands_manifest.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "playback\\60000\\display_ledger.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "playback\\60000\\timeline.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "playback\\600000\\commands.txt",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "playback\\600000\\commands_manifest.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "playback\\600000\\display_ledger.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "playback\\600000\\timeline.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "playback\\关键事件.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "playback\\单设备诊断.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "playback\\恢复初始21目标.txt",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "protocol\\sketch_IO.ino",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "protocol\\sketch_led.ino",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "protocol\\sketch_motor.ino",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "protocol\\sketch_OLED.ino",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "python\\bridge.py",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\python\\bridge.py",
+      "modified": false
+    },
+    {
+      "file": "python\\day_results.py",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\python\\day_results.py",
+      "modified": false
+    },
+    {
+      "file": "python\\device_mapping.py",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\python\\device_mapping.py",
+      "modified": false
+    },
+    {
+      "file": "python\\project_config.py",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\python\\project_config.py",
+      "modified": false
+    },
+    {
+      "file": "python\\protocol.py",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\python\\protocol.py",
+      "modified": false
+    },
+    {
+      "file": "python\\sandbox.py",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\python\\sandbox.py",
+      "modified": true
+    },
+    {
+      "file": "python\\scenario.py",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\python\\scenario.py",
+      "modified": false
+    },
+    {
+      "file": "python\\service.py",
+      "source": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v4_soc_input\\python\\service.py",
+      "modified": false
+    },
+    {
+      "file": "README.md",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "requirements.txt",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "SHA256.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "templates\\21目标盘点.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "templates\\IO位映射.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "templates\\现场记录.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "templates\\网络核对.csv",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "tools\\finalize.py",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "tools\\launch_playback.py",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "tools\\native_inspect.py",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "tools\\package_docs.py",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "tools\\preflight.py",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "tools\\prepare.py",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "version.json",
+      "source": null,
+      "modified": false
+    },
+    {
+      "file": "出发前检查.cmd",
+      "source": null,
+      "modified": false
+    }
+  ]
+}

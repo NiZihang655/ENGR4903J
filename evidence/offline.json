@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "job_id": "07adfccd6d3045d99c0df919205a7ca3",
+  "checks": 69,
+  "rows": 203,
+  "initial_targets": 21,
+  "waits": [
+    60000,
+    600000
+  ],
+  "csv_hashes": 21,
+  "sparse_timing_verified": true,
+  "hardware_sent": false
+}

@@ -1,0 +1,44 @@
+{
+  "components": [
+    {
+      "path": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v5_sandbox_preflight\\labview\\Controller.vi",
+      "state": 2
+    },
+    {
+      "path": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v5_sandbox_preflight\\labview\\Day_Control_Panel.vi",
+      "state": 2
+    },
+    {
+      "path": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v5_sandbox_preflight\\labview\\monitoring_center.vi",
+      "state": 2
+    },
+    {
+      "path": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v5_sandbox_preflight\\labview\\raspberry_pi_control_panel.vi",
+      "state": 2
+    },
+    {
+      "path": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v5_sandbox_preflight\\labview\\system_config.vi",
+      "state": 2
+    },
+    {
+      "path": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v5_sandbox_preflight\\labview\\timeline_config.vi",
+      "state": 2
+    },
+    {
+      "path": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v5_sandbox_preflight\\labview\\topology_config.vi",
+      "state": 2
+    },
+    {
+      "path": "D:\\SJTU\\2026aut\\ENGR4903\\weekly\\v5_sandbox_preflight\\labview\\translation_control_panel.vi",
+      "state": 2
+    }
+  ],
+  "validation": "passed",
+  "hardware_sent": false,
+  "regression_tests": 51,
+  "failures": 0,
+  "errors": 0,
+  "project_missing_local_files": [],
+  "results80_and_five_graphs": "passed; docs/integration/native_soc/renamed_results80_graphs.json",
+  "current_task_status_notification": "passed"
+}

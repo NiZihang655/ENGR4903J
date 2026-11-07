@@ -1,0 +1,8 @@
+警告: 模块 'simulator_uncertainty/Microgrid_Configuration' 中的 'text' 绘图命令指定的文本位置在模块外部
+警告: 模块 'simulator_uncertainty/Microgrid_Configuration' 中的 'text' 绘图命令指定的文本位置在模块外部
+警告: 模块 'simulator_uncertainty/Microgrid_Configuration' 中的 'text' 绘图命令指定的文本位置在模块外部
+已创建原始文件 "simulator_uncertainty.slx" 的副本，因为它上次是在早期版本的 Simulink 中保存的。要恢复原始版本，请将文件 "simulator_uncertainty.slx.r2025b" 重命名为 "simulator_uncertainty.slx"。
+
+您可以使用 <a href="matlab:Simulink.internal.showprefs">Simulink 设置</a>关闭此功能。如果您不想再次看到此消息，请点击<a href="matlab:Simulink.internal.setPreferenceFlag('SimulinkShowPersistentBackupNotification', false)">此处</a>。
+LATEST_V2_SIMULATION_STARTED 20261028T204111
+LATEST_V2_SIMULATION_STOPPED 20261028T204242

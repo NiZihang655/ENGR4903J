@@ -1,0 +1,49 @@
+# ==============================
+# Python cache
+# ==============================
+__pycache__/
+*.py[cod]
+
+# ==============================
+# MATLAB temporary files
+# ==============================
+*.asv
+*.m~
+
+# ==============================
+# Simulink generated cache
+# ==============================
+**/slprj/
+**/*.slxc
+
+# ==============================
+# Windows temporary files
+# ==============================
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Local environment configuration
+# ==============================
+/config/environment.json
+
+# Credentials and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+
+# ==============================
+# RUNS: keep only Output and commands.txt
+# ==============================
+/runs/*
+!/runs/*/
+/runs/*/*
+!/runs/*/Output/
+!/runs/*/commands.txt
+/# Machine-specific evidence and LabVIEW aliases
+/evidence/environment.json
+/labview/SandboxControl.aliases

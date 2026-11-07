@@ -1,0 +1,992 @@
+<VI syntaxVersion=12 LVversion=26008000 revision=30 name="SOC_Day_Control_Panel_e54e21487b.vi" encoding="UTF-8">
+<TITLE><NO_TITLE name="SOC_Day_Control_Panel_e54e21487b.vi"></TITLE>
+<HELP_PATH></HELP_PATH>
+<HELP_TAG></HELP_TAG>
+<RTM_PATH type="default"></RTM_PATH>
+<DESC>Demonstrates how to open a connection to an TCP server, read the data being sent, and display the data on a chart.  This VI is designed to stop if the TCP connection is terminated.</DESC>
+<CONTENT>
+	<GROUPER>
+		<PARTS>
+		</PARTS></GROUPER>
+	<CONTROL ID=79 type="Boolean" name="Stop">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=22 order=0 type="Boolean Text"><MLABEL><STRINGS><STRING>Stop</STRING></STRINGS></MLABEL></PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>Stop</STEXT></LABEL></PART>
+		</PARTS>
+	</CONTROL>
+	<LABEL><STEXT>SOC input extension: start.cmd | 24 hours | LOCAL 127.0.0.2:54322<LF>
+Initial table: storage | DESD1..4 | soc_percent | 0..100 (50 means 50%).<LF>
+Fill ALL FOUR SOC rows. Capacities DESD1..4: 12 / 9 / 16 / 10 kWh.<LF>
+Edit ->> validate (clears old plots) ->> prepare or run. Plots = LAST COMPLETED request.<LF>
+Keep inputs fixed during run. Stop ends waiting. No sandbox playback in this demo.</STEXT></LABEL>
+	<CONTROL ID=81 type="String" name="operation">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>operation</STEXT></LABEL></PART>
+		</PARTS>
+		<DEFAULT><STRING>validate</STRING></DEFAULT>
+	</CONTROL>
+	<CONTROL ID=81 type="String" name="scenario JSON">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>scenario JSON</STEXT></LABEL></PART>
+		</PARTS>
+		<DEFAULT><SAME_AS_LABEL></DEFAULT>
+	</CONTROL>
+	<CONTROL ID=81 type="String" name="status">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>status</STEXT></LABEL></PART>
+		</PARTS>
+		<DEFAULT><STRING>idle</STRING></DEFAULT>
+	</CONTROL>
+	<CONTROL ID=83 type="Cluster" name="error out">
+		<DESC><<B>>error in<</B>> can accept error information wired from VIs previously called. Use this information to decide if any functionality should be bypassed in the event of errors from other VIs.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>error out</STEXT></LABEL></PART>
+		</PARTS>
+		<CONTENT>
+			<GROUPER>
+				<PARTS>
+				</PARTS></GROUPER>
+			<CONTROL ID=79 type="Boolean" name="status">
+				<DESC><<B>>status<</B>> is TRUE (X) if an error occurred or FALSE (checkmark) to indicate a warning or that no error occurred.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=22 order=0 type="Boolean Text"><MLABEL><STRINGS><STRING></STRING><STRING></STRING><STRING></STRING><STRING></STRING></STRINGS></MLABEL></PART>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>status</STEXT></LABEL></PART>
+				</PARTS>
+			</CONTROL>
+			<CONTROL ID=80 type="Numeric" name="code">
+				<DESC><<B>>code<</B>> is the error or warning code.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>code</STEXT></LABEL></PART>
+				</PARTS>
+			</CONTROL>
+			<CONTROL ID=81 type="String" name="source">
+				<DESC><<B>>source<</B>> describes the origin of the error or warning.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>source</STEXT></LABEL></PART>
+				</PARTS>
+				<DEFAULT><SAME_AS_LABEL></DEFAULT>
+			</CONTROL>
+		</CONTENT>
+	</CONTROL>
+	<CONTROL ID=81 type="String" name="response JSON (UTF-8 bytes)">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>response JSON (UTF-8 bytes)</STEXT></LABEL></PART>
+		</PARTS>
+		<DEFAULT><SAME_AS_LABEL></DEFAULT>
+	</CONTROL>
+	<CONTROL ID=225 type="Table Control" name="event_table: hour | object_type | object_id | property | value">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<GROUPER>
+				<PARTS>
+				</PARTS></GROUPER>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>event_table: hour | object_type | object_id | property | value</STEXT></LABEL></PART>
+		</PARTS>
+		<PRIV>
+			<CELL_FONTS>
+				[-2 -2]<FONT predef=APPFONT color=000000>
+			</CELL_FONTS>
+			<ROW_HEADER>
+			</ROW_HEADER>
+			<COL_HEADER>
+			</COL_HEADER>
+		</PRIV>
+		<DEFAULT>
+			<STRING>8</STRING>
+			<STRING>component</STRING>
+			<STRING>PV1</STRING>
+			<STRING>enabled</STRING>
+			<STRING>false</STRING>
+			<STRING>12</STRING>
+			<STRING>component</STRING>
+			<STRING>PV1</STRING>
+			<STRING>enabled</STRING>
+			<STRING>true</STRING>
+			<STRING>10</STRING>
+			<STRING>component</STRING>
+			<STRING>ResArea1</STRING>
+			<STRING>power_scale</STRING>
+			<STRING>0.5</STRING>
+			<STRING>14</STRING>
+			<STRING>electrical_edge</STRING>
+			<STRING>E_PV2</STRING>
+			<STRING>closed</STRING>
+			<STRING>false</STRING>
+			<STRING>16</STRING>
+			<STRING>electrical_edge</STRING>
+			<STRING>E_PV2</STRING>
+			<STRING>closed</STRING>
+			<STRING>true</STRING>
+			<STRING>18</STRING>
+			<STRING>communication_edge</STRING>
+			<STRING>C01_02</STRING>
+			<STRING>closed</STRING>
+			<STRING>false</STRING>
+			<STRING>20</STRING>
+			<STRING>communication_edge</STRING>
+			<STRING>C01_02</STRING>
+			<STRING>closed</STRING>
+			<STRING>true</STRING>
+		</DEFAULT>
+	</CONTROL>
+	<CONTROL ID=225 type="Table Control" name="initial_table: object_type | object_id | property | value">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<GROUPER>
+				<PARTS>
+				</PARTS></GROUPER>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>initial_table: object_type | object_id | property | value</STEXT></LABEL></PART>
+		</PARTS>
+		<PRIV>
+			<CELL_FONTS>
+				[-2 -2]<FONT predef=APPFONT color=000000>
+			</CELL_FONTS>
+			<ROW_HEADER>
+			</ROW_HEADER>
+			<COL_HEADER>
+			</COL_HEADER>
+		</PRIV>
+		<DEFAULT>
+			<STRING>storage</STRING>
+			<STRING>DESD1</STRING>
+			<STRING>soc_percent</STRING>
+			<STRING>1.6666666666666667</STRING>
+			<STRING>storage</STRING>
+			<STRING>DESD2</STRING>
+			<STRING>soc_percent</STRING>
+			<STRING>0</STRING>
+			<STRING>storage</STRING>
+			<STRING>DESD3</STRING>
+			<STRING>soc_percent</STRING>
+			<STRING>0.625</STRING>
+			<STRING>storage</STRING>
+			<STRING>DESD4</STRING>
+			<STRING>soc_percent</STRING>
+			<STRING>8</STRING>
+		</DEFAULT>
+	</CONTROL>
+	<CONTROL ID=94 type="Waveform Graph" name="PV1 power (kW)">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=8022 order=0 type="">
+				<CONTROL ID=231 type="Tree" >
+					<DESC></DESC>
+					<TIP></TIP>
+					<PARTS>
+						<GROUPER>
+							<PARTS>
+							</PARTS></GROUPER>
+					</PARTS>
+					<PRIV>
+						<CELL_FONTS>
+							[-2 -2]<FONT predef=APPFONT color=000000>
+							[-1 -2]<FONT predef=APPFONT style='B' color=000000>
+						</CELL_FONTS>
+						<ROW_HEADER>
+						</ROW_HEADER>
+						<COL_HEADER>
+							<STRING>Cursors:</STRING>
+							<STRING>X</STRING>
+							<STRING>Y</STRING>
+						</COL_HEADER>
+						<STRINGS>
+						</STRINGS>
+					</PRIV>
+				</CONTROL>
+			</PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>PV1 power (kW)</STEXT></LABEL></PART>
+		</PARTS>
+		<PRIV>
+			<PLOTS><STRING>Plot 0</STRING></PLOTS>
+			<SCALE_NAMES><STRING>Day time (minute)</STRING><STRING>Amplitude</STRING></SCALE_NAMES>
+		</PRIV>
+	</CONTROL>
+	<CONTROL ID=83 type="Cluster" name="PV1 parse error">
+		<DESC><<B>>error in<</B>> can accept error information wired from VIs previously called. Use this information to decide if any functionality should be bypassed in the event of errors from other VIs.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>PV1 parse error</STEXT></LABEL></PART>
+		</PARTS>
+		<CONTENT>
+			<GROUPER>
+				<PARTS>
+				</PARTS></GROUPER>
+			<CONTROL ID=79 type="Boolean" name="status">
+				<DESC><<B>>status<</B>> is TRUE (X) if an error occurred or FALSE (checkmark) to indicate a warning or that no error occurred.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=22 order=0 type="Boolean Text"><MLABEL><STRINGS><STRING></STRING><STRING></STRING><STRING></STRING><STRING></STRING></STRINGS></MLABEL></PART>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>status</STEXT></LABEL></PART>
+				</PARTS>
+			</CONTROL>
+			<CONTROL ID=80 type="Numeric" name="code">
+				<DESC><<B>>code<</B>> is the error or warning code.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>code</STEXT></LABEL></PART>
+				</PARTS>
+			</CONTROL>
+			<CONTROL ID=81 type="String" name="source">
+				<DESC><<B>>source<</B>> describes the origin of the error or warning.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>source</STEXT></LABEL></PART>
+				</PARTS>
+				<DEFAULT><SAME_AS_LABEL></DEFAULT>
+			</CONTROL>
+		</CONTENT>
+	</CONTROL>
+	<CONTROL ID=94 type="Waveform Graph" name="ResArea1 power (kW)">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=8022 order=0 type="">
+				<CONTROL ID=231 type="Tree" >
+					<DESC></DESC>
+					<TIP></TIP>
+					<PARTS>
+						<GROUPER>
+							<PARTS>
+							</PARTS></GROUPER>
+					</PARTS>
+					<PRIV>
+						<CELL_FONTS>
+							[-2 -2]<FONT predef=APPFONT color=000000>
+							[-1 -2]<FONT predef=APPFONT style='B' color=000000>
+						</CELL_FONTS>
+						<ROW_HEADER>
+						</ROW_HEADER>
+						<COL_HEADER>
+							<STRING>Cursors:</STRING>
+							<STRING>X</STRING>
+							<STRING>Y</STRING>
+						</COL_HEADER>
+						<STRINGS>
+						</STRINGS>
+					</PRIV>
+				</CONTROL>
+			</PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>ResArea1 power (kW)</STEXT></LABEL></PART>
+		</PARTS>
+		<PRIV>
+			<PLOTS><STRING>Plot 0</STRING></PLOTS>
+			<SCALE_NAMES><STRING>Day time (minute)</STRING><STRING>Amplitude</STRING></SCALE_NAMES>
+		</PRIV>
+	</CONTROL>
+	<CONTROL ID=83 type="Cluster" name="Load parse error">
+		<DESC><<B>>error in<</B>> can accept error information wired from VIs previously called. Use this information to decide if any functionality should be bypassed in the event of errors from other VIs.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>Load parse error</STEXT></LABEL></PART>
+		</PARTS>
+		<CONTENT>
+			<GROUPER>
+				<PARTS>
+				</PARTS></GROUPER>
+			<CONTROL ID=79 type="Boolean" name="status">
+				<DESC><<B>>status<</B>> is TRUE (X) if an error occurred or FALSE (checkmark) to indicate a warning or that no error occurred.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=22 order=0 type="Boolean Text"><MLABEL><STRINGS><STRING></STRING><STRING></STRING><STRING></STRING><STRING></STRING></STRINGS></MLABEL></PART>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>status</STEXT></LABEL></PART>
+				</PARTS>
+			</CONTROL>
+			<CONTROL ID=80 type="Numeric" name="code">
+				<DESC><<B>>code<</B>> is the error or warning code.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>code</STEXT></LABEL></PART>
+				</PARTS>
+			</CONTROL>
+			<CONTROL ID=81 type="String" name="source">
+				<DESC><<B>>source<</B>> describes the origin of the error or warning.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>source</STEXT></LABEL></PART>
+				</PARTS>
+				<DEFAULT><SAME_AS_LABEL></DEFAULT>
+			</CONTROL>
+		</CONTENT>
+	</CONTROL>
+	<CONTROL ID=94 type="Waveform Graph" name="PV2 current magnitude (A)">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=8022 order=0 type="">
+				<CONTROL ID=231 type="Tree" >
+					<DESC></DESC>
+					<TIP></TIP>
+					<PARTS>
+						<GROUPER>
+							<PARTS>
+							</PARTS></GROUPER>
+					</PARTS>
+					<PRIV>
+						<CELL_FONTS>
+							[-2 -2]<FONT predef=APPFONT color=000000>
+							[-1 -2]<FONT predef=APPFONT style='B' color=000000>
+						</CELL_FONTS>
+						<ROW_HEADER>
+						</ROW_HEADER>
+						<COL_HEADER>
+							<STRING>Cursors:</STRING>
+							<STRING>X</STRING>
+							<STRING>Y</STRING>
+						</COL_HEADER>
+						<STRINGS>
+						</STRINGS>
+					</PRIV>
+				</CONTROL>
+			</PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>PV2 current magnitude (A)</STEXT></LABEL></PART>
+		</PARTS>
+		<PRIV>
+			<PLOTS><STRING>Plot 0</STRING></PLOTS>
+			<SCALE_NAMES><STRING>Day time (minute)</STRING><STRING>Amplitude</STRING></SCALE_NAMES>
+		</PRIV>
+	</CONTROL>
+	<CONTROL ID=83 type="Cluster" name="Current parse error">
+		<DESC><<B>>error in<</B>> can accept error information wired from VIs previously called. Use this information to decide if any functionality should be bypassed in the event of errors from other VIs.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>Current parse error</STEXT></LABEL></PART>
+		</PARTS>
+		<CONTENT>
+			<GROUPER>
+				<PARTS>
+				</PARTS></GROUPER>
+			<CONTROL ID=79 type="Boolean" name="status">
+				<DESC><<B>>status<</B>> is TRUE (X) if an error occurred or FALSE (checkmark) to indicate a warning or that no error occurred.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=22 order=0 type="Boolean Text"><MLABEL><STRINGS><STRING></STRING><STRING></STRING><STRING></STRING><STRING></STRING></STRINGS></MLABEL></PART>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>status</STEXT></LABEL></PART>
+				</PARTS>
+			</CONTROL>
+			<CONTROL ID=80 type="Numeric" name="code">
+				<DESC><<B>>code<</B>> is the error or warning code.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>code</STEXT></LABEL></PART>
+				</PARTS>
+			</CONTROL>
+			<CONTROL ID=81 type="String" name="source">
+				<DESC><<B>>source<</B>> describes the origin of the error or warning.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>source</STEXT></LABEL></PART>
+				</PARTS>
+				<DEFAULT><SAME_AS_LABEL></DEFAULT>
+			</CONTROL>
+		</CONTENT>
+	</CONTROL>
+	<CONTROL ID=94 type="Waveform Graph" name="PV2 switch (0=open, 1=closed)">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=8022 order=0 type="">
+				<CONTROL ID=231 type="Tree" >
+					<DESC></DESC>
+					<TIP></TIP>
+					<PARTS>
+						<GROUPER>
+							<PARTS>
+							</PARTS></GROUPER>
+					</PARTS>
+					<PRIV>
+						<CELL_FONTS>
+							[-2 -2]<FONT predef=APPFONT color=000000>
+							[-1 -2]<FONT predef=APPFONT style='B' color=000000>
+						</CELL_FONTS>
+						<ROW_HEADER>
+						</ROW_HEADER>
+						<COL_HEADER>
+							<STRING>Cursors:</STRING>
+							<STRING>X</STRING>
+							<STRING>Y</STRING>
+						</COL_HEADER>
+						<STRINGS>
+						</STRINGS>
+					</PRIV>
+				</CONTROL>
+			</PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>PV2 switch (0=open, 1=closed)</STEXT></LABEL></PART>
+		</PARTS>
+		<PRIV>
+			<PLOTS><STRING>Plot 0</STRING></PLOTS>
+			<SCALE_NAMES><STRING>Day time (minute)</STRING><STRING>Amplitude</STRING></SCALE_NAMES>
+		</PRIV>
+	</CONTROL>
+	<CONTROL ID=83 type="Cluster" name="Switch parse error">
+		<DESC><<B>>error in<</B>> can accept error information wired from VIs previously called. Use this information to decide if any functionality should be bypassed in the event of errors from other VIs.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>Switch parse error</STEXT></LABEL></PART>
+		</PARTS>
+		<CONTENT>
+			<GROUPER>
+				<PARTS>
+				</PARTS></GROUPER>
+			<CONTROL ID=79 type="Boolean" name="status">
+				<DESC><<B>>status<</B>> is TRUE (X) if an error occurred or FALSE (checkmark) to indicate a warning or that no error occurred.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=22 order=0 type="Boolean Text"><MLABEL><STRINGS><STRING></STRING><STRING></STRING><STRING></STRING><STRING></STRING></STRINGS></MLABEL></PART>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>status</STEXT></LABEL></PART>
+				</PARTS>
+			</CONTROL>
+			<CONTROL ID=80 type="Numeric" name="code">
+				<DESC><<B>>code<</B>> is the error or warning code.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>code</STEXT></LABEL></PART>
+				</PARTS>
+			</CONTROL>
+			<CONTROL ID=81 type="String" name="source">
+				<DESC><<B>>source<</B>> describes the origin of the error or warning.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>source</STEXT></LABEL></PART>
+				</PARTS>
+				<DEFAULT><SAME_AS_LABEL></DEFAULT>
+			</CONTROL>
+		</CONTENT>
+	</CONTROL>
+	<LABEL><STEXT>Power: white = command; red = measured magnitude. Curves update when the request finishes.</STEXT></LABEL>
+	<CONTROL ID=79 type="Boolean" name="Submit">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=22 order=0 type="Boolean Text"><MLABEL><STRINGS><STRING>OFF/ON</STRING></STRINGS></MLABEL></PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT predef=SYSFONT>Submit</STEXT></LABEL></PART>
+		</PARTS>
+	</CONTROL>
+	<CONTROL ID=79 type="Boolean" name="Stop Panel">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=22 order=0 type="Boolean Text"><MLABEL><FONT predef=SYSFONT color=FF0000><STRINGS><STRING>STOP</STRING><STRING>STOP</STRING><STRING>STOP</STRING><STRING>STOP</STRING></STRINGS></MLABEL></PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT><FONT predef=DLGFONT color=100000C>Stop Panel</STEXT></LABEL></PART>
+		</PARTS>
+	</CONTROL>
+	<CONTROL ID=94 type="Waveform Graph" name="All node power (kW, signed)">
+		<DESC></DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=8022 order=0 type="">
+				<CONTROL ID=231 type="Tree" >
+					<DESC></DESC>
+					<TIP></TIP>
+					<PARTS>
+						<GROUPER>
+							<PARTS>
+							</PARTS></GROUPER>
+					</PARTS>
+					<PRIV>
+						<CELL_FONTS>
+							[-2 -2]<FONT predef=APPFONT color=000000>
+							[-1 -2]<FONT predef=APPFONT style='B' color=000000>
+						</CELL_FONTS>
+						<ROW_HEADER>
+						</ROW_HEADER>
+						<COL_HEADER>
+							<STRING>Cursors:</STRING>
+							<STRING>X</STRING>
+							<STRING>Y</STRING>
+						</COL_HEADER>
+						<STRINGS>
+						</STRINGS>
+					</PRIV>
+				</CONTROL>
+			</PART>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>All node power (kW, signed)</STEXT></LABEL></PART>
+		</PARTS>
+		<PRIV>
+			<PLOTS><STRING>PV1</STRING><STRING>Hospital</STRING><STRING>Gen1</STRING><STRING>WT1</STRING><STRING>CommCenter</STRING><STRING>DESD1</STRING><STRING>DESD2</STRING><STRING>Gen2</STRING><STRING>ResArea1</STRING><STRING>DESD3</STRING><STRING>PV2</STRING><STRING>DESD4</STRING><STRING>ResArea2</STRING></PLOTS>
+			<SCALE_NAMES><STRING>Day time (minute)</STRING><STRING>Power (kW)</STRING></SCALE_NAMES>
+		</PRIV>
+	</CONTROL>
+	<CONTROL ID=83 type="Cluster" name="All power parse error">
+		<DESC><<B>>error in<</B>> can accept error information wired from VIs previously called. Use this information to decide if any functionality should be bypassed in the event of errors from other VIs.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+		<TIP></TIP>
+		<PARTS>
+			<PART ID=82 order=0 type="Caption"><LABEL><STEXT>All power parse error</STEXT></LABEL></PART>
+		</PARTS>
+		<CONTENT>
+			<GROUPER>
+				<PARTS>
+				</PARTS></GROUPER>
+			<CONTROL ID=79 type="Boolean" name="status">
+				<DESC><<B>>status<</B>> is TRUE (X) if an error occurred or FALSE (checkmark) to indicate a warning or that no error occurred.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=22 order=0 type="Boolean Text"><MLABEL><STRINGS><STRING></STRING><STRING></STRING><STRING></STRING><STRING></STRING></STRINGS></MLABEL></PART>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>status</STEXT></LABEL></PART>
+				</PARTS>
+			</CONTROL>
+			<CONTROL ID=80 type="Numeric" name="code">
+				<DESC><<B>>code<</B>> is the error or warning code.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>code</STEXT></LABEL></PART>
+				</PARTS>
+			</CONTROL>
+			<CONTROL ID=81 type="String" name="source">
+				<DESC><<B>>source<</B>> describes the origin of the error or warning.<LF>
+<LF>
+Right-click the <<B>>error in<</B>> control on the front panel and select <<B>>Explain Error<</B>> or <<B>>Explain Warning<</B>> from the shortcut menu for more information about the error.</DESC>
+				<TIP></TIP>
+				<PARTS>
+					<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+					<PART ID=82 order=0 type="Caption"><LABEL><STEXT>source</STEXT></LABEL></PART>
+				</PARTS>
+				<DEFAULT><SAME_AS_LABEL></DEFAULT>
+			</CONTROL>
+		</CONTENT>
+	</CONTROL>
+</CONTENT>
+<BDCONTENT>
+	<NODE ID=33 type="While Loop">
+		<DESC></DESC>
+		<BDCONTENT>
+			<CONTROL ID=80 type="Numeric Constant" name="milliseconds to wait">
+				<DESC></DESC>
+				<TIP></TIP>
+				<PARTS>
+				</PARTS>
+			</CONTROL>
+			<CONTROL ID=80 type="Numeric Constant" name="millisecond timer value">
+				<DESC></DESC>
+				<TIP></TIP>
+				<PARTS>
+				</PARTS>
+			</CONTROL>
+			<NODE ID=47 type="Function" primID=54494157 primName="Wait (ms)">
+				<DESC></DESC>
+			</NODE>
+			<NODE ID=44 type="Select">
+				<DESC></DESC>
+				<BDCONTENT>
+					<CONTROL ID=87 type="Enum" name="Disabled">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=12 order=0 type="Ring Text"><MLABEL><STRINGS></STRINGS></MLABEL></PART>
+						</PARTS>
+					</CONTROL>
+					<NODE ID=140 type="Property Node" name="Submit">
+						<DESC></DESC>
+					</NODE>
+				</BDCONTENT>
+				<BDCONTENT>
+					<CONTROL ID=87 type="Enum" name="Disabled">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=12 order=0 type="Ring Text"><MLABEL><STRINGS></STRINGS></MLABEL></PART>
+						</PARTS>
+					</CONTROL>
+					<NODE ID=140 type="Property Node" name="Submit">
+						<DESC></DESC>
+					</NODE>
+					<CONTROL ID=81 type="String Constant" name="format string">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><STRING>%f</STRING></DEFAULT>
+					</CONTROL>
+					<CONTROL ID=82 type="Array Constant" name="path">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+						</PARTS>
+						<DEFAULT>
+							<ARRAY nElems=1>
+								<STRING>plot_all_power_tsv</STRING>
+							</ARRAY>
+						</DEFAULT>
+						<CONTENT>
+							<CONTROL ID=81 type="String Constant" >
+								<DESC></DESC>
+								<TIP></TIP>
+								<PARTS>
+									<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+								</PARTS>
+								<DEFAULT><SAME_AS_LABEL></DEFAULT>
+							</CONTROL>
+						</CONTENT>
+					</CONTROL>
+					<CONTROL ID=79 type="Boolean Constant" name="enable LabVIEW extensions? (T)">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+						</PARTS>
+					</CONTROL>
+					<NODE ID=47 type="Function" primID=20413254 primName="Spreadsheet String To Array">
+						<DESC></DESC>
+					</NODE>
+					<NODE ID=47 type="Function" primID=4E534A55 primName="Unflatten From JSON">
+						<DESC></DESC>
+					</NODE>
+					<CONTROL ID=81 type="String Constant" name="format string">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><STRING>%f</STRING></DEFAULT>
+					</CONTROL>
+					<CONTROL ID=82 type="Array Constant" name="path">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+						</PARTS>
+						<DEFAULT>
+							<ARRAY nElems=1>
+								<STRING>plot_pv2_switch_tsv</STRING>
+							</ARRAY>
+						</DEFAULT>
+						<CONTENT>
+							<CONTROL ID=81 type="String Constant" >
+								<DESC></DESC>
+								<TIP></TIP>
+								<PARTS>
+									<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+								</PARTS>
+								<DEFAULT><SAME_AS_LABEL></DEFAULT>
+							</CONTROL>
+						</CONTENT>
+					</CONTROL>
+					<CONTROL ID=79 type="Boolean Constant" name="enable LabVIEW extensions? (T)">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+						</PARTS>
+					</CONTROL>
+					<NODE ID=47 type="Function" primID=20413254 primName="Spreadsheet String To Array">
+						<DESC></DESC>
+					</NODE>
+					<NODE ID=47 type="Function" primID=4E534A55 primName="Unflatten From JSON">
+						<DESC></DESC>
+					</NODE>
+					<CONTROL ID=81 type="String Constant" name="format string">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><STRING>%f</STRING></DEFAULT>
+					</CONTROL>
+					<CONTROL ID=82 type="Array Constant" name="path">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+						</PARTS>
+						<DEFAULT>
+							<ARRAY nElems=1>
+								<STRING>plot_pv2_current_tsv</STRING>
+							</ARRAY>
+						</DEFAULT>
+						<CONTENT>
+							<CONTROL ID=81 type="String Constant" >
+								<DESC></DESC>
+								<TIP></TIP>
+								<PARTS>
+									<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+								</PARTS>
+								<DEFAULT><SAME_AS_LABEL></DEFAULT>
+							</CONTROL>
+						</CONTENT>
+					</CONTROL>
+					<CONTROL ID=79 type="Boolean Constant" name="enable LabVIEW extensions? (T)">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+						</PARTS>
+					</CONTROL>
+					<NODE ID=47 type="Function" primID=20413254 primName="Spreadsheet String To Array">
+						<DESC></DESC>
+					</NODE>
+					<NODE ID=47 type="Function" primID=4E534A55 primName="Unflatten From JSON">
+						<DESC></DESC>
+					</NODE>
+					<CONTROL ID=81 type="String Constant" name="format string">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><STRING>%f</STRING></DEFAULT>
+					</CONTROL>
+					<CONTROL ID=82 type="Array Constant" name="path">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+						</PARTS>
+						<DEFAULT>
+							<ARRAY nElems=1>
+								<STRING>plot_load3_tsv</STRING>
+							</ARRAY>
+						</DEFAULT>
+						<CONTENT>
+							<CONTROL ID=81 type="String Constant" >
+								<DESC></DESC>
+								<TIP></TIP>
+								<PARTS>
+									<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+								</PARTS>
+								<DEFAULT><SAME_AS_LABEL></DEFAULT>
+							</CONTROL>
+						</CONTENT>
+					</CONTROL>
+					<CONTROL ID=79 type="Boolean Constant" name="enable LabVIEW extensions? (T)">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+						</PARTS>
+					</CONTROL>
+					<NODE ID=47 type="Function" primID=20413254 primName="Spreadsheet String To Array">
+						<DESC></DESC>
+					</NODE>
+					<NODE ID=47 type="Function" primID=4E534A55 primName="Unflatten From JSON">
+						<DESC></DESC>
+					</NODE>
+					<CONTROL ID=81 type="String Constant" name="format string">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><STRING>%f</STRING></DEFAULT>
+					</CONTROL>
+					<CONTROL ID=82 type="Array Constant" name="path">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+						</PARTS>
+						<DEFAULT>
+							<ARRAY nElems=1>
+								<STRING>plot_pv1_tsv</STRING>
+							</ARRAY>
+						</DEFAULT>
+						<CONTENT>
+							<CONTROL ID=81 type="String Constant" >
+								<DESC></DESC>
+								<TIP></TIP>
+								<PARTS>
+									<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+								</PARTS>
+								<DEFAULT><SAME_AS_LABEL></DEFAULT>
+							</CONTROL>
+						</CONTENT>
+					</CONTROL>
+					<CONTROL ID=79 type="Boolean Constant" name="enable LabVIEW extensions? (T)">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+						</PARTS>
+					</CONTROL>
+					<NODE ID=47 type="Function" primID=20413254 primName="Spreadsheet String To Array">
+						<DESC></DESC>
+					</NODE>
+					<NODE ID=47 type="Function" primID=4E534A55 primName="Unflatten From JSON">
+						<DESC></DESC>
+					</NODE>
+					<CONTROL ID=81 type="String Constant" name="format string">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><STRING>{""schema_version"":1,""scenario_id"":""labview_day"",""horizon_hours"":24,""input_format"":""table_v1"",""initial_table"":%s,""event_table"":%s}</STRING></DEFAULT>
+					</CONTROL>
+					<NODE ID=147 type="Format Into String">
+						<DESC></DESC>
+					</NODE>
+					<NODE ID=47 type="Function" primID=4E534A46 primName="Flatten To JSON">
+						<DESC></DESC>
+					</NODE>
+					<NODE ID=47 type="Function" primID=4E534A46 primName="Flatten To JSON">
+						<DESC></DESC>
+					</NODE>
+					<CONTROL ID=81 type="String Constant" name="format string">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><STRING>{""operation"":""%s"",""scenario"":%s}</STRING></DEFAULT>
+					</CONTROL>
+					<NODE ID=147 type="Format Into String">
+						<DESC></DESC>
+					</NODE>
+					<NODE ID=49 type="SubVI" subVIName="TCP_Write_Frame.vi">
+						<DESC></DESC>
+					</NODE>
+					<CONTROL ID=80 type="Numeric Constant" name="port">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+						</PARTS>
+					</CONTROL>
+					<CONTROL ID=81 type="String Constant" name="address">
+						<DESC></DESC>
+						<TIP></TIP>
+						<PARTS>
+							<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+						</PARTS>
+						<DEFAULT><STRING>127.0.0.2</STRING></DEFAULT>
+					</CONTROL>
+					<NODE ID=47 type="Function" primID=434F4354 primName="TCP Open Connection">
+						<DESC></DESC>
+					</NODE>
+					<NODE ID=33 type="While Loop">
+						<DESC></DESC>
+						<BDCONTENT>
+							<NODE ID=47 type="Function" primID=2020524F primName="Or">
+								<DESC></DESC>
+							</NODE>
+							<NODE ID=47 type="Function" primID=2020524F primName="Or">
+								<DESC></DESC>
+							</NODE>
+							<LABEL><STEXT>terminal</STEXT></LABEL>
+							<CONTROL ID=82 type="Array Constant" name="path">
+								<DESC></DESC>
+								<TIP></TIP>
+								<PARTS>
+								</PARTS>
+								<DEFAULT>
+									<ARRAY nElems=1>
+										<STRING>terminal</STRING>
+									</ARRAY>
+								</DEFAULT>
+								<CONTENT>
+									<CONTROL ID=81 type="String Constant" >
+										<DESC></DESC>
+										<TIP></TIP>
+										<PARTS>
+											<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+										</PARTS>
+										<DEFAULT><SAME_AS_LABEL></DEFAULT>
+									</CONTROL>
+								</CONTENT>
+							</CONTROL>
+							<NODE ID=47 type="Function" primID=4E534A55 primName="Unflatten From JSON">
+								<DESC></DESC>
+							</NODE>
+							<LABEL><STEXT>status</STEXT></LABEL>
+							<CONTROL ID=82 type="Array Constant" name="path">
+								<DESC></DESC>
+								<TIP></TIP>
+								<PARTS>
+								</PARTS>
+								<DEFAULT>
+									<ARRAY nElems=1>
+										<STRING>status</STRING>
+									</ARRAY>
+								</DEFAULT>
+								<CONTENT>
+									<CONTROL ID=81 type="String Constant" >
+										<DESC></DESC>
+										<TIP></TIP>
+										<PARTS>
+											<PART ID=11 order=0 type="Text"><LABEL><STEXT></STEXT></LABEL></PART>
+										</PARTS>
+										<DEFAULT><SAME_AS_LABEL></DEFAULT>
+									</CONTROL>
+								</CONTENT>
+							</CONTROL>
+							<NODE ID=47 type="Function" primID=4E534A55 primName="Unflatten From JSON">
+								<DESC></DESC>
+							</NODE>
+							<NODE ID=49 type="SubVI" subVIName="TCP_Read_Frame.vi">
+								<DESC></DESC>
+							</NODE>
+							<PART ID=8024 order=0 type=""><LABEL><STEXT><FONT style='B' color=FFFFFF>TCP Client Loop</STEXT></LABEL></PART>
+						</BDCONTENT>
+					</NODE>
+					<NODE ID=47 type="Function" primID=4E434354 primName="TCP Close Connection">
+						<DESC></DESC>
+					</NODE>
+				</BDCONTENT>
+			</NODE>
+		</BDCONTENT>
+	</NODE>
+</BDCONTENT>
+</VI>
+
+

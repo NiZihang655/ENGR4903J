@@ -1,0 +1,7 @@
+# LabVIEW binary files
+*.vi binary
+*.ctl binary
+
+# MATLAB / Simulink binary files
+*.slx binary
+*.mat binary

@@ -1,0 +1,2022 @@
+{
+  "job_id": "07adfccd6d3045d99c0df919205a7ca3",
+  "scenario_sha256": "b3d4eb9c3ec033f1bc028183c515f8dcb2d5d51902b41456845f53e86a704b60",
+  "intervals": [
+    {
+      "effective_start_seconds": 0,
+      "effective_end_seconds": 3600,
+      "records": {
+        "PV1": {
+          "P": 0.2558645576657776,
+          "status": "NORMAL",
+          "measured_signed_w": -0.2558645576657776
+        },
+        "Hospital": {
+          "P": 430.2031063113633,
+          "status": "NORMAL",
+          "measured_signed_w": 430.2031063113633
+        },
+        "Gen1": {
+          "P": 2258.663437442436,
+          "status": "NORMAL",
+          "measured_signed_w": 2258.663437442436
+        },
+        "WT1": {
+          "P": 387.2044512707451,
+          "status": "NORMAL",
+          "measured_signed_w": 387.2044512707451
+        },
+        "CommCenter": {
+          "P": 6611.533328144069,
+          "status": "NORMAL",
+          "measured_signed_w": 6611.533328144069
+        },
+        "DESD1": {
+          "P": 689.8963403508752,
+          "status": "NORMAL",
+          "measured_signed_w": 689.8963403508752,
+          "soc_pct": 80.0,
+          "voltage_v": 499.996499528011
+        },
+        "DESD2": {
+          "P": 569.1577756113699,
+          "status": "NORMAL",
+          "measured_signed_w": 569.1577756113699,
+          "soc_pct": 80.0,
+          "voltage_v": 499.994999542515
+        },
+        "Gen2": {
+          "P": 3007.8192231219323,
+          "status": "NORMAL",
+          "measured_signed_w": 3007.8192231219323
+        },
+        "ResArea1": {
+          "P": 135.21506669445887,
+          "status": "NORMAL",
+          "measured_signed_w": 135.21506669445887
+        },
+        "DESD3": {
+          "P": 844.3154977673465,
+          "status": "NORMAL",
+          "measured_signed_w": 844.3154977673465,
+          "soc_pct": 80.0,
+          "voltage_v": 499.997999515006
+        },
+        "PV2": {
+          "P": 0.24999949925075182,
+          "status": "NORMAL",
+          "measured_signed_w": -0.24999949925075182
+        },
+        "DESD4": {
+          "P": 610.705402763362,
+          "status": "NORMAL",
+          "measured_signed_w": 610.705402763362,
+          "soc_pct": 80.0,
+          "voltage_v": 499.997499512008
+        },
+        "ResArea2": {
+          "P": 1061.5376909611286,
+          "status": "NORMAL",
+          "measured_signed_w": 1061.5376909611286
+        },
+        "GRID": {
+          "P": -129.77880027396168,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 3600,
+      "effective_end_seconds": 7200,
+      "records": {
+        "PV1": {
+          "P": 0.25513202013069824,
+          "status": "NORMAL",
+          "measured_signed_w": -0.25513202013069824
+        },
+        "Hospital": {
+          "P": 428.05314465011475,
+          "status": "NORMAL",
+          "measured_signed_w": 428.05314465011475
+        },
+        "Gen1": {
+          "P": 2289.7998168813924,
+          "status": "NORMAL",
+          "measured_signed_w": 2289.7998168813924
+        },
+        "WT1": {
+          "P": 400.3337845697277,
+          "status": "NORMAL",
+          "measured_signed_w": 400.3337845697277
+        },
+        "CommCenter": {
+          "P": 6449.184780529835,
+          "status": "NORMAL",
+          "measured_signed_w": 6449.184780529835
+        },
+        "DESD1": {
+          "P": 615.5931492292841,
+          "status": "NORMAL",
+          "measured_signed_w": 615.5931492292841,
+          "soc_pct": 74.2508638304093,
+          "voltage_v": 504.127161724425
+        },
+        "DESD2": {
+          "P": 492.7962763418688,
+          "status": "NORMAL",
+          "measured_signed_w": 492.7962763418688,
+          "soc_pct": 73.6760247154293,
+          "voltage_v": 506.070102620624
+        },
+        "Gen2": {
+          "P": 3042.916600465422,
+          "status": "NORMAL",
+          "measured_signed_w": 3042.916600465422
+        },
+        "ResArea1": {
+          "P": 128.47950270862165,
+          "status": "NORMAL",
+          "measured_signed_w": 128.47950270862165
+        },
+        "DESD3": {
+          "P": 772.9290408891064,
+          "status": "NORMAL",
+          "measured_signed_w": 772.9290408891064,
+          "soc_pct": 74.7230281389544,
+          "voltage_v": 494.926731131028
+        },
+        "PV2": {
+          "P": 0.24999949925075182,
+          "status": "NORMAL",
+          "measured_signed_w": -0.24999949925075182
+        },
+        "DESD4": {
+          "P": 535.0985753615072,
+          "status": "NORMAL",
+          "measured_signed_w": 535.0985753615072,
+          "soc_pct": 73.8929459723666,
+          "voltage_v": 503.676988335753
+        },
+        "ResArea2": {
+          "P": 1056.3102347164988,
+          "status": "NORMAL",
+          "measured_signed_w": 1056.3102347164988
+        },
+        "GRID": {
+          "P": -87.94471265261927,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 7200,
+      "effective_end_seconds": 10800,
+      "records": {
+        "PV1": {
+          "P": 0.25393727581092906,
+          "status": "NORMAL",
+          "measured_signed_w": -0.25393727581092906
+        },
+        "Hospital": {
+          "P": 420.82193542556485,
+          "status": "NORMAL",
+          "measured_signed_w": 420.82193542556485
+        },
+        "Gen1": {
+          "P": 2280.6263500719947,
+          "status": "NORMAL",
+          "measured_signed_w": 2280.6263500719947
+        },
+        "WT1": {
+          "P": 716.7198114260539,
+          "status": "NORMAL",
+          "measured_signed_w": 716.7198114260539
+        },
+        "CommCenter": {
+          "P": 6320.616776187821,
+          "status": "NORMAL",
+          "measured_signed_w": 6320.616776187821
+        },
+        "DESD1": {
+          "P": 496.0265118779664,
+          "status": "NORMAL",
+          "measured_signed_w": 496.0265118779664,
+          "soc_pct": 69.1209209201655,
+          "voltage_v": 503.176366958762
+        },
+        "DESD2": {
+          "P": 373.21341774622954,
+          "status": "NORMAL",
+          "measured_signed_w": 373.21341774622954,
+          "soc_pct": 68.2005105338532,
+          "voltage_v": 504.650599386849
+        },
+        "Gen2": {
+          "P": 3017.5323774796584,
+          "status": "NORMAL",
+          "measured_signed_w": 3017.5323774796584
+        },
+        "ResArea1": {
+          "P": 133.75800451377114,
+          "status": "NORMAL",
+          "measured_signed_w": 133.75800451377114
+        },
+        "DESD3": {
+          "P": 653.3659761508866,
+          "status": "NORMAL",
+          "measured_signed_w": 653.3659761508866,
+          "soc_pct": 69.8922216333977,
+          "voltage_v": 495.591443068945
+        },
+        "PV2": {
+          "P": 0.2499994992507518,
+          "status": "NORMAL",
+          "measured_signed_w": -0.2499994992507518
+        },
+        "DESD4": {
+          "P": 415.5318411878081,
+          "status": "NORMAL",
+          "measured_signed_w": 415.5318411878081,
+          "soc_pct": 68.5419602187515,
+          "voltage_v": 503.235834792294
+        },
+        "ResArea2": {
+          "P": 1038.4573615069708,
+          "status": "NORMAL",
+          "measured_signed_w": 1038.4573615069708
+        },
+        "GRID": {
+          "P": -39.866145081529794,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 10800,
+      "effective_end_seconds": 14400,
+      "records": {
+        "PV1": {
+          "P": 0.2538416385235091,
+          "status": "NORMAL",
+          "measured_signed_w": -0.2538416385235091
+        },
+        "Hospital": {
+          "P": 416.8710966836551,
+          "status": "NORMAL",
+          "measured_signed_w": 416.8710966836551
+        },
+        "Gen1": {
+          "P": 2279.971565860634,
+          "status": "NORMAL",
+          "measured_signed_w": 2279.971565860634
+        },
+        "WT1": {
+          "P": 743.5877422733391,
+          "status": "NORMAL",
+          "measured_signed_w": 743.5877422733391
+        },
+        "CommCenter": {
+          "P": 6321.6754846427875,
+          "status": "NORMAL",
+          "measured_signed_w": 6321.6754846427875
+        },
+        "DESD1": {
+          "P": 487.26364908283983,
+          "status": "NORMAL",
+          "measured_signed_w": 487.26364908283983,
+          "soc_pct": 64.9873666545156,
+          "voltage_v": 503.105539332883
+        },
+        "DESD2": {
+          "P": 364.4536111770531,
+          "status": "NORMAL",
+          "measured_signed_w": 364.4536111770531,
+          "soc_pct": 64.0536947811173,
+          "voltage_v": 504.549136264722
+        },
+        "Gen2": {
+          "P": 3015.484817318108,
+          "status": "NORMAL",
+          "measured_signed_w": 3015.484817318108
+        },
+        "ResArea1": {
+          "P": 138.14881229454875,
+          "status": "NORMAL",
+          "measured_signed_w": 138.14881229454875
+        },
+        "DESD3": {
+          "P": 644.5748087184114,
+          "status": "NORMAL",
+          "measured_signed_w": 644.5748087184114,
+          "soc_pct": 65.8086842824549,
+          "voltage_v": 495.594552716542
+        },
+        "PV2": {
+          "P": 0.2499994992507531,
+          "status": "NORMAL",
+          "measured_signed_w": -0.2499994992507531
+        },
+        "DESD4": {
+          "P": 406.76053501872013,
+          "status": "NORMAL",
+          "measured_signed_w": 406.76053501872013,
+          "soc_pct": 64.3866418068734,
+          "voltage_v": 503.229343982333
+        },
+        "ResArea2": {
+          "P": 1028.7043727012835,
+          "status": "NORMAL",
+          "measured_signed_w": 1028.7043727012835
+        },
+        "GRID": {
+          "P": -37.20080426460572,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 14400,
+      "effective_end_seconds": 18000,
+      "records": {
+        "PV1": {
+          "P": 0.2537182502285353,
+          "status": "NORMAL",
+          "measured_signed_w": -0.2537182502285353
+        },
+        "Hospital": {
+          "P": 421.07809964863486,
+          "status": "NORMAL",
+          "measured_signed_w": 421.07809964863486
+        },
+        "Gen1": {
+          "P": 2278.9475460564518,
+          "status": "NORMAL",
+          "measured_signed_w": 2278.9475460564518
+        },
+        "WT1": {
+          "P": 807.5503885962434,
+          "status": "NORMAL",
+          "measured_signed_w": 807.5503885962434
+        },
+        "CommCenter": {
+          "P": 6324.496825445595,
+          "status": "NORMAL",
+          "measured_signed_w": 6324.496825445595
+        },
+        "DESD1": {
+          "P": 473.9123140948886,
+          "status": "NORMAL",
+          "measured_signed_w": 473.9123140948886,
+          "soc_pct": 60.926836245492,
+          "voltage_v": 503.009154214529
+        },
+        "DESD2": {
+          "P": 351.10245531705203,
+          "status": "NORMAL",
+          "measured_signed_w": 351.10245531705203,
+          "soc_pct": 60.0042102124832,
+          "voltage_v": 504.400150238897
+        },
+        "Gen2": {
+          "P": 3012.662344381873,
+          "status": "NORMAL",
+          "measured_signed_w": 3012.662344381873
+        },
+        "ResArea1": {
+          "P": 133.61555917955647,
+          "status": "NORMAL",
+          "measured_signed_w": 133.61555917955647
+        },
+        "DESD3": {
+          "P": 631.2248426521317,
+          "status": "NORMAL",
+          "measured_signed_w": 631.2248426521317,
+          "soc_pct": 61.780091727965,
+          "voltage_v": 495.690939967086
+        },
+        "PV2": {
+          "P": 0.2499994992507531,
+          "status": "NORMAL",
+          "measured_signed_w": -0.2499994992507531
+        },
+        "DESD4": {
+          "P": 393.4085433989138,
+          "status": "NORMAL",
+          "measured_signed_w": 393.4085433989138,
+          "soc_pct": 60.319036456686,
+          "voltage_v": 503.145197301626
+        },
+        "ResArea2": {
+          "P": 1039.087749161152,
+          "status": "NORMAL",
+          "measured_signed_w": 1039.087749161152
+        },
+        "GRID": {
+          "P": -31.03391881209518,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 18000,
+      "effective_end_seconds": 21600,
+      "records": {
+        "PV1": {
+          "P": 0.25359884783959064,
+          "status": "NORMAL",
+          "measured_signed_w": -0.25359884783959064
+        },
+        "Hospital": {
+          "P": 432.7504479960795,
+          "status": "NORMAL",
+          "measured_signed_w": 432.7504479960795
+        },
+        "Gen1": {
+          "P": 2278.0880329851007,
+          "status": "NORMAL",
+          "measured_signed_w": 2278.0880329851007
+        },
+        "WT1": {
+          "P": 743.5941987785048,
+          "status": "NORMAL",
+          "measured_signed_w": 743.5941987785048
+        },
+        "CommCenter": {
+          "P": 6179.903313284532,
+          "status": "NORMAL",
+          "measured_signed_w": 6179.903313284532
+        },
+        "DESD1": {
+          "P": 462.7072375321937,
+          "status": "NORMAL",
+          "measured_signed_w": 462.7072375321937,
+          "soc_pct": 56.9775669613677,
+          "voltage_v": 502.912667755612
+        },
+        "DESD2": {
+          "P": 339.89740475595437,
+          "status": "NORMAL",
+          "measured_signed_w": 339.89740475595437,
+          "soc_pct": 56.1030718200716,
+          "voltage_v": 504.25964526049
+        },
+        "Gen2": {
+          "P": 3010.3311100396813,
+          "status": "NORMAL",
+          "measured_signed_w": 3010.3311100396813
+        },
+        "ResArea1": {
+          "P": 137.74224533691952,
+          "status": "NORMAL",
+          "measured_signed_w": 137.74224533691952
+        },
+        "DESD3": {
+          "P": 620.0209817056791,
+          "status": "NORMAL",
+          "measured_signed_w": 620.0209817056791,
+          "soc_pct": 57.8349364613889,
+          "voltage_v": 495.866084602324
+        },
+        "PV2": {
+          "P": 0.24999949925075313,
+          "status": "NORMAL",
+          "measured_signed_w": -0.24999949925075313
+        },
+        "DESD4": {
+          "P": 382.20298461775144,
+          "status": "NORMAL",
+          "measured_signed_w": 382.20298461775144,
+          "soc_pct": 56.3849510226968,
+          "voltage_v": 503.018468231035
+        },
+        "ResArea2": {
+          "P": 1067.8998067851999,
+          "status": "NORMAL",
+          "measured_signed_w": 1067.8998067851999
+        },
+        "GRID": {
+          "P": -19.04973535922454,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 21600,
+      "effective_end_seconds": 25200,
+      "records": {
+        "PV1": {
+          "P": 33.738929354500534,
+          "status": "NORMAL",
+          "measured_signed_w": 33.738929354500534
+        },
+        "Hospital": {
+          "P": 448.33268972058625,
+          "status": "NORMAL",
+          "measured_signed_w": 448.33268972058625
+        },
+        "Gen1": {
+          "P": 2283.903522486612,
+          "status": "NORMAL",
+          "measured_signed_w": 2283.903522486612
+        },
+        "WT1": {
+          "P": 554.3647180720568,
+          "status": "NORMAL",
+          "measured_signed_w": 554.3647180720568
+        },
+        "CommCenter": {
+          "P": 6313.548092477726,
+          "status": "NORMAL",
+          "measured_signed_w": 6313.548092477726
+        },
+        "DESD1": {
+          "P": 538.6555835940712,
+          "status": "NORMAL",
+          "measured_signed_w": 538.6555835940712,
+          "soc_pct": 53.1216733152663,
+          "voltage_v": 503.66309523247
+        },
+        "DESD2": {
+          "P": 415.8307905597831,
+          "status": "NORMAL",
+          "measured_signed_w": 415.8307905597831,
+          "soc_pct": 52.3264339894501,
+          "voltage_v": 505.379116845273
+        },
+        "Gen2": {
+          "P": 3026.23766331515,
+          "status": "NORMAL",
+          "measured_signed_w": 3026.23766331515
+        },
+        "ResArea1": {
+          "P": 132.0137229933643,
+          "status": "NORMAL",
+          "measured_signed_w": 132.0137229933643
+        },
+        "DESD3": {
+          "P": 695.9403703891046,
+          "status": "NORMAL",
+          "measured_signed_w": 695.9403703891046,
+          "soc_pct": 53.9598053257285,
+          "voltage_v": 495.319801444591
+        },
+        "PV2": {
+          "P": 43.45457566808219,
+          "status": "NORMAL",
+          "measured_signed_w": 43.45457566808219
+        },
+        "DESD4": {
+          "P": 458.1413748257526,
+          "status": "NORMAL",
+          "measured_signed_w": 458.1413748257526,
+          "soc_pct": 52.5629211765192,
+          "voltage_v": 503.224529036145
+        },
+        "ResArea2": {
+          "P": 1106.3634039861795,
+          "status": "NORMAL",
+          "measured_signed_w": 1106.3634039861795
+        },
+        "GRID": {
+          "P": -50.009619087258216,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 25200,
+      "effective_end_seconds": 28800,
+      "records": {
+        "PV1": {
+          "P": 141.9527364638533,
+          "status": "NORMAL",
+          "measured_signed_w": 141.9527364638533
+        },
+        "Hospital": {
+          "P": 460.8618052158854,
+          "status": "NORMAL",
+          "measured_signed_w": 460.8618052158854
+        },
+        "Gen1": {
+          "P": 2287.253049066932,
+          "status": "NORMAL",
+          "measured_signed_w": 2287.253049066932
+        },
+        "WT1": {
+          "P": 335.92885325306884,
+          "status": "NORMAL",
+          "measured_signed_w": 335.92885325306884
+        },
+        "CommCenter": {
+          "P": 6443.40980045006,
+          "status": "NORMAL",
+          "measured_signed_w": 6443.40980045006
+        },
+        "DESD1": {
+          "P": 582.3969038641261,
+          "status": "NORMAL",
+          "measured_signed_w": 582.3969038641261,
+          "soc_pct": 48.6328767853156,
+          "voltage_v": 504.403060009834
+        },
+        "DESD2": {
+          "P": 459.5650420651935,
+          "status": "NORMAL",
+          "measured_signed_w": 459.5650420651935,
+          "soc_pct": 47.7060918721189,
+          "voltage_v": 506.502910819892
+        },
+        "Gen2": {
+          "P": 3035.5054193309193,
+          "status": "NORMAL",
+          "measured_signed_w": 3035.5054193309193
+        },
+        "ResArea1": {
+          "P": 146.57475127141586,
+          "status": "NORMAL",
+          "measured_signed_w": 146.57475127141586
+        },
+        "DESD3": {
+          "P": 739.6778964788042,
+          "status": "NORMAL",
+          "measured_signed_w": 739.6778964788042,
+          "soc_pct": 49.6101780107966,
+          "voltage_v": 494.667309591426
+        },
+        "PV2": {
+          "P": 182.58437409306148,
+          "status": "NORMAL",
+          "measured_signed_w": 182.58437409306148
+        },
+        "DESD4": {
+          "P": 501.8809427624153,
+          "status": "NORMAL",
+          "measured_signed_w": 501.8809427624153,
+          "soc_pct": 47.9815074282618,
+          "voltage_v": 503.316952482106
+        },
+        "ResArea2": {
+          "P": 1137.2933495220439,
+          "status": "NORMAL",
+          "measured_signed_w": 1137.2933495220439
+        },
+        "GRID": {
+          "P": -78.60551091896741,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 28800,
+      "effective_end_seconds": 32400,
+      "records": {
+        "PV1": {
+          "P": 0.2546344545992894,
+          "status": "OFFLINE",
+          "measured_signed_w": -0.2546344545992894
+        },
+        "Hospital": {
+          "P": 476.4017192162893,
+          "status": "NORMAL",
+          "measured_signed_w": 476.4017192162893
+        },
+        "Gen1": {
+          "P": 2286.3496424243467,
+          "status": "NORMAL",
+          "measured_signed_w": 2286.3496424243467
+        },
+        "WT1": {
+          "P": 203.82749955596606,
+          "status": "NORMAL",
+          "measured_signed_w": 203.82749955596606
+        },
+        "CommCenter": {
+          "P": 6435.987598704344,
+          "status": "NORMAL",
+          "measured_signed_w": 6435.987598704344
+        },
+        "DESD1": {
+          "P": 570.5937364116215,
+          "status": "NORMAL",
+          "measured_signed_w": 570.5937364116215,
+          "soc_pct": 43.7795692531139,
+          "voltage_v": 503.722804544651
+        },
+        "DESD2": {
+          "P": 447.79472624006854,
+          "status": "NORMAL",
+          "measured_signed_w": 447.79472624006854,
+          "soc_pct": 42.5998136269495,
+          "voltage_v": 505.490279618968
+        },
+        "Gen2": {
+          "P": 3033.1224731478374,
+          "status": "NORMAL",
+          "measured_signed_w": 3033.1224731478374
+        },
+        "ResArea1": {
+          "P": 154.67093670952096,
+          "status": "NORMAL",
+          "measured_signed_w": 154.67093670952096
+        },
+        "DESD3": {
+          "P": 727.9101448461345,
+          "status": "NORMAL",
+          "measured_signed_w": 727.9101448461345,
+          "soc_pct": 44.9871911578035,
+          "voltage_v": 494.39349472057
+        },
+        "PV2": {
+          "P": 563.8083223895885,
+          "status": "NORMAL",
+          "measured_signed_w": 563.8083223895885
+        },
+        "DESD4": {
+          "P": 490.1004866944658,
+          "status": "NORMAL",
+          "measured_signed_w": 490.1004866944658,
+          "soc_pct": 42.9626980006369,
+          "voltage_v": 503.159958278451
+        },
+        "ResArea2": {
+          "P": 1175.6542436801194,
+          "status": "NORMAL",
+          "measured_signed_w": 1175.6542436801194
+        },
+        "GRID": {
+          "P": -81.04716785435448,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 32400,
+      "effective_end_seconds": 36000,
+      "records": {
+        "PV1": {
+          "P": 0.25366976861247054,
+          "status": "OFFLINE",
+          "measured_signed_w": -0.25366976861247054
+        },
+        "Hospital": {
+          "P": 481.28555224420705,
+          "status": "NORMAL",
+          "measured_signed_w": 481.28555224420705
+        },
+        "Gen1": {
+          "P": 2278.9784675220067,
+          "status": "NORMAL",
+          "measured_signed_w": 2278.9784675220067
+        },
+        "WT1": {
+          "P": 275.7845358570491,
+          "status": "NORMAL",
+          "measured_signed_w": 275.7845358570491
+        },
+        "CommCenter": {
+          "P": 6711.834627768555,
+          "status": "NORMAL",
+          "measured_signed_w": 6711.834627768555
+        },
+        "DESD1": {
+          "P": 474.5347982394609,
+          "status": "NORMAL",
+          "measured_signed_w": 474.5347982394609,
+          "soc_pct": 39.0246214496836,
+          "voltage_v": 502.954776621278
+        },
+        "DESD2": {
+          "P": 351.722468205484,
+          "status": "NORMAL",
+          "measured_signed_w": 351.722468205484,
+          "soc_pct": 37.6243166687267,
+          "voltage_v": 504.345659541237
+        },
+        "Gen2": {
+          "P": 3012.5743491811754,
+          "status": "NORMAL",
+          "measured_signed_w": 3012.5743491811754
+        },
+        "ResArea1": {
+          "P": 161.00867121529845,
+          "status": "NORMAL",
+          "measured_signed_w": 161.00867121529845
+        },
+        "DESD3": {
+          "P": 631.8421966099871,
+          "status": "NORMAL",
+          "measured_signed_w": 631.8421966099871,
+          "soc_pct": 40.4377527525151,
+          "voltage_v": 493.639187788425
+        },
+        "PV2": {
+          "P": 1209.40062343167,
+          "status": "NORMAL",
+          "measured_signed_w": 1209.40062343167
+        },
+        "DESD4": {
+          "P": 394.037368999046,
+          "status": "NORMAL",
+          "measured_signed_w": 394.037368999046,
+          "soc_pct": 38.0616931336922,
+          "voltage_v": 502.730114502974
+        },
+        "ResArea2": {
+          "P": 1187.7142519742151,
+          "status": "NORMAL",
+          "measured_signed_w": 1187.7142519742151
+        },
+        "GRID": {
+          "P": -87.28537461221458,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 36000,
+      "effective_end_seconds": 39600,
+      "records": {
+        "PV1": {
+          "P": 0.2522405720507224,
+          "status": "OFFLINE",
+          "measured_signed_w": -0.2522405720507224
+        },
+        "Hospital": {
+          "P": 484.3614811652878,
+          "status": "NORMAL",
+          "measured_signed_w": 484.3614811652878
+        },
+        "Gen1": {
+          "P": 2266.7189660686945,
+          "status": "NORMAL",
+          "measured_signed_w": 2266.7189660686945
+        },
+        "WT1": {
+          "P": 350.99234733961003,
+          "status": "NORMAL",
+          "measured_signed_w": 350.99234733961003
+        },
+        "CommCenter": {
+          "P": 6845.0172352829695,
+          "status": "NORMAL",
+          "measured_signed_w": 6845.0172352829695
+        },
+        "DESD1": {
+          "P": 314.28056553052755,
+          "status": "NORMAL",
+          "measured_signed_w": 314.28056553052755,
+          "soc_pct": 35.0701647976881,
+          "voltage_v": 501.850573666572
+        },
+        "DESD2": {
+          "P": 191.47639855320114,
+          "status": "NORMAL",
+          "measured_signed_w": 191.47639855320114,
+          "soc_pct": 33.7162892442211,
+          "voltage_v": 502.609136493581
+        },
+        "Gen2": {
+          "P": 2978.61968503661,
+          "status": "NORMAL",
+          "measured_signed_w": 2978.61968503661
+        },
+        "ResArea1": {
+          "P": 79.26863862129284,
+          "status": "NORMAL",
+          "measured_signed_w": 79.26863862129284
+        },
+        "DESD3": {
+          "P": 471.5935776822579,
+          "status": "NORMAL",
+          "measured_signed_w": 471.5935776822579,
+          "soc_pct": 36.4887390237024,
+          "voltage_v": 493.09012641518
+        },
+        "PV2": {
+          "P": 1871.6806480616383,
+          "status": "NORMAL",
+          "measured_signed_w": 1871.6806480616383
+        },
+        "DESD4": {
+          "P": 233.7819960652836,
+          "status": "NORMAL",
+          "measured_signed_w": 233.7819960652836,
+          "soc_pct": 34.1213194437015,
+          "voltage_v": 502.048536223315
+        },
+        "ResArea2": {
+          "P": 1195.307671963135,
+          "status": "NORMAL",
+          "measured_signed_w": 1195.307671963135
+        },
+        "GRID": {
+          "P": -75.44139787718814,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 39600,
+      "effective_end_seconds": 43200,
+      "records": {
+        "PV1": {
+          "P": 0.25106792976661985,
+          "status": "OFFLINE",
+          "measured_signed_w": -0.25106792976661985
+        },
+        "Hospital": {
+          "P": 482.54633637168735,
+          "status": "NORMAL",
+          "measured_signed_w": 482.54633637168735
+        },
+        "Gen1": {
+          "P": 2257.6209047427024,
+          "status": "NORMAL",
+          "measured_signed_w": 2257.6209047427024
+        },
+        "WT1": {
+          "P": 573.7901721201767,
+          "status": "NORMAL",
+          "measured_signed_w": 573.7901721201767
+        },
+        "CommCenter": {
+          "P": 6852.76901180416,
+          "status": "NORMAL",
+          "measured_signed_w": 6852.76901180416
+        },
+        "DESD1": {
+          "P": 195.45039087223515,
+          "status": "NORMAL",
+          "measured_signed_w": 195.45039087223515,
+          "soc_pct": 32.4511600849339,
+          "voltage_v": 500.920141094325
+        },
+        "DESD2": {
+          "P": 72.89640988270858,
+          "status": "NORMAL",
+          "measured_signed_w": 72.89640988270858,
+          "soc_pct": 31.5887737047413,
+          "voltage_v": 501.209469463924
+        },
+        "Gen2": {
+          "P": 2953.552633761539,
+          "status": "NORMAL",
+          "measured_signed_w": 2953.552633761539
+        },
+        "ResArea1": {
+          "P": 74.2508690851657,
+          "status": "NORMAL",
+          "measured_signed_w": 74.2508690851657
+        },
+        "DESD3": {
+          "P": 352.76763782038347,
+          "status": "NORMAL",
+          "measured_signed_w": 352.76763782038347,
+          "soc_pct": 33.5412791631886,
+          "voltage_v": 493.272821809401
+        },
+        "PV2": {
+          "P": 2122.064748737107,
+          "status": "NORMAL",
+          "measured_signed_w": 2122.064748737107
+        },
+        "DESD4": {
+          "P": 114.949226596988,
+          "status": "NORMAL",
+          "measured_signed_w": 114.949226596988,
+          "soc_pct": 31.7834994830488,
+          "voltage_v": 501.571660689651
+        },
+        "ResArea2": {
+          "P": 1190.8284446641126,
+          "status": "NORMAL",
+          "measured_signed_w": 1190.8284446641126
+        },
+        "GRID": {
+          "P": -42.948530538478735,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 43200,
+      "effective_end_seconds": 46800,
+      "records": {
+        "PV1": {
+          "P": 1889.6553309489468,
+          "status": "NORMAL",
+          "measured_signed_w": 1889.6553309489468
+        },
+        "Hospital": {
+          "P": 472.0148957153584,
+          "status": "NORMAL",
+          "measured_signed_w": 472.0148957153584
+        },
+        "Gen1": {
+          "P": 2212.0351500179036,
+          "status": "NORMAL",
+          "measured_signed_w": 2212.0351500179036
+        },
+        "WT1": {
+          "P": 845.0398821951634,
+          "status": "NORMAL",
+          "measured_signed_w": 845.0398821951634
+        },
+        "CommCenter": {
+          "P": 6975.743303110398,
+          "status": "NORMAL",
+          "measured_signed_w": 6975.743303110398
+        },
+        "DESD1": {
+          "P": -398.7294926466379,
+          "status": "NORMAL",
+          "measured_signed_w": -398.7294926466379,
+          "soc_pct": 30.8224068276652,
+          "voltage_v": 496.177398802488
+        },
+        "DESD2": {
+          "P": -519.4804063428745,
+          "status": "NORMAL",
+          "measured_signed_w": -519.4804063428745,
+          "soc_pct": 30.7788135949335,
+          "voltage_v": 494.105613538707
+        },
+        "Gen2": {
+          "P": 2827.128286104561,
+          "status": "NORMAL",
+          "measured_signed_w": 2827.128286104561
+        },
+        "ResArea1": {
+          "P": 79.04702450784416,
+          "status": "NORMAL",
+          "measured_signed_w": 79.04702450784416
+        },
+        "DESD3": {
+          "P": -241.36727355604964,
+          "status": "NORMAL",
+          "measured_signed_w": -241.36727355604964,
+          "soc_pct": 31.3364814268113,
+          "voltage_v": 492.016268138037
+        },
+        "PV2": {
+          "P": 2469.9064318812757,
+          "status": "NORMAL",
+          "measured_signed_w": 2469.9064318812757
+        },
+        "DESD4": {
+          "P": -478.8020218150201,
+          "status": "NORMAL",
+          "measured_signed_w": -478.8020218150201,
+          "soc_pct": 30.6340072170791,
+          "voltage_v": 499.186929713986
+        },
+        "ResArea2": {
+          "P": 1164.8340319026872,
+          "status": "NORMAL",
+          "measured_signed_w": 1164.8340319026872
+        },
+        "GRID": {
+          "P": 86.25336844901904,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 46800,
+      "effective_end_seconds": 50400,
+      "records": {
+        "PV1": {
+          "P": 1914.3991172037402,
+          "status": "NORMAL",
+          "measured_signed_w": 1914.3991172037402
+        },
+        "Hospital": {
+          "P": 453.0833431562481,
+          "status": "NORMAL",
+          "measured_signed_w": 453.0833431562481
+        },
+        "Gen1": {
+          "P": 2206.519431913316,
+          "status": "NORMAL",
+          "measured_signed_w": 2206.519431913316
+        },
+        "WT1": {
+          "P": 934.8998865050793,
+          "status": "NORMAL",
+          "measured_signed_w": 934.8998865050793
+        },
+        "CommCenter": {
+          "P": 6842.09461467752,
+          "status": "NORMAL",
+          "measured_signed_w": 6842.09461467752
+        },
+        "DESD1": {
+          "P": -471.93493336792034,
+          "status": "NORMAL",
+          "measured_signed_w": -471.93493336792034,
+          "soc_pct": 34.1451525997206,
+          "voltage_v": 503.206582487086
+        },
+        "DESD2": {
+          "P": -588.419017785784,
+          "status": "NORMAL",
+          "measured_signed_w": -588.419017785784,
+          "soc_pct": 36.5508181098543,
+          "voltage_v": 504.657587230347
+        },
+        "Gen2": {
+          "P": 2811.854170713357,
+          "status": "NORMAL",
+          "measured_signed_w": 2811.854170713357
+        },
+        "ResArea1": {
+          "P": 74.9975207025195,
+          "status": "NORMAL",
+          "measured_signed_w": 74.9975207025195
+        },
+        "DESD3": {
+          "P": -314.6348746291836,
+          "status": "NORMAL",
+          "measured_signed_w": -314.6348746291836,
+          "soc_pct": 32.8450268865366,
+          "voltage_v": 492.382515131934
+        },
+        "PV2": {
+          "P": 2461.5015698547336,
+          "status": "NORMAL",
+          "measured_signed_w": 2461.5015698547336
+        },
+        "DESD4": {
+          "P": -550.4105138297666,
+          "status": "NORMAL",
+          "measured_signed_w": -550.4105138297666,
+          "soc_pct": 35.4220274352292,
+          "voltage_v": 499.015045179293
+        },
+        "ResArea2": {
+          "P": 1118.1037133201548,
+          "status": "NORMAL",
+          "measured_signed_w": 1118.1037133201548
+        },
+        "GRID": {
+          "P": 84.50435527887021,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 50400,
+      "effective_end_seconds": 54000,
+      "records": {
+        "PV1": {
+          "P": 2176.834786615618,
+          "status": "NORMAL",
+          "measured_signed_w": 2176.834786615618
+        },
+        "Hospital": {
+          "P": 447.0329677854552,
+          "status": "NORMAL",
+          "measured_signed_w": 447.0329677854552
+        },
+        "Gen1": {
+          "P": 2252.460609760584,
+          "status": "NORMAL",
+          "measured_signed_w": 2252.460609760584
+        },
+        "WT1": {
+          "P": 509.32358544861523,
+          "status": "NORMAL",
+          "measured_signed_w": 509.32358544861523
+        },
+        "CommCenter": {
+          "P": 6708.946462743267,
+          "status": "NORMAL",
+          "measured_signed_w": 6708.946462743267
+        },
+        "DESD1": {
+          "P": 126.63588546013649,
+          "status": "NORMAL",
+          "measured_signed_w": 126.63588546013649,
+          "soc_pct": 38.0779437111198,
+          "voltage_v": 509.03350720452
+        },
+        "DESD2": {
+          "P": 15.536404053632166,
+          "status": "NORMAL",
+          "measured_signed_w": 15.536404053632166,
+          "soc_pct": 43.0888071963629,
+          "voltage_v": 513.397190393117
+        },
+        "Gen2": {
+          "P": 2939.005342944033,
+          "status": "NORMAL",
+          "measured_signed_w": 2939.005342944033
+        },
+        "ResArea1": {
+          "P": 68.36253864303335,
+          "status": "NORMAL",
+          "measured_signed_w": 68.36253864303335
+        },
+        "DESD3": {
+          "P": 283.9382250092836,
+          "status": "NORMAL",
+          "measured_signed_w": 283.9382250092836,
+          "soc_pct": 34.811494852969,
+          "voltage_v": 493.310090278427
+        },
+        "PV2": {
+          "P": 6.249999997223571e-08,
+          "status": "ISOLATED",
+          "measured_signed_w": -6.249999997223571e-08
+        },
+        "DESD4": {
+          "P": 51.4496919957337,
+          "status": "NORMAL",
+          "measured_signed_w": 51.4496919957337,
+          "soc_pct": 40.9261325735268,
+          "voltage_v": 501.561379678267
+        },
+        "ResArea2": {
+          "P": 1103.1632081317346,
+          "status": "NORMAL",
+          "measured_signed_w": 1103.1632081317346
+        },
+        "GRID": {
+          "P": -27.67935404664604,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 54000,
+      "effective_end_seconds": 57600,
+      "records": {
+        "PV1": {
+          "P": 1865.8654192087154,
+          "status": "NORMAL",
+          "measured_signed_w": 1865.8654192087154
+        },
+        "Hospital": {
+          "P": 444.8522583311859,
+          "status": "NORMAL",
+          "measured_signed_w": 444.8522583311859
+        },
+        "Gen1": {
+          "P": 2261.102828601842,
+          "status": "NORMAL",
+          "measured_signed_w": 2261.102828601842
+        },
+        "WT1": {
+          "P": 484.0236908115033,
+          "status": "NORMAL",
+          "measured_signed_w": 484.0236908115033
+        },
+        "CommCenter": {
+          "P": 6849.4065511194685,
+          "status": "NORMAL",
+          "measured_signed_w": 6849.4065511194685
+        },
+        "DESD1": {
+          "P": 242.39775864633967,
+          "status": "NORMAL",
+          "measured_signed_w": 242.39775864633967,
+          "soc_pct": 37.0226446656185,
+          "voltage_v": 508.626399030749
+        },
+        "DESD2": {
+          "P": 139.72399494074762,
+          "status": "NORMAL",
+          "measured_signed_w": 139.72399494074762,
+          "soc_pct": 42.9161804846559,
+          "voltage_v": 512.80644672498
+        },
+        "Gen2": {
+          "P": 2963.060531842276,
+          "status": "NORMAL",
+          "measured_signed_w": 2963.060531842276
+        },
+        "ResArea1": {
+          "P": 72.09015826980841,
+          "status": "NORMAL",
+          "measured_signed_w": 72.09015826980841
+        },
+        "DESD3": {
+          "P": 398.1189773747904,
+          "status": "NORMAL",
+          "measured_signed_w": 398.1189773747904,
+          "soc_pct": 33.036880946661,
+          "voltage_v": 493.185455307618
+        },
+        "PV2": {
+          "P": 6.24999999999219e-08,
+          "status": "ISOLATED",
+          "measured_signed_w": -6.24999999999219e-08
+        },
+        "DESD4": {
+          "P": 173.89921814972703,
+          "status": "NORMAL",
+          "measured_signed_w": 173.89921814972703,
+          "soc_pct": 40.4116356535693,
+          "voltage_v": 502.077150507521
+        },
+        "ResArea2": {
+          "P": 1097.7783060080133,
+          "status": "NORMAL",
+          "measured_signed_w": 1097.7783060080133
+        },
+        "GRID": {
+          "P": -64.06514590996449,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 57600,
+      "effective_end_seconds": 61200,
+      "records": {
+        "PV1": {
+          "P": 1850.4357327658383,
+          "status": "NORMAL",
+          "measured_signed_w": 1850.4357327658383
+        },
+        "Hospital": {
+          "P": 458.4739295523679,
+          "status": "NORMAL",
+          "measured_signed_w": 458.4739295523679
+        },
+        "Gen1": {
+          "P": 2209.728828515264,
+          "status": "NORMAL",
+          "measured_signed_w": 2209.728828515264
+        },
+        "WT1": {
+          "P": 845.0622184415431,
+          "status": "NORMAL",
+          "measured_signed_w": 845.0622184415431
+        },
+        "CommCenter": {
+          "P": 6838.490941250782,
+          "status": "NORMAL",
+          "measured_signed_w": 6838.490941250782
+        },
+        "DESD1": {
+          "P": -417.97075792478535,
+          "status": "NORMAL",
+          "measured_signed_w": -417.97075792478535,
+          "soc_pct": 35.0026633435658,
+          "voltage_v": 503.455062728499
+        },
+        "DESD2": {
+          "P": -509.9660586275248,
+          "status": "NORMAL",
+          "measured_signed_w": -509.9660586275248,
+          "soc_pct": 41.3636916519811,
+          "voltage_v": 505.075840604248
+        },
+        "Gen2": {
+          "P": 2820.75165689763,
+          "status": "NORMAL",
+          "measured_signed_w": 2820.75165689763
+        },
+        "ResArea1": {
+          "P": 66.68814711798035,
+          "status": "NORMAL",
+          "measured_signed_w": 66.68814711798035
+        },
+        "DESD3": {
+          "P": -271.86462079066274,
+          "status": "NORMAL",
+          "measured_signed_w": -271.86462079066274,
+          "soc_pct": 30.5486373380686,
+          "voltage_v": 492.280930532287
+        },
+        "PV2": {
+          "P": 2340.4102553609573,
+          "status": "NORMAL",
+          "measured_signed_w": 2340.4102553609573
+        },
+        "DESD4": {
+          "P": -479.48963849695673,
+          "status": "NORMAL",
+          "measured_signed_w": -479.48963849695673,
+          "soc_pct": 38.6726434720721,
+          "voltage_v": 499.275354574483
+        },
+        "ResArea2": {
+          "P": 1131.3841741538383,
+          "status": "NORMAL",
+          "measured_signed_w": 1131.3841741538383
+        },
+        "GRID": {
+          "P": 107.93957593366576,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 61200,
+      "effective_end_seconds": 64800,
+      "records": {
+        "PV1": {
+          "P": 1432.6895211109638,
+          "status": "NORMAL",
+          "measured_signed_w": 1432.6895211109638
+        },
+        "Hospital": {
+          "P": 503.3240520962155,
+          "status": "NORMAL",
+          "measured_signed_w": 503.3240520962155
+        },
+        "Gen1": {
+          "P": 2235.646846079467,
+          "status": "NORMAL",
+          "measured_signed_w": 2235.646846079467
+        },
+        "WT1": {
+          "P": 980.8788787223189,
+          "status": "NORMAL",
+          "measured_signed_w": 980.8788787223189
+        },
+        "CommCenter": {
+          "P": 7268.5659226834205,
+          "status": "NORMAL",
+          "measured_signed_w": 7268.5659226834205
+        },
+        "DESD1": {
+          "P": -66.47417206279485,
+          "status": "NORMAL",
+          "measured_signed_w": -66.47417206279485,
+          "soc_pct": 38.485752992939,
+          "voltage_v": 504.6622417745
+        },
+        "DESD2": {
+          "P": -148.09907781993036,
+          "status": "NORMAL",
+          "measured_signed_w": -148.09907781993036,
+          "soc_pct": 47.0299811922872,
+          "voltage_v": 506.906336080469
+        },
+        "Gen2": {
+          "P": 2892.137926227469,
+          "status": "NORMAL",
+          "measured_signed_w": 2892.137926227469
+        },
+        "ResArea1": {
+          "P": 74.40559659892716,
+          "status": "NORMAL",
+          "measured_signed_w": 74.40559659892716
+        },
+        "DESD3": {
+          "P": 65.72189591987691,
+          "status": "NORMAL",
+          "measured_signed_w": 65.72189591987691,
+          "soc_pct": 32.2477912180102,
+          "voltage_v": 492.397088208772
+        },
+        "PV2": {
+          "P": 1841.979069654892,
+          "status": "NORMAL",
+          "measured_signed_w": 1841.979069654892
+        },
+        "DESD4": {
+          "P": -122.10023113870186,
+          "status": "NORMAL",
+          "measured_signed_w": -122.10023113870186,
+          "soc_pct": 43.4675398570418,
+          "voltage_v": 500.440470740358
+        },
+        "ResArea2": {
+          "P": 1242.1101229106428,
+          "status": "NORMAL",
+          "measured_signed_w": 1242.1101229106428
+        },
+        "GRID": {
+          "P": -23.97496240435612,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 64800,
+      "effective_end_seconds": 68400,
+      "records": {
+        "PV1": {
+          "P": 891.6374692857847,
+          "status": "NORMAL",
+          "measured_signed_w": 891.6374692857847
+        },
+        "Hospital": {
+          "P": 525.2669287857929,
+          "status": "NORMAL",
+          "measured_signed_w": 525.2669287857929
+        },
+        "Gen1": {
+          "P": 2270.434778640021,
+          "status": "NORMAL",
+          "measured_signed_w": 2270.434778640021
+        },
+        "WT1": {
+          "P": 815.725864375869,
+          "status": "NORMAL",
+          "measured_signed_w": 815.725864375869
+        },
+        "CommCenter": {
+          "P": 7678.992444882843,
+          "status": "NORMAL",
+          "measured_signed_w": 7678.992444882843
+        },
+        "DESD1": {
+          "P": 412.00084492562377,
+          "status": "NORMAL",
+          "measured_signed_w": 412.00084492562377,
+          "soc_pct": 39.0397044267955,
+          "voltage_v": 506.328734944185
+        },
+        "DESD2": {
+          "P": 340.25366312257233,
+          "status": "NORMAL",
+          "measured_signed_w": 340.25366312257233,
+          "soc_pct": 48.6755265013977,
+          "voltage_v": 509.429265417644
+        },
+        "Gen2": {
+          "P": 2975.124635430485,
+          "status": "NORMAL",
+          "measured_signed_w": 2975.124635430485
+        },
+        "ResArea1": {
+          "P": 82.06573450910986,
+          "status": "NORMAL",
+          "measured_signed_w": 82.06573450910986
+        },
+        "DESD3": {
+          "P": 522.4764518107163,
+          "status": "NORMAL",
+          "measured_signed_w": 522.4764518107163,
+          "soc_pct": 31.8370293685109,
+          "voltage_v": 492.195240811148
+        },
+        "PV2": {
+          "P": 1146.3612864237416,
+          "status": "NORMAL",
+          "measured_signed_w": 1146.3612864237416
+        },
+        "DESD4": {
+          "P": 362.3822595516302,
+          "status": "NORMAL",
+          "measured_signed_w": 362.3822595516302,
+          "soc_pct": 44.6885421684287,
+          "voltage_v": 502.292774517151
+        },
+        "ResArea2": {
+          "P": 1296.2795233927873,
+          "status": "NORMAL",
+          "measured_signed_w": 1296.2795233927873
+        },
+        "GRID": {
+          "P": -153.79262199591176,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 68400,
+      "effective_end_seconds": 72000,
+      "records": {
+        "PV1": {
+          "P": 430.30917896820847,
+          "status": "NORMAL",
+          "measured_signed_w": 430.30917896820847
+        },
+        "Hospital": {
+          "P": 523.193880370008,
+          "status": "NORMAL",
+          "measured_signed_w": 523.193880370008
+        },
+        "Gen1": {
+          "P": 2292.42282354185,
+          "status": "NORMAL",
+          "measured_signed_w": 2292.42282354185
+        },
+        "WT1": {
+          "P": 533.8628823841561,
+          "status": "NORMAL",
+          "measured_signed_w": 533.8628823841561
+        },
+        "CommCenter": {
+          "P": 7676.317499212163,
+          "status": "NORMAL",
+          "measured_signed_w": 7676.317499212163
+        },
+        "DESD1": {
+          "P": 743.5618943015205,
+          "status": "NORMAL",
+          "measured_signed_w": 743.5618943015205,
+          "soc_pct": 35.6063640524153,
+          "voltage_v": 507.140551489771
+        },
+        "DESD2": {
+          "P": 681.2231267023019,
+          "status": "NORMAL",
+          "measured_signed_w": 681.2231267023019,
+          "soc_pct": 44.8949302444803,
+          "voltage_v": 510.66102591419
+        },
+        "Gen2": {
+          "P": 3034.838171889554,
+          "status": "NORMAL",
+          "measured_signed_w": 3034.838171889554
+        },
+        "ResArea1": {
+          "P": 82.74976550699765,
+          "status": "NORMAL",
+          "measured_signed_w": 82.74976550699765
+        },
+        "DESD3": {
+          "P": 828.362515233934,
+          "status": "NORMAL",
+          "measured_signed_w": 828.362515233934,
+          "soc_pct": 28.571551544694,
+          "voltage_v": 492.367737403464
+        },
+        "PV2": {
+          "P": 553.304910327588,
+          "status": "NORMAL",
+          "measured_signed_w": 553.304910327588
+        },
+        "DESD4": {
+          "P": 701.099957637752,
+          "status": "NORMAL",
+          "measured_signed_w": 701.099957637752,
+          "soc_pct": 41.0647195729125,
+          "voltage_v": 503.692185905065
+        },
+        "ResArea2": {
+          "P": 1291.1650760221953,
+          "status": "NORMAL",
+          "measured_signed_w": 1291.1650760221953
+        },
+        "GRID": {
+          "P": -225.5592398755016,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 72000,
+      "effective_end_seconds": 75600,
+      "records": {
+        "PV1": {
+          "P": 29.404586215798606,
+          "status": "NORMAL",
+          "measured_signed_w": 29.404586215798606
+        },
+        "Hospital": {
+          "P": 522.6442182193061,
+          "status": "NORMAL",
+          "measured_signed_w": 522.6442182193061
+        },
+        "Gen1": {
+          "P": 2303.6199995033953,
+          "status": "NORMAL",
+          "measured_signed_w": 2303.6199995033953
+        },
+        "WT1": {
+          "P": 399.0575850078661,
+          "status": "NORMAL",
+          "measured_signed_w": 399.0575850078661
+        },
+        "CommCenter": {
+          "P": 7545.955653598122,
+          "status": "NORMAL",
+          "measured_signed_w": 7545.955653598122
+        },
+        "DESD1": {
+          "P": 970.0574760927879,
+          "status": "NORMAL",
+          "measured_signed_w": 970.0574760927879,
+          "soc_pct": 29.4100149332357,
+          "voltage_v": 507.364590765681
+        },
+        "DESD2": {
+          "P": 917.382805407484,
+          "status": "NORMAL",
+          "measured_signed_w": 917.382805407484,
+          "soc_pct": 37.3257843922322,
+          "voltage_v": 511.015317105915
+        },
+        "Gen2": {
+          "P": 3072.682718619624,
+          "status": "NORMAL",
+          "measured_signed_w": 3072.682718619624
+        },
+        "ResArea1": {
+          "P": 86.38113534816429,
+          "status": "NORMAL",
+          "measured_signed_w": 86.38113534816429
+        },
+        "DESD3": {
+          "P": 1036.0745119667968,
+          "status": "NORMAL",
+          "measured_signed_w": 1036.0745119667968,
+          "soc_pct": 23.3942858244817,
+          "voltage_v": 492.913262434517
+        },
+        "PV2": {
+          "P": 37.88801326863146,
+          "status": "NORMAL",
+          "measured_signed_w": 37.88801326863146
+        },
+        "DESD4": {
+          "P": 936.6776355586823,
+          "status": "NORMAL",
+          "measured_signed_w": 936.6776355586823,
+          "soc_pct": 34.0537199965346,
+          "voltage_v": 504.644752159314
+        },
+        "ResArea2": {
+          "P": 1289.8060563415409,
+          "status": "NORMAL",
+          "measured_signed_w": 1289.8060563415409
+        },
+        "GRID": {
+          "P": -258.0582681339347,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 75600,
+      "effective_end_seconds": 79200,
+      "records": {
+        "PV1": {
+          "P": 0.2588051099466554,
+          "status": "NORMAL",
+          "measured_signed_w": -0.2588051099466554
+        },
+        "Hospital": {
+          "P": 499.1116832686637,
+          "status": "NORMAL",
+          "measured_signed_w": 499.1116832686637
+        },
+        "Gen1": {
+          "P": 2289.114186609635,
+          "status": "NORMAL",
+          "measured_signed_w": 2289.114186609635
+        },
+        "WT1": {
+          "P": 419.96388646633085,
+          "status": "NORMAL",
+          "measured_signed_w": 419.96388646633085
+        },
+        "CommCenter": {
+          "P": 7409.711640270222,
+          "status": "NORMAL",
+          "measured_signed_w": 7409.711640270222
+        },
+        "DESD1": {
+          "P": 935.4063390706189,
+          "status": "NORMAL",
+          "measured_signed_w": 935.4063390706189,
+          "soc_pct": 21.3262026324629,
+          "voltage_v": 506.990816866332
+        },
+        "DESD2": {
+          "P": 885.2381775660095,
+          "status": "NORMAL",
+          "measured_signed_w": 885.2381775660095,
+          "soc_pct": 27.1326421099271,
+          "voltage_v": 510.454819801025
+        },
+        "Gen2": {
+          "P": 3037.433464732436,
+          "status": "NORMAL",
+          "measured_signed_w": 3037.433464732436
+        },
+        "ResArea1": {
+          "P": 81.59246645562324,
+          "status": "NORMAL",
+          "measured_signed_w": 81.59246645562324
+        },
+        "DESD3": {
+          "P": 996.8519267886305,
+          "status": "NORMAL",
+          "measured_signed_w": 996.8519267886305,
+          "soc_pct": 16.9188201246895,
+          "voltage_v": 493.125558194694
+        },
+        "PV2": {
+          "P": 0.24999948865811422,
+          "status": "NORMAL",
+          "measured_signed_w": -0.24999948865811422
+        },
+        "DESD4": {
+          "P": 900.3841341176892,
+          "status": "NORMAL",
+          "measured_signed_w": 900.3841341176892,
+          "soc_pct": 24.6869436409481,
+          "voltage_v": 504.627188958993
+        },
+        "ResArea2": {
+          "P": 1231.7276993637959,
+          "status": "NORMAL",
+          "measured_signed_w": 1231.7276993637959
+        },
+        "GRID": {
+          "P": -242.7574305916496,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 79200,
+      "effective_end_seconds": 82800,
+      "records": {
+        "PV1": {
+          "P": 0.2582614704864233,
+          "status": "NORMAL",
+          "measured_signed_w": -0.2582614704864233
+        },
+        "Hospital": {
+          "P": 479.1998483926724,
+          "status": "NORMAL",
+          "measured_signed_w": 479.1998483926724
+        },
+        "Gen1": {
+          "P": 2263.119929139094,
+          "status": "NORMAL",
+          "measured_signed_w": 2263.119929139094
+        },
+        "WT1": {
+          "P": 347.53348383521694,
+          "status": "NORMAL",
+          "measured_signed_w": 347.53348383521694
+        },
+        "CommCenter": {
+          "P": 7129.301974204243,
+          "status": "NORMAL",
+          "measured_signed_w": 7129.301974204243
+        },
+        "DESD1": {
+          "P": 880.0313438527377,
+          "status": "NORMAL",
+          "measured_signed_w": 880.0313438527377,
+          "soc_pct": 13.5311498068746,
+          "voltage_v": 506.565619029078
+        },
+        "DESD2": {
+          "P": 827.9454312263857,
+          "status": "NORMAL",
+          "measured_signed_w": 827.9454312263857,
+          "soc_pct": 17.2966623591939,
+          "voltage_v": 509.808836799107
+        },
+        "Gen2": {
+          "P": 2968.8990235229085,
+          "status": "NORMAL",
+          "measured_signed_w": 2968.8990235229085
+        },
+        "ResArea1": {
+          "P": 75.77918540742728,
+          "status": "NORMAL",
+          "measured_signed_w": 75.77918540742728
+        },
+        "DESD3": {
+          "P": 949.3492679000855,
+          "status": "NORMAL",
+          "measured_signed_w": 949.3492679000855,
+          "soc_pct": 10.6884955822608,
+          "voltage_v": 493.399766534374
+        },
+        "PV2": {
+          "P": 0.24999949925075313,
+          "status": "NORMAL",
+          "measured_signed_w": -0.24999949925075313
+        },
+        "DESD4": {
+          "P": 839.9569516414283,
+          "status": "NORMAL",
+          "measured_signed_w": 839.9569516414283,
+          "soc_pct": 15.6831022997715,
+          "voltage_v": 504.474943610308
+        },
+        "ResArea2": {
+          "P": 1182.5733912811825,
+          "status": "NORMAL",
+          "measured_signed_w": 1182.5733912811825
+        },
+        "GRID": {
+          "P": -210.4892928020672,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    },
+    {
+      "effective_start_seconds": 82800,
+      "effective_end_seconds": 86400,
+      "records": {
+        "PV1": {
+          "P": 0.25698239060388295,
+          "status": "NORMAL",
+          "measured_signed_w": -0.25698239060388295
+        },
+        "Hospital": {
+          "P": 456.6790606315795,
+          "status": "NORMAL",
+          "measured_signed_w": 456.6790606315795
+        },
+        "Gen1": {
+          "P": 2203.871818238714,
+          "status": "NORMAL",
+          "measured_signed_w": 2203.871818238714
+        },
+        "WT1": {
+          "P": 753.388701761113,
+          "status": "NORMAL",
+          "measured_signed_w": 753.388701761113
+        },
+        "CommCenter": {
+          "P": 6860.9683898754365,
+          "status": "NORMAL",
+          "measured_signed_w": 6860.9683898754365
+        },
+        "DESD1": {
+          "P": 726.0242472702517,
+          "status": "NORMAL",
+          "measured_signed_w": 726.0242472702517,
+          "soc_pct": 6.19755527476763,
+          "voltage_v": 505.520292044642
+        },
+        "DESD2": {
+          "P": 712.8358084002463,
+          "status": "NORMAL",
+          "measured_signed_w": 712.8358084002463,
+          "soc_pct": 8.09726867889976,
+          "voltage_v": 508.316306279659
+        },
+        "Gen2": {
+          "P": 2804.9452993654,
+          "status": "NORMAL",
+          "measured_signed_w": 2804.9452993654
+        },
+        "ResArea1": {
+          "P": 72.05632569675923,
+          "status": "NORMAL",
+          "measured_signed_w": 72.05632569675923
+        },
+        "DESD3": {
+          "P": 740.532251683893,
+          "status": "NORMAL",
+          "measured_signed_w": 740.532251683893,
+          "soc_pct": 4.75506265788457,
+          "voltage_v": 494.131825098578
+        },
+        "PV2": {
+          "P": 0.24999949925075185,
+          "status": "NORMAL",
+          "measured_signed_w": -0.24999949925075185
+        },
+        "DESD4": {
+          "P": 712.1475269864036,
+          "status": "NORMAL",
+          "measured_signed_w": 712.1475269864036,
+          "soc_pct": 7.28353278335626,
+          "voltage_v": 504.009116182267
+        },
+        "ResArea2": {
+          "P": 1126.9756958441706,
+          "status": "NORMAL",
+          "measured_signed_w": 1126.9756958441706
+        },
+        "GRID": {
+          "P": -137.57316354792965,
+          "status": "NORMAL",
+          "provenance": "unmeasured_balance_proxy"
+        }
+      }
+    }
+  ]
+}

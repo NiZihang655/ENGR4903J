@@ -1,0 +1,8 @@
+{
+  "matlab_root": "",
+  "labview_exe": "",
+  "tcp_port": 54322,
+  "demo_duration_ms": 60000,
+  "matlab_startup_timeout_seconds": 120,
+  "notes": "MATLAB is discovered from PATH. Override installation paths here after migration."
+}

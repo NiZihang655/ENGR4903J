@@ -1,0 +1,7 @@
+{
+  "version": "v5_integrated",
+  "parent": "v4_soc_input",
+  "mapping_profile": "report16_v1",
+  "stage": "local_terminal_integrated_hardware_pending",
+  "date": "2026-10-31"
+}

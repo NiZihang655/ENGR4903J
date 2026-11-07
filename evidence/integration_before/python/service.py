@@ -1,0 +1,159 @@
+"""Production TCP protocol -> latest native model initialization and simulation.
+
+prepare is explicitly parameter-only. run never falls back to the older model.
+"""
+import argparse
+import io
+import json
+import os
+import socket
+import sys
+import threading
+import time
+from datetime import datetime,timezone
+from pathlib import Path
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parent
+sys.path.insert(0,str(ROOT))
+from bridge import (BackendUnavailable, MatlabRunner, ScenarioServer, receive_frame, send_frame)
+from scenario import compile_scenario, write_json
+from day_results import attach_result_payload, load_saved_result, display_response
+from project_config import matlab_root, settings, version
+from sandbox import export_commands
+
+
+def enable_frame_journal(path):
+    """Keep the actual local wire messages for native-client acceptance."""
+    import bridge
+    path.parent.mkdir(parents=True,exist_ok=True)
+    lock=threading.Lock()
+    original_receive,original_send=bridge.receive_frame,bridge.send_frame
+    def record(direction,sock,value):
+        entry=dict(timestamp_utc=datetime.now(timezone.utc).isoformat(),direction=direction,
+                   peer=list(sock.getpeername()),frame=value)
+        with lock:
+            with path.open('a',encoding='utf-8') as stream:
+                stream.write(json.dumps(entry,ensure_ascii=False,allow_nan=False)+'\n')
+    def received(sock):
+        value=original_receive(sock)
+        record('request',sock,value)
+        return value
+    def sent(sock,value):
+        original_send(sock,value)
+        record('response',sock,value)
+    bridge.receive_frame,bridge.send_frame=received,sent
+
+
+class LatestRunner(MatlabRunner):
+    @staticmethod
+    def results(compiled, output_root):
+        return load_project_result(compiled, output_root)
+
+    def _ensure_engine(self,progress):
+        super()._ensure_engine(progress)
+        self.engine.addpath(str(ROOT/'matlab'),nargout=0)
+        self.engine.addpath(str(ROOT/'simulink'),nargout=0)
+        self.engine.cd(str(ROOT/'simulink'),nargout=0)
+
+    def prepare(self,compiled_file,output_dir,progress):
+        self._ensure_engine(progress)
+        output=io.StringIO()
+        self.engine.load_system(str(ROOT/'simulink/simulator_uncertainty.slx'),nargout=0,stdout=output,stderr=output)
+        result=json.loads(self.engine.verify_latest_v2_parameters(str(compiled_file),str(output_dir),nargout=1,stdout=output,stderr=output))
+        (Path(output_dir)/'matlab_messages.txt').write_text(output.getvalue(),encoding='utf-8')
+        assert result['status']=='passed'
+        return dict(status='prepared', simulation_executed=False,
+                    matlab_release=self.engine.version('-release'),
+                    scenario_sha256=result['scenario_sha256'],
+                    model=str(ROOT/'simulink/simulator_uncertainty.slx'),
+                    verification_level='native_model_parameters_and_initialization',
+                    timed_events_executed=False, check_count=len(result['checks']),
+                    output_dir=str(output_dir))
+
+    def __call__(self,compiled_file,output_dir,progress):
+        self._ensure_engine(progress)
+        requirements=self.engine.check_day_requirements(False,nargout=1)
+        if not requirements['physical_model_available']:
+            missing=requirements['missing']
+            raise BackendUnavailable([missing] if isinstance(missing,str) else missing)
+        progress('running',dict(model_source=str(ROOT/'simulink/simulator_uncertainty.slx'),
+                                matlab_release=self.engine.version('-release')))
+        output=io.StringIO()
+        try:
+            future=self.engine.run_latest_v2_day(str(compiled_file),str(output_dir),nargout=1,
+                                                 stdout=output,stderr=output,background=True)
+            started=time.monotonic()
+            while not future.done():
+                # A real build/run can exceed the VI's next-frame timeout.
+                # Keep the same job alive without claiming simulation success.
+                time.sleep(15)
+                details=dict(elapsed_seconds=round(time.monotonic()-started,1))
+                for name in ('build_progress.json','run_progress.json'):
+                    file=Path(output_dir)/name
+                    if file.exists():
+                        try:
+                            details[name.removesuffix('.json')]=json.loads(file.read_text(encoding='utf-8'))
+                        except (OSError,ValueError):
+                            pass
+                progress('running',details)
+            response=future.result()
+            result = attach_result_payload(json.loads(response), output_dir)
+            export = export_commands(Path(output_dir))
+            return {**result, 'commands_available': True, 'commands_file': export['commands_file'],
+                    'commands_manifest': str(Path(output_dir)/'commands_manifest.json')}
+        finally:
+            (Path(output_dir)/'matlab_messages.txt').write_text(output.getvalue(),encoding='utf-8')
+
+
+class SavedResultsRunner:
+    """UI development using completed real runs; cannot start a simulation."""
+    results = staticmethod(lambda compiled, root: load_project_result(compiled, root))
+
+    def __call__(self, *_):
+        raise RuntimeError("This server is saved-results-only; restart without --saved-results-only to run MATLAB")
+
+    prepare = __call__
+
+    def close(self):
+        pass
+
+
+def version_response(value):
+    if value.get('status')=='ready':
+        return {**value, 'server_version': version(), 'server_root': str(ROOT), 'server_pid': os.getpid()}
+    response=display_response(value)
+    if response.get('terminal') and response.get('status') not in ('completed','results'):
+        response.update(commands_available=False,commands_file='')
+        write_json(ROOT/'runs/latest_commands.json',dict(available=False,status=response.get('status'),
+            reason='Current request did not produce simulation commands; earlier command files are retained in their jobs.'))
+    return {**response, 'server_version': version(), 'server_root': str(ROOT), 'server_pid': os.getpid()}
+
+
+def load_project_result(compiled, root):
+    response=load_saved_result(compiled,root)
+    export=export_commands(Path(response['output_dir']))
+    return {**response,'commands_available':True,'commands_file':export['commands_file']}
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--port',type=int,default=54322)
+    parser.add_argument('--host',default=settings().get('tcp_host','127.0.0.2'))
+    parser.add_argument('--saved-results-only',action='store_true',
+                        help='Return completed real result files; refuse new MATLAB runs')
+    args=parser.parse_args()
+    enable_frame_journal(ROOT/'logs/frames.jsonl')
+    runner=SavedResultsRunner() if args.saved_results_only else LatestRunner(matlab_root())
+    try:
+        with ScenarioServer((args.host,args.port),ROOT/'runs',runner,
+                            response_adapter=version_response) as server:
+            mode='SAVED REAL RESULTS ONLY' if args.saved_results_only else 'MATLAB RUN + RESULT RETURN'
+            print(f'READY v4 SOC scenario bridge {args.host}:{args.port} [{mode}]',flush=True)
+            server.serve_forever()
+    finally:
+        runner.close()
+
+
+if __name__=='__main__':
+    main()

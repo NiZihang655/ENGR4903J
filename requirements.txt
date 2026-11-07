@@ -1,0 +1,2 @@
+pywin32>=306
+# Python 3.11; offline and Python UDP tools otherwise use standard library only.

@@ -1,0 +1,209 @@
+[
+  {
+    "name": "normal_0",
+    "soc": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "events": [],
+    "job_id": "2b37dc8eec0943ea8283e613a54f722e",
+    "status": "completed",
+    "error": null,
+    "elapsed_seconds": 174.9
+  },
+  {
+    "name": "normal_50",
+    "soc": [
+      50,
+      50,
+      50,
+      50
+    ],
+    "events": [],
+    "job_id": "2f958afbca9543debe9eb3b5cec09ced",
+    "status": "completed",
+    "error": null,
+    "elapsed_seconds": 121.0
+  },
+  {
+    "name": "normal_100",
+    "soc": [
+      100,
+      100,
+      100,
+      100
+    ],
+    "events": [],
+    "job_id": "5031b3f690c84848970a426d060284b6",
+    "status": "completed",
+    "error": null,
+    "elapsed_seconds": 106.0
+  },
+  {
+    "name": "normal_mixed",
+    "soc": [
+      0,
+      25,
+      75,
+      100
+    ],
+    "events": [],
+    "job_id": "9e57a0ee924e459c9b03b6328dffdfe1",
+    "status": "completed",
+    "error": null,
+    "elapsed_seconds": 120.9
+  },
+  {
+    "name": "pv_outage_50",
+    "soc": [
+      50,
+      50,
+      50,
+      50
+    ],
+    "events": [
+      {
+        "hour": 8,
+        "object_type": "component",
+        "object_id": "PV1",
+        "property": "enabled",
+        "value": false
+      },
+      {
+        "hour": 12,
+        "object_type": "component",
+        "object_id": "PV1",
+        "property": "enabled",
+        "value": true
+      }
+    ],
+    "job_id": "88e68c6da74f4f3d959b8fd5f44f99d3",
+    "status": "completed",
+    "error": null,
+    "elapsed_seconds": 120.8
+  },
+  {
+    "name": "electrical_50",
+    "soc": [
+      50,
+      50,
+      50,
+      50
+    ],
+    "events": [
+      {
+        "hour": 14,
+        "object_type": "electrical_edge",
+        "object_id": "E_PV2",
+        "property": "closed",
+        "value": false
+      },
+      {
+        "hour": 16,
+        "object_type": "electrical_edge",
+        "object_id": "E_PV2",
+        "property": "closed",
+        "value": true
+      }
+    ],
+    "job_id": "40bd61f2f70c45e4803804180e678201",
+    "status": "completed",
+    "error": null,
+    "elapsed_seconds": 106.0
+  },
+  {
+    "name": "communication_50",
+    "soc": [
+      50,
+      50,
+      50,
+      50
+    ],
+    "events": [
+      {
+        "hour": 18,
+        "object_type": "communication_edge",
+        "object_id": "C01_02",
+        "property": "closed",
+        "value": false
+      },
+      {
+        "hour": 20,
+        "object_type": "communication_edge",
+        "object_id": "C01_02",
+        "property": "closed",
+        "value": true
+      }
+    ],
+    "job_id": "7f6e3300e87d47f594b7aea601065c98",
+    "status": "completed",
+    "error": null,
+    "elapsed_seconds": 943.4
+  },
+  {
+    "name": "combined_50",
+    "soc": [
+      50,
+      50,
+      50,
+      50
+    ],
+    "events": [
+      {
+        "hour": 8,
+        "object_type": "component",
+        "object_id": "PV1",
+        "property": "enabled",
+        "value": false
+      },
+      {
+        "hour": 12,
+        "object_type": "component",
+        "object_id": "PV1",
+        "property": "enabled",
+        "value": true
+      },
+      {
+        "hour": 14,
+        "object_type": "electrical_edge",
+        "object_id": "E_PV2",
+        "property": "closed",
+        "value": false
+      },
+      {
+        "hour": 16,
+        "object_type": "electrical_edge",
+        "object_id": "E_PV2",
+        "property": "closed",
+        "value": true
+      },
+      {
+        "hour": 18,
+        "object_type": "communication_edge",
+        "object_id": "C01_02",
+        "property": "closed",
+        "value": false
+      },
+      {
+        "hour": 20,
+        "object_type": "communication_edge",
+        "object_id": "C01_02",
+        "property": "closed",
+        "value": true
+      },
+      {
+        "hour": 10,
+        "object_type": "component",
+        "object_id": "ResArea1",
+        "property": "power_scale",
+        "value": 0.5
+      }
+    ],
+    "job_id": "2462890f2d6442c987f3495b9403cdc3",
+    "status": "completed",
+    "error": null,
+    "elapsed_seconds": 121.0
+  }
+]
