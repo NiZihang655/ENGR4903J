@@ -160,8 +160,8 @@ Clone the repository, fetch and review updates before starting work, and pull wi
 
 ## Week 6 reports / 第六周报告
 
-- [完整数据流](docs/week6/01_LabVIEW到TXT完整数据流.md)
-- [文件改动与组会讲解](docs/week6/02_本周文件改动与组会讲解.md)
+- [完整数据流](docs/week6/nzh_01_LabVIEW到TXT完整数据流.md)
+- [文件改动与组会讲解](docs/week6/nzh_02_本周文件改动与组会讲解.md)
 
 ## 跨电脑路径与迁移 / Paths and migration
 

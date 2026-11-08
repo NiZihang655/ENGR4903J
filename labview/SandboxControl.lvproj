@@ -37,6 +37,7 @@
 		<Item Name="BuildWindTurbineFrame.vi" Type="VI" URL="BuildWindTurbineFrame.vi" />
 		<Item Name="Day_Control_Panel.vi" Type="VI" URL="Day_Control_Panel.vi" />
 		<Item Name="Controller.vi" Type="VI" URL="Controller.vi" />
+		<Item Name="Results_Viewer.vi" Type="VI" URL="Results_Viewer.vi" />
 		<Item Name="GlobalMenuStatusStorage2.vi" Type="VI" URL="GlobalMenuStatusStorage2.vi" />
 		<Item Name="monitoring_center.vi" Type="VI" URL="monitoring_center.vi" />
 		<Item Name="NodeCluster.ctl" Type="VI" URL="NodeCluster.ctl" />
