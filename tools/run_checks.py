@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
+(ROOT/'logs').mkdir(exist_ok=True)
 sys.path.insert(0,str(ROOT/'python'))
 suite=unittest.defaultTestLoader.discover(str(ROOT/'tests'))
 with (ROOT/'logs/regression_final.log').open('w',encoding='utf-8') as log:

@@ -2,12 +2,21 @@ function receipt=apply_initial_soc(cfg,mdl)
 % Called AFTER initAgents_f, before native update/sim initialization.
 s=cfg.storage_initialization;
 lo=reshape(evalin('base','E_min'),1,4);hi=reshape(evalin('base','E_max'),1,4);
-assert(strcmp(s.contract,'initial_soc_v1'),'SOC:Contract','Unknown SOC input contract.');
+rated=strcmp(s.contract,'rated_soc_terminal50_v2');
+assert(rated || strcmp(s.contract,'initial_soc_v1'),'SOC:Contract','Unknown SOC input contract.');
 assert(isequal(s.order(:),{'DESD1';'DESD2';'DESD3';'DESD4'}),'SOC:Order','Unexpected storage IDs.');
 assert(max(abs(lo-reshape(s.E_min_Wh,1,4)))<1e-9 && max(abs(hi-reshape(s.E_max_Wh,1,4)))<1e-9, ...
     'SOC:Capacity','Compiled capacities disagree with actual model defaults.');
 target=reshape(s.E_init_Wh,1,4);
-expected=lo+reshape(s.soc_percent,1,4)/100.*(hi-lo);
+if rated
+    cap=reshape(evalin('base','E_capacity'),1,4);
+    assert(max(abs(cap-reshape(s.E_capacity_Wh,1,4)))<1e-9,'SOC:Capacity','Rated capacity mismatch.');
+    expected=reshape(s.soc_percent,1,4)/100.*cap;
+    terminal=reshape(evalin('base','E_target'),1,4);
+    assert(max(abs(terminal-reshape(s.E_target_Wh,1,4)))<1e-9 && all(s.soc_percent==50),'SOC:Target','Expected fixed 50 percent start and end.');
+else
+    expected=lo+reshape(s.soc_percent,1,4)/100.*(hi-lo);
+end
 assert(all(isfinite(target)) && max(abs(target-expected))<1e-9,'SOC:Conversion','SOC/Wh disagreement.');
 before=reshape(evalin('base','E_init'),1,4);
 if strcmp(s.source,'legacy_model_default')

@@ -31,6 +31,29 @@ class LabviewTableTests(unittest.TestCase):
         with self.assertRaisesRegex(ScenarioError, "row 3: duplicate"):
             compile_scenario(self.table)
 
+    def test_clock_format_preserves_compiled_schedule_and_identity(self):
+        expected = compile_scenario(self.table)
+        for row in self.table['event_table']:
+            row[0] = f'{int(row[0]):02d}:00'
+        saved = copy.deepcopy(self.table)
+        self.assertEqual(compile_scenario(self.table), expected)
+        self.assertEqual(self.table, saved)
+
+    def test_clock_format_supports_start_and_end_of_day_hours(self):
+        self.table['event_table'] = [
+            ['00:00', 'component', 'PV1', 'power_scale', '0.7'],
+            ['23:00', 'component', 'PV1', 'power_scale', '1']]
+        compiled = compile_scenario(self.table)
+        self.assertEqual([e['hour'] for e in compiled['scenario']['events']], [0, 23])
+
+    def test_physical_event_minutes_are_rejected_without_rounding(self):
+        for value in ('06:30', '24:00', '08:60', '-1:00', '06:000'):
+            with self.subTest(value=value):
+                candidate = copy.deepcopy(self.table)
+                candidate['event_table'][0][0] = value
+                with self.assertRaisesRegex(ScenarioError, 'event_table row 1'):
+                    compile_scenario(candidate)
+
     def test_invalid_cells_have_row_numbers_and_are_not_json_injection(self):
         for column, value in ((0, "24"), (0, "1.5"), (1, "other"), (2, 'PV1\",\"value\":true'),
                               (3, ""), (4, '"false"'), (4, "NaN"), (4, "0")):

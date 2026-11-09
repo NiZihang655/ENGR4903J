@@ -54,20 +54,23 @@ class LatestRunner(MatlabRunner):
     def _ensure_engine(self,progress):
         super()._ensure_engine(progress)
         self.engine.addpath(str(ROOT/'matlab'),nargout=0)
-        self.engine.addpath(str(ROOT/'simulink'),nargout=0)
-        self.engine.cd(str(ROOT/'simulink'),nargout=0)
+        source=Path(settings().get('model_source') or ROOT/'simulink')
+        self.engine.setenv('ENGR4903_MODEL_SOURCE',str(source),nargout=0)
+        self.engine.addpath(str(source),nargout=0)
+        self.engine.cd(str(source),nargout=0)
 
     def prepare(self,compiled_file,output_dir,progress):
         self._ensure_engine(progress)
         output=io.StringIO()
-        self.engine.load_system(str(ROOT/'simulink/simulator_uncertainty.slx'),nargout=0,stdout=output,stderr=output)
+        source=Path(settings().get('model_source') or ROOT/'simulink')
+        self.engine.load_system(str(source/'simulator_uncertainty.slx'),nargout=0,stdout=output,stderr=output)
         result=json.loads(self.engine.verify_latest_v2_parameters(str(compiled_file),str(output_dir),nargout=1,stdout=output,stderr=output))
         (Path(output_dir)/'matlab_messages.txt').write_text(output.getvalue(),encoding='utf-8')
         assert result['status']=='passed'
         return dict(status='prepared', simulation_executed=False,
                     matlab_release=self.engine.version('-release'),
                     scenario_sha256=result['scenario_sha256'],
-                    model=str(ROOT/'simulink/simulator_uncertainty.slx'),
+                    model=str(source/'simulator_uncertainty.slx'),
                     verification_level='native_model_parameters_and_initialization',
                     timed_events_executed=False, check_count=len(result['checks']),
                     output_dir=str(output_dir))
@@ -78,7 +81,7 @@ class LatestRunner(MatlabRunner):
         if not requirements['physical_model_available']:
             missing=requirements['missing']
             raise BackendUnavailable([missing] if isinstance(missing,str) else missing)
-        progress('running',dict(model_source=str(ROOT/'simulink/simulator_uncertainty.slx'),
+        progress('running',dict(model_source=str(Path(settings().get('model_source') or ROOT/'simulink')/'simulator_uncertainty.slx'),
                                 matlab_release=self.engine.version('-release')))
         output=io.StringIO()
         try:
@@ -124,6 +127,9 @@ def version_response(value):
     if value.get('status')=='ready':
         return {**value, 'server_version': version(), 'server_root': str(ROOT), 'server_pid': os.getpid()}
     response=display_response(value)
+    if response.get('terminal'):
+        from results_view import native_results
+        response.update(native_results(response))
     if response.get('terminal') and response.get('status') in ('completed','results'):
         response.update(publish(response))
     elif response.get('status') not in ('ready',):

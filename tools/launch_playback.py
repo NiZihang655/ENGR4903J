@@ -57,7 +57,7 @@ def bind_player(commands, job_id):
     patched.write_text(text,encoding='utf-8')
     vi.ImportVIStrings(str(patched),False,str(folder/'import.log'))
     vi.SetControlValue('5-Day Rainstorm-to-Flood',False)
-    vi.SetControlValue('Tab Control',0)
+    vi.SetControlValue('Tab Control',1)  # Day Simulation after removal of Global System.
     vi.SaveInstrument(str(player),False,False)
     vi.ExportVIStringsUTF8(str(after),False,str(folder/'verify.log'),True,True)
     assert after.read_text(encoding='utf-8-sig').count(f'<PATH type="absolute">{xml_path}</PATH>')==2

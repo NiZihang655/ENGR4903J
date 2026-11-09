@@ -2,6 +2,16 @@
 
 [中文说明](#中文说明) · [English documentation](#english-documentation)
 
+## 当前单日版本 / Current single-day update
+
+Day Simulation 仅保留事件与执行控制；初始 SOC 固定为 50%，调度日末目标为 50%。全部五张图和实际日末 SOC、目标、百分点偏差已集中到 Controller 的 Results。事件表统一使用 HH:MM，物理事件为整点 HH:00，馈线展示事件可到分钟；最新 42 行示例的原因已改为英文。
+
+The current SOC algorithm snapshot and forecasts are under `simulink/`, identified by `simulink/source_manifest.json`. A fresh native 24-hour run passed 79 model checks and produced 154 commands for 21 devices; the Python suite has 76 tests. Actual terminal SOC is reported separately from the scheduled 50% target.
+
+- [本次改动与运行证据](docs/单日模拟与界面发布_20261109.md)
+- [项目交接：文件、入口、复现、限制与下一步](docs/项目交接_20261110.md)
+- 最新输入：[rainstorm_soc50_latest_20261109.json](config/rainstorm_soc50_latest_20261109.json)
+
 ## 中文说明
 
 本项目在 Windows 上配置一天的微电网场景，通过 MATLAB/Simulink 计算功率与储能变化，在 LabVIEW 查看结果，并导出沙盘控制 TXT。当前版本为 `v5_integrated`。
@@ -30,19 +40,19 @@
 
 1. 双击 `start.cmd`，它使用 `py -3.11` 对应的 Python。虚拟环境用户可使用该环境的 Python 执行 `tools/launch.py`。
 2. 出现 `READY v5_integrated` 后，在打开的主 VI 点击 Run 箭头，打开 Day Simulation。
-3. 初始表按 `storage | DESD1 | soc_percent | 30` 填写四个储能设备。百分比直接填写 0–100，四行必须齐全。
-4. 事件表按 `hour | object_type | object_id | property | value` 填写。物理事件使用 0–23 的整数小时，组件支持 `enabled` 和 `power_scale`，电气及通信连接支持 `closed`。
-5. 馈线展示事件使用 `HH:MM | display_feeder | F106 | fault | {"value":true,"reason":"故障展示"}`。支持的状态及恢复规则见[分钟馈线说明](docs/分钟馈线展示事件操作说明.md)。
+3. Day Simulation 不再提供 Initial 输入，四个储能初始 SOC 固定为 50%，调度日末目标为 50%。运行后在 Results 查看实际日末值及目标偏差。
+4. 事件表按 `HH:MM | object_type | object_id | property | value` 填写。物理事件只接受整点 `00:00`–`23:00`（兼容旧整数小时），组件支持 `enabled` 和 `power_scale`，电气及通信连接支持 `closed`。
+5. 馈线展示事件使用 `HH:MM | display_feeder | F106 | fault | {"value":true,"reason":"Fault indication"}`。支持的状态及恢复规则见[分钟馈线说明](docs/分钟馈线展示事件操作说明.md)。
 6. 先提交 `validate`，成功后提交 `run`，等待 `completed`。`prepare` 只检查模型参数，`results` 使用完全相同的输入读取保存结果。
 7. 按返回的 job ID 打开 `runs/<job-id>/commands.txt` 和 `commands_manifest.json`。播放副本位于 `runtime/current_commands.txt`，若发布被播放保护延后，可停止播放后再次获取 `results`。
 
-命令行也可通过 `py -3.11 tools/cli.py submit <场景JSON> --operation run` 使用相同后台流程。完整剧本输入见 [input_tables.json](evidence/full_day_20261107/input_tables.json)。
+命令行也可通过 `py -3.11 tools/cli.py submit <场景JSON> --operation run` 使用相同后台流程。当前 50% SOC 剧本见 [rainstorm_soc50_latest_20261109.json](config/rainstorm_soc50_latest_20261109.json)；[历史输入](evidence/full_day_20261107/input_tables.json)采用旧 SOC 合同，不能直接当作当前默认输入。
 
 ### 输出、测试与限制
 
 任务目录包含 `compiled.json`、`simulation_output.mat`、`run_result.json`、带时间戳的功率/SOC/电压 CSV、`commands.txt`、`commands_manifest.json` 和展示追踪记录。`Output/` 保存任务预测数据。Git 对 `runs/` 只保留 TXT、命令清单、验证报告、初始 SOC 验证和结果图，需要再次加载结果时应另行保留完整任务目录。
 
-运行 `py -3.11 tools/run_checks.py` 执行离线测试，记录位于 `logs/regression_final.log`。可选原生 SOC 验证另需 `requirements-dev.txt` 和已准备的 LabVIEW 会话。已有单日物理计算、图表、TXT 导出和局部回环证据，完整硬件验收仍待完成。
+运行 `py -3.11 tools/run_checks.py` 执行离线测试，记录位于 `logs/regression_final.log`。当前原生结果检查为 `tools/verify_results_panel.py`，需已完成新单日任务的 LabVIEW 会话；`verify_soc_native.py` 是它的兼容入口。已有单日物理计算、图表、TXT 导出和局部回环证据，完整硬件验收仍待完成。
 
 五天连续物理仿真、跨日 SOC、Raspberry Pi/CHIL 集成尚待完成。分钟馈线事件属于展示层，物理事件使用小时分辨率。馈线流向与主网功率来自可视化估计。发布保护仍存在检查与替换之间的并发窗口，新电脑端到端启动和额外驱动依赖需要验证。
 
@@ -105,11 +115,13 @@ Use `Copy-Item` for a fresh checkout. If a local configuration already exists, k
 | Configuration | How to use it |
 |---|---|
 | `config/environment.example.json` | Shared starting point with the integrated VI loopback endpoint |
-| `config/environment.json` | Required local copy. The launcher reads it directly. |
+| `config/environment.json` | Optional machine-specific overrides; settings start from the shared example. |
 | `matlab_root` | MATLAB installation root. An empty value searches for `matlab` on `PATH`. |
 | `labview_exe` | Full path to `LabVIEW.exe`. An empty value checks the default LabVIEW 2026 installation. |
 | `tcp_host`, `tcp_port` | `127.0.0.3` and `18022` for the shipped VI. Keep the VI and backend matched. This is the local TCP endpoint. |
 | `demo_duration_ms`, `matlab_startup_timeout_seconds` | TXT playback duration and MATLAB Engine startup timeout |
+| `storage_profile`, `algorithm_identity` | Rated-capacity SOC contract and source identity; keep matched with the model snapshot. |
+| `model_source` | Optional external algorithm directory; the default is this checkout's `simulink/`. |
 | `config/sandbox.json` | Shared mapping from model outputs to sandbox device commands |
 
 Use forward slashes or escaped backslashes in JSON paths. Keep environment files and credentials out of commits. The optional `environment.local.json` override also belongs on the local machine and currently needs manual exclusion if used.
@@ -118,11 +130,11 @@ Use forward slashes or escaped backslashes in JSON paths. Keep environment files
 
 1. With the virtual environment above, run `& $engr4903Python -B tools/launch.py`. For the double-click workflow, install `requirements.txt` into the interpreter selected by `py -3.11`, then open `start.cmd`. Both invoke the same launcher. `start.cmd` does not select the virtual environment above.
 2. Look for `READY v5_integrated` in the launcher output. The launcher opens `labview/Controller.vi`. Click **Run** and open **Day Simulation**.
-3. In the initial table, add four rows using `storage | DESD1…DESD4 | soc_percent | 80`, with one storage ID per row. `80` represents 80%.
-4. In the event table, enter `hour | object_type | object_id | property | value`. For example, enter `8 | component | PV1 | enabled | false` and `12 | component | PV1 | enabled | true`. The physical event hour is an integer. A display-only feeder row can use `10:15 | display_feeder | F106 | fault | {"value":true,"reason":"Fault indication"}`. See the [feeder event guide](docs/分钟馈线展示事件操作说明.md).
+3. Initial SOC is fixed internally at 50% for DESD1–DESD4. The scheduled end-of-day target is 50%. There is no Initial table in Day Simulation; actual terminal SOC and target deviation appear in Results.
+4. In the event table, enter `HH:MM | object_type | object_id | property | value`. For example, enter `08:00 | component | PV1 | enabled | false` and `12:00 | component | PV1 | enabled | true`. Physical events require HH:00; legacy integer hours remain accepted. A display-only feeder row can use `10:15 | display_feeder | F106 | fault | {"value":true,"reason":"Fault indication"}`. See the [feeder event guide](docs/分钟馈线展示事件操作说明.md).
 5. Set `operation` to `validate` and press **Submit**. Expect `validated`. If rejected, read the response JSON and correct the input.
-6. Set `operation` to `run` and press **Submit**. Wait for `completed`; MATLAB startup and simulation take time. Check the job ID, simulation status and the five plots. Use `results` with identical inputs to retrieve a matching local job.
-7. Check **Global System → Current Task Playback (TXT)** for the published task. Leave playback off for a software-only demonstration. The toggle can send real UDP commands. If publication is deferred, stop playback and request `results` again with the same input.
+6. Set `operation` to `run` and press **Submit**. Wait for `completed`; MATLAB startup and simulation take time. Check the job ID and simulation status, then open Results for the five plots and day-end table. Use `results` with identical inputs to retrieve a matching local job.
+7. Check **Current Task Playback (TXT)** above Day Simulation for the published task. Leave playback off for a software-only demonstration. The toggle can send real UDP commands. If publication is deferred, stop playback and request `results` again with the same input.
 
 ## Outputs and retention
 
@@ -132,7 +144,7 @@ The Git retention rule for `runs/` keeps commands, their manifest, verification 
 
 ## Testing and verification
 
-Run `& $engr4903Python tools/run_checks.py` from the root for the offline Python suite, including protocol and exporter checks. It writes `logs/regression_final.log`. Install `requirements-dev.txt` for the optional native SOC verifier, which requires a separately prepared LabVIEW session. Native model `prepare` checks parameters and initialization. `run` executes and verifies the physical model.
+Run `& $engr4903Python tools/run_checks.py` from the root for the offline Python suite, including protocol and exporter checks. It writes `logs/regression_final.log`. Run `tools/verify_results_panel.py` for a read-only comparison with a completed native LabVIEW result. `tools/verify_soc_native.py` now forwards to this fixed-50% workflow; the old editable-initial-SOC verifier is retired. Native model `prepare` checks parameters and initialization. `run` executes and verifies the physical model.
 
 The existing records document a completed physical single-day run, chart data and TXT publication. They also cover Python playback loopback and a native single-frame UDP loopback. See the [acceptance matrix](docs/功能验收矩阵.md), [operating guide](docs/集成主终端说明.md) and [publication changes](docs/事件界面与播放保护变更.md).
 
@@ -167,22 +179,20 @@ Clone the repository, fetch and review updates before starting work, and pull wi
 
 ### 中文
 
-**当前版本仍有一个需要特别处理的 LabVIEW 路径依赖。** 2026-11-08 对当前 VI 的原生导出已确认（本机证据在 `logs/path_audit/`），历史导出 `docs/structure_cleanup/controller_after.xml` 也显示，`labview/Controller.vi` 的 TXT 读取分支中，`file (use dialog)` 路径常量指向开发电脑的 `D:/SJTU/2026aut/ENGR4903/project/runtime/current_commands.txt`。这个路径位于 Read from Text File 的程序框图输入，不应假定修改前面板文字就会改变实际读取文件。当前启动脚本只创建本机 runtime 文件，尚未自动重绑定此常量。
+启动器现在会在 Controller 停止时，将程序框图内两个 TXT 路径值绑定到当前仓库的 `runtime/current_commands.txt`，重新导出核对后才保存 VI。直接绕过启动器打开 VI，仍可能使用上次保存的电脑路径；正常使用应经过 `start.cmd` 或 `tools/launch.py`。
 
-组员换目录或首次克隆时应执行以下步骤。
-
-1. 从 `config/environment.example.json` 创建自己的 `config/environment.json`，配置 MATLAB 和 LabVIEW 安装路径。该文件已忽略，避免互相覆盖。MATLAB 在 PATH 中、LabVIEW 使用默认安装位置时，可保留对应字段为空。
-2. 保留完整目录结构，通过 `start.cmd` 启动。Python 使用 `__file__`，MATLAB 构建器使用 `mfilename('fullpath')` 确定项目根目录，不要求每位组员使用同一盘符。
-3. 在 Controller.vi 停止状态打开程序框图（Ctrl+E），找到读取 TXT 的 `Read from Text File` 节点，确认其路径输入实际指向自己仓库下的 `runtime/current_commands.txt`。目前可将旧绝对路径改成本机绝对路径，保存前确认没有误改其他文件读取节点。已有旧目录时尤其要防止无报错地读到旧任务。
-4. 永久可移植的框图方案是“当前 Controller.vi 路径 → Strip Path 得到 labview 目录 → 再 Strip Path 得到仓库根目录 → Build Path 加 runtime/current_commands.txt → 连接到 Read from Text File”。这需要原生框图接线并在迁移目录下验证，目前尚未在共享 VI 实现。单独填一个裸相对字符串没有显式基准，不能作为已验证的迁移修复。
-5. 若临时修改的是本机绝对路径，不要将这种机器专属 VI 修改作为共享功能覆盖队友版本。团队应协调完成上述动态路径接线后统一更新二进制 VI。
+1. 新电脑可从 `config/environment.example.json` 创建本机 `config/environment.json`，配置 MATLAB 和 LabVIEW 安装路径。共享默认设置在 example 中，本机文件只覆盖所需字段，不能上传。
+2. 保留完整目录结构，从本地盘通过启动器打开 Controller。默认算法来自仓库 `simulink/`；若配置外部 `model_source`，须保持算法身份与该目录匹配。
+3. 目录改变后先正常停止 Controller，再启动。若当前运行中的 VI 仍绑定旧路径，启动器会报错并要求正常停止，避免在播放过程中更换文件。
+4. 目前采用原生字符串导入重绑定，尚未改成 Current VI Path → Strip Path twice → Build Path 的动态框图接线。只核对当前目录的原生绑定；跨电脑全链路仍需按交接说明复现。
+5. 历史导出可能包含 `D:/SJTU/2026aut/ENGR4903/project` 等原开发目录，属于历史来源记录。不要直接运行旧任务模型或将旧路径当作新电脑入口。
 
 |位置|可移植性与注意事项|
 |---|---|
 |start.cmd、python/、生产 tools/launch.py|启动入口及项目资源相对源码位置定位|
 |config/environment.json、environment.local.json|每台电脑配置安装目录，均已忽略|
 |labview/SandboxControl.lvproj|项目内VI使用相对URL，NI依赖使用vilib标识；需安装相应LabVIEW组件|
-|Controller.vi TXT路径|上述已知固定路径，需要本机核对或完成动态接线|
+|Controller.vi TXT路径|启动器在停止状态重绑定并核对；绕过启动器可能沿用上次保存的路径|
 |matlab/build_latest_v2_day.m|按自身位置找基础模型和依赖，生成任务时写入本机路径|
 |runs中的清单与结果JSON|含历史运行的绝对路径，是来源记录，不能直接当作新电脑可执行路径|
 |任务SLX及DayJobConfiguration|绑定原任务路径，应在新电脑从基础模型重新生成|
@@ -194,16 +204,16 @@ Git中的精选runs仅用于查看结果，缺少原始MAT/CSV时无法执行res
 
 ### English
 
-**The Controller VI still has a known machine-specific TXT path.** A native export of the current VI on 2026-11-08 confirmed the same dependency recorded in `docs/structure_cleanup/controller_after.xml`, which contains a `file (use dialog)` path constant pointing to the original developer checkout's `runtime/current_commands.txt`. It feeds Read from Text File on the block diagram. The launcher creates the current checkout's runtime file but does not rebind this constant.
+The launcher now rebinds both TXT path entries in an idle Controller VI to the current checkout's `runtime/current_commands.txt`, exports them again for verification, then saves the VI. Always launch through `start.cmd` or `tools/launch.py`; opening a saved VI directly can retain the previous computer's path.
 
-On a new computer, create the ignored `config/environment.json` from the example and configure installed MATLAB/LabVIEW locations. Keep the repository layout and launch through `start.cmd`. With Controller.vi stopped, inspect its TXT-reading block-diagram path and set it to the local checkout's runtime/current_commands.txt if necessary. Avoid sharing a machine-specific VI path edit with teammates.
+Keep local installation overrides in the ignored `config/environment.json` or `environment.local.json`. The shared example supplies portable defaults. If a running Controller still points elsewhere, stop it normally and restart; the launcher refuses to change that binding while running. The default algorithm source is the repository's `simulink/` snapshot.
 
-The portable block-diagram solution is Current VI Path → Strip Path twice → Build Path(runtime/current_commands.txt) → Read from Text File. This wiring has not yet been implemented and migration-tested in the shared VI. A bare relative path string alone does not establish the intended base directory.
+This is verified native string rebinding, not dynamic Current VI Path → Build Path wiring. Full fresh-machine acceptance remains separate. Historical exports and generated job models may retain original developer paths; generate a new job in the new checkout.
 
 Python and the MATLAB builder locate production project resources from their source locations. The project file uses relative VI URLs and NI vilib references. Generated job models and result manifests can contain historical absolute paths; rebuild jobs on the new computer. Curated Git results omit raw MAT/CSV dependencies and cannot by themselves support saved-results reload. Maintenance scripts and historical documentation may assume the original working directory. Keep the shipped VI TCP endpoint matched with configuration.
 
-## Current local checkout / 当前本地版本
+## Historical developer checkout / 历史开发目录记录
 
-当前本机项目已迁移到 `D:/SJTU/2026aut/ENGR4903/project`，从本目录的 `start.cmd` 启动。历史 evidence、结果清单及任务模型可能保留旧路径作为来源记录；需要继续运行模型时从当前基础模型创建新任务，避免直接运行旧任务 SLX。Python/MATLAB 主入口从源码定位新目录。
+此前开发记录使用 `D:/SJTU/2026aut/ENGR4903/project`。这不是新电脑必须采用的目录；从自己当前克隆目录的 `start.cmd` 启动。历史 evidence、结果清单及任务模型可能保留旧路径作为来源记录；需要继续运行模型时从当前基础模型创建新任务，避免直接运行旧任务 SLX。Python/MATLAB 主入口从源码定位新目录。
 
-The current local checkout is `D:/SJTU/2026aut/ENGR4903/project`. Start from this checkout. Historical evidence and generated task models may retain their original paths; generate a new task from the base model for further simulation.
+Earlier developer records use `D:/SJTU/2026aut/ENGR4903/project`. This is not a required checkout location; start from your own checkout. Historical evidence and generated task models may retain their original paths; generate a new task from the base model for further simulation.

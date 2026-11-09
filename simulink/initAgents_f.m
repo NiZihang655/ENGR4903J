@@ -1,9 +1,7 @@
 clearvars;
 
 %% Input data
-% This working copy uses the forecast actually included with the v2 delivery.
-% The source's external ../storyline_forecasts file was not supplied.
-data = load(fullfile(fileparts(mfilename('fullpath')), 'Output', 'forecasted_data_1h.mat'));
+data = load('./Output/forecasted_data_1h.mat');
 
 %% Agent locations
 Grid = [];
@@ -91,6 +89,7 @@ eta_lambda = 0.1;
 eta_mu1 = 0.02;
 eta_mu2 = 0.02;
 eta_mu3 = 0.02;
+eta_mu_terminal = 0.02;
 
 rho1 = 5;
 rho2 = 0;
@@ -126,9 +125,12 @@ Load_Error_Norm_Sim = repelem(Load_Error_Norm, 1, 60);
 P_Grid_max = 20 * 1000;
 P_Grid_min = -P_Grid_max;
 
-E_init = [0.2 0 0.1 0.8] * 1000;
-E_max = [12 9 16 10] * 1000;
-E_min = [0 0 0 0] * 1000;
+% All SOC fractions refer to rated energy capacity (Wh).
+E_capacity = [12 9 16 10] * 1000;
+E_min = 0.2 * E_capacity;
+E_max = 0.8 * E_capacity;
+E_init = 0.5 * E_capacity;
+E_target = 0.5 * E_capacity;
 P_DESD_max = [3 1.8 4 2] * 1000;
 P_DESD_min = -P_DESD_max;
 

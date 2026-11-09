@@ -2,20 +2,76 @@
 from pathlib import Path
 import argparse
 import json
+import re
 import socket
 import subprocess
 import sys
+import tempfile
 import time
+from xml.sax.saxutils import escape
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'python'))
-from project_config import settings,labview_exe,version
+from project_config import settings,labview_exe,matlab_root,version
 from bridge import send_frame,receive_frame
 from scenario import load_scenario
 
+NATIVE_ENDPOINT = ("127.0.0.3", 18022)
+
+
+def checked_endpoint():
+    config = settings()
+    endpoint = (config.get('tcp_host', '127.0.0.3'), config['tcp_port'])
+    if endpoint != NATIVE_ENDPOINT:
+        raise ValueError(
+            f"Day_Control_Panel.vi uses {NATIVE_ENDPOINT[0]}:{NATIVE_ENDPOINT[1]}, "
+            f"but configuration specifies {endpoint[0]}:{endpoint[1]}. "
+            "Set tcp_host and tcp_port to the native endpoint in config/environment.local.json."
+        )
+    return endpoint
+
+
+def bind_current_commands(vi, allow_update=True):
+    """Check the playback binding and update it only while the controller is idle."""
+    commands = (ROOT/'runtime/current_commands.txt').resolve()
+    if not commands.drive or str(commands).startswith('\\\\'):
+        raise ValueError("The native playback path requires a local drive; move the project to a local drive.")
+    components = (commands.drive.rstrip(':'), *commands.parts[1:])
+    xml_path = escape('<SEP>'.join(components)).replace('&lt;SEP&gt;', '<SEP>')
+    expected = f'<PATH type="absolute">{xml_path}</PATH>'
+    vi._FlagAsMethod('ExportVIStringsUTF8', 'ImportVIStrings', 'SaveInstrument')
+    with tempfile.TemporaryDirectory(prefix='controller_binding_', dir=ROOT/'runtime') as temp:
+        folder = Path(temp)
+        before, patched, after = (folder/'before.xml', folder/'patched.xml', folder/'after.xml')
+        vi.ExportVIStringsUTF8(str(before), False, str(folder/'export.log'), True, True)
+        source = before.read_text(encoding='utf-8-sig')
+        count = 0
+
+        def bind(match):
+            nonlocal count
+            block, changed = re.subn(r'<PATH type="absolute">.*?</PATH>',
+                                     lambda _: expected, match.group(0), flags=re.S)
+            count += changed
+            return block
+
+        target = r'<CONTROL\b[^>]*type="Path Constant" name="file \(use dialog\)"[^>]*>.*?</CONTROL>'
+        updated = re.sub(target, bind, source, flags=re.S)
+        if count != 2:
+            raise RuntimeError(f"Controller playback path has {count} entries, expected 2; check the VI before launching.")
+        if source != updated:
+            if not allow_update:
+                raise RuntimeError("The running controller points to a different playback file. Stop it normally and restart.")
+            patched.write_text(updated, encoding='utf-8')
+            vi.ImportVIStrings(str(patched), False, str(folder/'import.log'))
+            vi.ExportVIStringsUTF8(str(after), False, str(folder/'verify.log'), True, True)
+            if after.read_text(encoding='utf-8-sig').count(expected) != 2:
+                raise RuntimeError("Controller playback path could not be verified; the VI was not saved.")
+            vi.SaveInstrument()
+    return commands
+
 
 def probe(port):
-    try:sock=socket.create_connection((settings().get('tcp_host','127.0.0.2'),port),timeout=1)
+    try:sock=socket.create_connection((checked_endpoint()[0],port),timeout=1)
     except OSError:return False
     with sock:
         sock.settimeout(3)
@@ -30,12 +86,23 @@ def probe(port):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true');args=p.parse_args()
+    host, port = checked_endpoint()
+    print(f'Project: {ROOT}', flush=True)
+    print(f'Native UI / bridge: {host}:{port}', flush=True)
+    print(f'Playback file: {ROOT / "runtime/current_commands.txt"}', flush=True)
+    print('Mode: local simulation; hardware playback is controlled in the VI.', flush=True)
+    if not args.check:
+        labview_exe()
+        try:
+            import win32com.client.dynamic
+        except ImportError as exc:
+            raise RuntimeError('pywin32 is required. Install requirements.txt using Python 3.11.') from exc
+    matlab_root()
     (ROOT/'logs').mkdir(exist_ok=True)
     (ROOT/'runs').mkdir(exist_ok=True)
     (ROOT/'runtime').mkdir(exist_ok=True)
     if not (ROOT/'runtime/current_commands.txt').exists():
         (ROOT/'runtime/current_commands.txt').write_text('# No completed current task.\n',encoding='utf-8')
-    port=settings()['tcp_port']
     if not probe(port):
         with (ROOT/'logs/bridge.log').open('ab') as log:
             process=subprocess.Popen([sys.executable,'-B',str(ROOT/'python/service.py'),'--port',str(port)],
@@ -45,7 +112,7 @@ def main():
             if probe(port):break
             time.sleep(.5)
         else:raise TimeoutError('Bridge did not start; inspect logs/bridge.log')
-    print(f'READY v5_integrated 127.0.0.3:{port}')
+    print(f'READY v5_integrated {host}:{port}')
     if not args.check:
         labview_exe()
         import win32com.client.dynamic
@@ -60,13 +127,27 @@ def main():
             refs.append(vi)
         if refs[0].ExecState==1 and refs[1].ExecState==1:
             from integrated_playback import invalidate
-            # Reuse the caller-owned VI reference during the guard check.
-            invalidate('New UI session; run or retrieve matching results before playback.',notify=False,vi=refs[0])
+            commands = bind_current_commands(refs[0])
+            print(f'Verified native playback binding: {commands}', flush=True)
+            cleared = invalidate('New UI session; run or retrieve matching results before playback.',
+                                 notify=False, vi=refs[0])
+            if cleared is False:
+                raise RuntimeError('Playback state is unknown. Close the controller normally and retry.')
             refs[0]._FlagAsMethod('SetControlValue')
             refs[0].SetControlValue(' script Status','No current completed task. Use Day Simulation: validate -> run/results.')
             refs[1].FPWinOpen=False
+        else:
+            commands = bind_current_commands(refs[0], allow_update=False)
+            print(f'Running controller playback binding: {commands}', flush=True)
         refs[0].FPWinOpen=True
         app.BringToFront()
+        print('Click the Run arrow in Controller.vi. Keep playback off until the correct task is published.', flush=True)
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    try:
+        main()
+    except Exception as exc:
+        print(f'\nStartup failed: {exc}', file=sys.stderr)
+        print(f'Check {ROOT / "logs/bridge.log"} for service errors.', file=sys.stderr)
+        raise SystemExit(1) from exc

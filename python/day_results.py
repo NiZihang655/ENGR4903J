@@ -42,6 +42,7 @@ def display_response(value):
             raise ValueError("Completed result response is missing native plot data")
         return {**value, "result_available": True}
     return {**value, "result_available": False, "result_all_power_available": False,
+            "result_day_end_available": False, "result_day_end": {},
             **dict.fromkeys((*PLOT_FIELDS, ALL_POWER_PLOT), "")}
 
 
@@ -167,6 +168,10 @@ def build_result_payload(folder, expected_sha):
         payload['storage_initialization']=expected_storage
         payload['soc_start_percent']=receipt['measured_start_percent']
         payload['soc_end_percent']=receipt['measured_end_percent']
+        from day_end import day_end_summary
+        payload['result_day_end']=day_end_summary(folder,expected_storage,
+            receipt['measured_start_percent'],receipt['measured_end_percent'])
+        payload['result_day_end_available']=True
     # Leave space for the existing checks and response envelope in the 1 MiB VI.
     if len(json.dumps(payload, allow_nan=False, separators=(",", ":")).encode()) > MAX_FRAME - 65536:
         raise ValueError("Result curves exceed the native LabVIEW frame limit")

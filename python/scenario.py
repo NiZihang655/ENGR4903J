@@ -17,7 +17,18 @@ STORAGE_DEFAULT_SOC = tuple(100*(e-lo)/(hi-lo) for e,lo,hi in zip(STORAGE_DEFAUL
 
 
 def storage_initialization(scenario):
+    from project_config import settings
+    cfg=settings()
     rows=scenario['initial'].get('storage')
+    if cfg.get('storage_profile')=='rated_soc_terminal50_v2':
+        values=(50.,)*4 if rows is None else tuple(next(r['soc_percent'] for r in rows if r['id']==name) for name in STORAGE_IDS)
+        if any(abs(p-50)>1e-9 for p in values):
+            raise ScenarioError('The current SOC algorithm requires all four initial SOC values to be 50%.')
+        cap=list(STORAGE_MAX_WH)
+        return dict(contract='rated_soc_terminal50_v2',source='fixed_initial_and_terminal_50_percent',
+                    order=list(STORAGE_IDS),soc_percent=list(values),E_capacity_Wh=cap,
+                    E_init_Wh=[0.5*c for c in cap],E_target_Wh=[0.5*c for c in cap],
+                    E_min_Wh=[0.2*c for c in cap],E_max_Wh=[0.8*c for c in cap])
     values=STORAGE_DEFAULT_SOC if rows is None else tuple(next(r['soc_percent'] for r in rows if r['id']==name) for name in STORAGE_IDS)
     energy=[e if p==default else lo+p/100*(hi-lo) for p,default,e,lo,hi in zip(values,STORAGE_DEFAULT_SOC,STORAGE_DEFAULT_WH,STORAGE_MIN_WH,STORAGE_MAX_WH)]
     return dict(contract='initial_soc_v1',source='legacy_model_default' if rows is None else 'explicit_soc_percent',
@@ -134,9 +145,16 @@ def scenario_from_tables(scenario):
                 raise ScenarioError(f"{label}: {exc}") from exc
             if table_name == "event_table":
                 if kind=='storage':raise ScenarioError(f'{label}: initial SOC cannot be an hourly event')
-                if not re.fullmatch(r"(?:0|[1-9][0-9]*)", cells[0]) or not 0 <= int(cells[0]) < HOURS:
-                    raise ScenarioError(f"{label}: hour must be integer in [0, 23]")
-                result["events"].append(dict(hour=int(cells[0]), object_type=kind,
+                clock = re.fullmatch(r"([0-9]{1,2}):([0-9]{2})", cells[0])
+                if clock:
+                    hour = int(clock[1])
+                    if not 0 <= hour < HOURS or clock[2] != "00":
+                        raise ScenarioError(f"{label}: physical events require whole hours, 00:00 to 23:00")
+                elif re.fullmatch(r"(?:0|[1-9][0-9]*)", cells[0]) and 0 <= int(cells[0]) < HOURS:
+                    hour = int(cells[0])  # Preserve existing integer-hour inputs.
+                else:
+                    raise ScenarioError(f"{label}: time must be HH:00 in [00:00, 23:00] or an integer hour in [0, 23]")
+                result["events"].append(dict(hour=hour, object_type=kind,
                                              object_id=target, property=prop, value=value))
             else:
                 if kind=='storage':
@@ -236,6 +254,10 @@ def _connected(a):
 def compile_scenario(scenario):
     scenario = normalize(scenario)
     canonical = json.dumps(scenario, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    from project_config import settings
+    algorithm_identity=settings().get('algorithm_identity')
+    if algorithm_identity:
+        canonical += '\nalgorithm=' + algorithm_identity
     state = {("component", name): {"enabled": True, "power_scale": 1.0} for name in COMPONENTS}
     state.update({("electrical_edge", name): {"closed": True} for name in ELECTRICAL})
     state.update({("communication_edge", name): {"closed": True} for name in COMMUNICATION})

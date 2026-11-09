@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "scenario_id": "rainstorm_local_flood_day_soc50_terminal50_20261109",
+  "horizon_hours": 24,
+  "input_format": "table_v1",
+  "initial_table": [
+    [
+      "storage",
+      "DESD1",
+      "soc_percent",
+      "50"
+    ],
+    [
+      "storage",
+      "DESD2",
+      "soc_percent",
+      "50"
+    ],
+    [
+      "storage",
+      "DESD3",
+      "soc_percent",
+      "50"
+    ],
+    [
+      "storage",
+      "DESD4",
+      "soc_percent",
+      "50"
+    ]
+  ],
+  "event_table": [
+    [
+      "06:00",
+      "component",
+      "PV1",
+      "power_scale",
+      "0.7"
+    ],
+    [
+      "06:00",
+      "component",
+      "PV2",
+      "power_scale",
+      "0.7"
+    ],
+    [
+      "08:00",
+      "component",
+      "PV1",
+      "power_scale",
+      "0.35"
+    ],
+    [
+      "08:00",
+      "component",
+      "PV2",
+      "power_scale",
+      "0.35"
+    ],
+    [
+      "08:00",
+      "display_feeder",
+      "F110",
+      "capacity",
+      "{\"value\": 0.35, \"reason\": \"Storm clouds limit PV output. Color indicates curtailment; brightness follows simulated power.\"}"
+    ],
+    [
+      "08:00",
+      "display_feeder",
+      "F111",
+      "capacity",
+      "{\"value\": 0.35, \"reason\": \"Storm clouds limit PV output. Color indicates curtailment; brightness follows simulated power.\"}"
+    ],
+    [
+      "08:00",
+      "display_feeder",
+      "F105",
+      "capacity",
+      "{\"value\": 0.35, \"reason\": \"Storm clouds limit PV output. Color indicates curtailment; brightness follows simulated power.\"}"
+    ],
+    [
+      "08:00",
+      "display_feeder",
+      "F113",
+      "capacity",
+      "{\"value\": 0.35, \"reason\": \"Storm clouds limit PV output. Color indicates curtailment; brightness follows simulated power.\"}"
+    ],
+    [
+      "09:00",
+      "component",
+      "ResArea2",
+      "power_scale",
+      "0.6"
+    ],
+    [
+      "10:00",
+      "electrical_edge",
+      "E_ResArea2",
+      "closed",
+      "false"
+    ],
+    [
+      "10:00",
+      "display_feeder",
+      "F101",
+      "connected",
+      "{\"value\": false, \"reason\": \"Flooding in ResArea2: open E_ResArea2 and turn off its LED strips. Hospital and CommCenter stay connected.\"}"
+    ],
+    [
+      "10:00",
+      "display_feeder",
+      "F102",
+      "connected",
+      "{\"value\": false, \"reason\": \"Flooding in ResArea2: open E_ResArea2 and turn off its LED strips. Hospital and CommCenter stay connected.\"}"
+    ],
+    [
+      "12:00",
+      "electrical_edge",
+      "E_PV2",
+      "closed",
+      "false"
+    ],
+    [
+      "12:00",
+      "display_feeder",
+      "F105",
+      "connected",
+      "{\"value\": false, \"reason\": \"Flooding at PV2 terminals: isolate E_PV2 pending drainage and inspection.\"}"
+    ],
+    [
+      "12:00",
+      "display_feeder",
+      "F113",
+      "connected",
+      "{\"value\": false, \"reason\": \"Flooding at PV2 terminals: isolate E_PV2 pending drainage and inspection.\"}"
+    ],
+    [
+      "14:00",
+      "component",
+      "PV1",
+      "power_scale",
+      "0.6"
+    ],
+    [
+      "14:00",
+      "display_feeder",
+      "F110",
+      "capacity",
+      "{\"value\": 0.6, \"reason\": \"Rain eases. PV1 partially recovers but remains curtailed.\"}"
+    ],
+    [
+      "14:00",
+      "display_feeder",
+      "F111",
+      "capacity",
+      "{\"value\": 0.6, \"reason\": \"Rain eases. PV1 partially recovers but remains curtailed.\"}"
+    ],
+    [
+      "15:00",
+      "component",
+      "PV2",
+      "power_scale",
+      "0.6"
+    ],
+    [
+      "15:00",
+      "electrical_edge",
+      "E_PV2",
+      "closed",
+      "true"
+    ],
+    [
+      "15:00",
+      "display_feeder",
+      "F105",
+      "capacity",
+      "{\"value\": 0.6, \"reason\": \"PV2 drainage and insulation checks complete. Cloud cover still limits output.\"}"
+    ],
+    [
+      "15:00",
+      "display_feeder",
+      "F105",
+      "connected",
+      "{\"value\": true, \"reason\": \"Reconnect E_PV2 and restore the associated feeder display.\"}"
+    ],
+    [
+      "15:00",
+      "display_feeder",
+      "F113",
+      "capacity",
+      "{\"value\": 0.6, \"reason\": \"PV2 drainage and insulation checks complete. Cloud cover still limits output.\"}"
+    ],
+    [
+      "15:00",
+      "display_feeder",
+      "F113",
+      "connected",
+      "{\"value\": true, \"reason\": \"Reconnect E_PV2 and restore the associated feeder display.\"}"
+    ],
+    [
+      "16:00",
+      "component",
+      "ResArea2",
+      "power_scale",
+      "0.5"
+    ],
+    [
+      "16:00",
+      "electrical_edge",
+      "E_ResArea2",
+      "closed",
+      "true"
+    ],
+    [
+      "16:00",
+      "display_feeder",
+      "F101",
+      "capacity",
+      "{\"value\": 0.5, \"reason\": \"ResArea2 drainage checks complete. Restore 50% of demand in the first stage.\"}"
+    ],
+    [
+      "16:00",
+      "display_feeder",
+      "F101",
+      "connected",
+      "{\"value\": true, \"reason\": \"Reconnect E_ResArea2. Other areas remain supplied.\"}"
+    ],
+    [
+      "16:00",
+      "display_feeder",
+      "F102",
+      "capacity",
+      "{\"value\": 0.5, \"reason\": \"ResArea2 drainage checks complete. Restore 50% of demand in the first stage.\"}"
+    ],
+    [
+      "16:00",
+      "display_feeder",
+      "F102",
+      "connected",
+      "{\"value\": true, \"reason\": \"Reconnect E_ResArea2. Other areas remain supplied.\"}"
+    ],
+    [
+      "17:00",
+      "component",
+      "PV1",
+      "power_scale",
+      "1"
+    ],
+    [
+      "17:00",
+      "component",
+      "PV2",
+      "power_scale",
+      "1"
+    ],
+    [
+      "17:00",
+      "display_feeder",
+      "F110",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Lift the extra storm curtailment. PV power still follows the declining solar forecast.\"}"
+    ],
+    [
+      "17:00",
+      "display_feeder",
+      "F111",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Lift the extra storm curtailment. PV power still follows the declining solar forecast.\"}"
+    ],
+    [
+      "17:00",
+      "display_feeder",
+      "F105",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Lift the extra storm curtailment. PV power still follows the declining solar forecast.\"}"
+    ],
+    [
+      "17:00",
+      "display_feeder",
+      "F113",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Lift the extra storm curtailment. PV power still follows the declining solar forecast.\"}"
+    ],
+    [
+      "18:00",
+      "component",
+      "ResArea2",
+      "power_scale",
+      "0.75"
+    ],
+    [
+      "18:00",
+      "display_feeder",
+      "F101",
+      "capacity",
+      "{\"value\": 0.75, \"reason\": \"Expand ResArea2 recovery to 75% of demand; retain partial limits.\"}"
+    ],
+    [
+      "18:00",
+      "display_feeder",
+      "F102",
+      "capacity",
+      "{\"value\": 0.75, \"reason\": \"Expand ResArea2 recovery to 75% of demand; retain partial limits.\"}"
+    ],
+    [
+      "20:00",
+      "component",
+      "ResArea2",
+      "power_scale",
+      "1"
+    ],
+    [
+      "20:00",
+      "display_feeder",
+      "F101",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Restore normal demand in ResArea2 and clear the supply-limit indication.\"}"
+    ],
+    [
+      "20:00",
+      "display_feeder",
+      "F102",
+      "capacity",
+      "{\"value\": 1, \"reason\": \"Restore normal demand in ResArea2 and clear the supply-limit indication.\"}"
+    ]
+  ]
+}

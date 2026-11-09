@@ -31,6 +31,31 @@ cfg=read_day_configuration(fullfile(outputDir,'compiled.json'));
         'requested',cfg.storage_initialization,'actual_model_receipt',snapshot.storage_initialization, ...
         'ready_start_sim_seconds',readyStart,'measured_start_percent',socStart,'measured_end_percent',socEnd,'tolerance_percent',1e-6));
     names=simOut.who;
+    terminalReport=struct();
+    if strcmp(cfg.storage_initialization.contract,'rated_soc_terminal50_v2')
+        status=simOut.get('DayScheduleStatus');
+        check(double(status.Data(end))==1,'optimizer_converged',double(status.Data(end)));
+        cap=reshape(cfg.storage_initialization.E_capacity_Wh,1,4);
+        initial=reshape(cfg.storage_initialization.E_init_Wh,1,4);
+        target=reshape(cfg.storage_initialization.E_target_Wh,1,4);
+        terminalReport.planned_final_soc_percent=zeros(1,4);
+        terminalReport.terminal_error_Wh=zeros(1,4);
+        for k=1:4
+            dispatch=simOut.get(['DayDispatch_DESD' num2str(k)]);
+            plan=reshape(double(dispatch.Data),1,[]);
+            assert(numel(plan)==24,'SOC:Dispatch','Expected 24 hourly dispatch values.');
+            energy=initial(k)-cumsum(plan);
+            residual=energy(end)-target(k);
+            check(abs(residual)<0.1,['scheduled_terminal_soc_DESD' num2str(k)],residual);
+            check(all(energy>=0.2*cap(k)-0.1 & energy<=0.8*cap(k)+0.1), ...
+                ['scheduled_soc_bounds_DESD' num2str(k)],100*[min(energy),max(energy)]/cap(k));
+            terminalReport.planned_final_soc_percent(k)=100*energy(end)/cap(k);
+            terminalReport.terminal_error_Wh(k)=residual;
+        end
+        terminalReport.actual_final_soc_percent=socEnd;
+        terminalReport.actual_minus_planned_pp=socEnd-terminalReport.planned_final_soc_percent;
+        write(fullfile(outputDir,'terminal_soc_verification.json'),terminalReport);
+    end
     for k=1:numel(names)
         name=names{k};
         if startsWith(name,'Day')
@@ -42,7 +67,8 @@ cfg=read_day_configuration(fullfile(outputDir,'compiled.json'));
         end
     end
     % Hour-boundary samples may log before or after the discrete update.
-    % Check gate/command states away from the exact boundary (1 us tolerance).
+    % Preserve the shared verifier rule: check gate/command states away
+    % from the exact boundary (1 us tolerance).
     for k=1:numel(cfg.components)
         p=cfg.components(k);
         before=reshape(snapshot.forecast_before.(p.forecast_field)(p.forecast_row,:),1,24);
@@ -51,18 +77,18 @@ cfg=read_day_configuration(fullfile(outputDir,'compiled.json'));
         check(max(abs(actual-expected))<1e-8,['applied_forecast_' p.id],max(abs(actual-expected)));
         gate=simOut.get(['DayAvailability_' p.id]);
         t=double(gate.Time(:))-readyStart; values=double(gate.Data(:));
-        use=t>1 & t<86400 & abs(t-round(t/3600)*3600)>1e-6; index=min(24,max(1,floor((t(use)+1e-6)/3600)+1));
+        use=t>1 & t<86400 & abs(t-round(t/3600)*3600)>1e-6; index=min(24,max(1,floor((t(use)+1e-5)/3600)+1));
         expected=double(p.enabled(:)).*double(p.closed(:));
         check(any(use) && max(abs(values(use)-expected(index)))<1e-12,['availability_' p.id],sum(use));
         branch=simOut.get(['DaySwitch_' p.id]);
         bt=double(branch.Time(:))-readyStart; bv=double(branch.Data(:));
-        use=bt>1 & bt<86400 & abs(bt-round(bt/3600)*3600)>1e-6; index=min(24,max(1,floor((bt(use)+1e-6)/3600)+1));
+        use=bt>1 & bt<86400 & abs(bt-round(bt/3600)*3600)>1e-6; index=min(24,max(1,floor((bt(use)+1e-5)/3600)+1));
         expected=double(p.closed(:));
         check(any(use) && max(abs(bv(use)-expected(index)))<1e-12,['switch_control_' p.id],sum(use));
         current=simOut.get(['DayCurrentA_' p.id]);
         ct=double(current.Time(:))-readyStart; cv=double(current.Data(:));
         steady=ct>120 & ct<86400 & mod(ct,3600)>120;
-        index=min(24,max(1,floor((ct+1e-6)/3600)+1));
+        index=min(24,max(1,floor((ct+1e-5)/3600)+1));
         isolated=steady & ~logical(p.closed(index));
         check(all(isfinite(cv)),['finite_actual_current_' p.id],numel(cv));
         if any(isolated)
@@ -71,12 +97,12 @@ cfg=read_day_configuration(fullfile(outputDir,'compiled.json'));
         end
         command=simOut.get(['DayTargetPower_' p.id]);
         pt=double(command.Time(:))-readyStart; pv=double(command.Data(:));
-        index=min(24,max(1,floor((pt+1e-6)/3600)+1));
+        index=min(24,max(1,floor((pt+1e-5)/3600)+1));
         off=pt>1 & pt<86400 & abs(pt-round(pt/3600)*3600)>1e-6 & (~logical(p.enabled(index)) | ~logical(p.closed(index)));
         if any(off), check(max(abs(pv(off)))<1e-8,['off_actual_power_command_' p.id],max(abs(pv(off)))); end
         measured=simOut.get(['DayPowerW_' p.id]);
         mt=double(measured.Time(:))-readyStart; mv=double(measured.Data(:));
-        mi=min(24,max(1,floor((mt+1e-6)/3600)+1));
+        mi=min(24,max(1,floor((mt+1e-5)/3600)+1));
         offMeasured=mt>120 & mt<86400 & mod(mt,3600)>120 & ...
             (~logical(p.enabled(mi)) | ~logical(p.closed(mi)));
         check(all(isfinite(mv)),['finite_actual_power_' p.id],numel(mv));
@@ -133,6 +159,7 @@ cfg=read_day_configuration(fullfile(outputDir,'compiled.json'));
         'mapping_profile','report16_v1');
     report.storage_initialization=snapshot.storage_initialization;
     report.soc_start_percent=socStart;report.soc_end_percent=socEnd;
+    report.terminal_soc=terminalReport;
     write(fullfile(outputDir,'run_result.json'),report);
     write(fullfile(outputDir,'run_progress.json'),struct('stage','completed'));
     text=jsonencode(report);

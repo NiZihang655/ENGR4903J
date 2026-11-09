@@ -1,5 +1,6 @@
 """SOC input contract checks; synthetic interfaces, not physical-run evidence."""
 import copy,math,unittest
+from unittest.mock import patch
 from scenario import compile_scenario,ScenarioError,STORAGE_DEFAULT_SOC,STORAGE_DEFAULT_WH,STORAGE_MAX_WH,scenario_from_tables
 
 
@@ -10,6 +11,10 @@ def scenario(values=None):
 
 
 class SOCInputTests(unittest.TestCase):
+ def setUp(self):
+  # These tests cover the legacy contract, independently of local production settings.
+  legacy=patch('project_config.settings',return_value={})
+  legacy.start();self.addCleanup(legacy.stop)
  def test_legacy_exact_and_explicit_equivalence(self):
   a=compile_scenario(scenario());b=compile_scenario(scenario(STORAGE_DEFAULT_SOC))
   self.assertEqual(a['storage_initialization']['E_init_Wh'],list(STORAGE_DEFAULT_WH))

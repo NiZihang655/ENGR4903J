@@ -4,6 +4,8 @@
   "tcp_host": "127.0.0.3",
   "tcp_port": 18022,
   "demo_duration_ms": 60000,
+  "storage_profile": "rated_soc_terminal50_v2",
+  "algorithm_identity": "05f1f778a84e7c389132ab3a41185a906e0e54de2c1f531938652af4e803a5cc",
   "matlab_startup_timeout_seconds": 120,
   "notes": "MATLAB is discovered from PATH. Override installation paths here after migration."
 }

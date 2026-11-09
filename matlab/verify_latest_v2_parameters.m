@@ -3,7 +3,9 @@ function text = verify_latest_v2_parameters(compiledFile,outputDir)
 mdl='simulator_uncertainty';
 cfg=read_day_configuration(compiledFile);
 root=fileparts(fileparts(mfilename('fullpath')));
-forecast=fullfile(root,'simulink','Output','forecasted_data_1h.mat');
+source=getenv('ENGR4903_MODEL_SOURCE');
+if isempty(source), source=fullfile(root,'simulink'); end
+forecast=fullfile(source,'Output','forecasted_data_1h.mat');
 inputs=prepare_day_inputs(compiledFile,forecast);
 config=[mdl '/Microgrid_Configuration'];
 names=get_param(config,'MaskNames'); values=get_param(config,'MaskValues');

@@ -1,0 +1,30 @@
+{
+  "source": "SOC algorithm snapshot; repository-relative files",
+  "files": [
+    {
+      "path": "simulator_uncertainty.slx",
+      "sha256": "433c78c1a6380eaeb86d551628b7f2d36bd72364b7f6403af6affc7fa17ee584"
+    },
+    {
+      "path": "initAgents_f.m",
+      "sha256": "c94c2ff4102381de0be185b88082b3ada96ac041fe48a9cd596003d0fa739536"
+    },
+    {
+      "path": "microgrid_topology_config.m",
+      "sha256": "4ba8246056d79ced7df057aa6d6203c7622449122eb3bf584f02d69a7afc492b"
+    },
+    {
+      "path": "open_communication_topology_editor.m",
+      "sha256": "93dc5070fd2e66860a80cc5ba7fb9c38c76add210475b0b23e8bd5db9e2b9be7"
+    },
+    {
+      "path": "Output/forecasted_data_1h.mat",
+      "sha256": "a7008ccf98815193e0c773e6aade3f55849553aa58e2cc6ff4aa2530969f7bc1"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c888cef0cf9023dd1cd0e50f5e46f3dd5a190bcd881f4e64181c39b2e8daafe2"
+    }
+  ],
+  "identity": "05f1f778a84e7c389132ab3a41185a906e0e54de2c1f531938652af4e803a5cc"
+}

@@ -12,7 +12,11 @@ def version():
 
 
 def settings():
-    value = json.loads((ROOT/'config/environment.json').read_text(encoding='utf-8-sig'))
+    example = ROOT/'config/environment.example.json'
+    value = json.loads(example.read_text(encoding='utf-8-sig'))
+    configured = ROOT/'config/environment.json'
+    if configured.is_file():
+        value.update(json.loads(configured.read_text(encoding='utf-8-sig')))
     local=ROOT/'config/environment.local.json'
     if local.is_file():value.update(json.loads(local.read_text(encoding='utf-8-sig')))
     return value

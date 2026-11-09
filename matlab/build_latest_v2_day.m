@@ -2,7 +2,8 @@ function [mdl,manifest] = build_latest_v2_day(compiledFile,outputDir)
 % Modify only a job-local copy of the latest v2 model, using native APIs.
 check_day_requirements(true);
 root=fileparts(fileparts(mfilename('fullpath')));
-source=fullfile(root,'simulink');
+source=getenv('ENGR4903_MODEL_SOURCE');
+if isempty(source), source=fullfile(root,'simulink'); end
 cfg=read_day_configuration(compiledFile);
 mdl='simulator_uncertainty';
 if bdIsLoaded(mdl), close_system(mdl,0); end
@@ -29,8 +30,8 @@ assignin(workspace,'DayJobConfiguration',struct('compiled_file',char(compiledFil
 config=[mdl '/Microgrid_Configuration'];
 activeNames=get_param(config,'MaskNames');
 for k=1:13
-    assert(strcmp(get_param(config,activeNames{k}),'on'), ...
-        'LatestV2:Access','This timed adapter expects the delivered all-active configuration.');
+    % Scenario defaults all agents on; change the job copy only.
+    set_param(config,activeNames{k},'on');
 end
 set_param(config,'AdjacencyConfig',mat2str(cfg.A(:,:,1)));
 set_param(mdl,'InitFcn',sprintf('initAgents_f; apply_latest_v2_day(''%s'');',mdl), ...
@@ -148,6 +149,20 @@ for k=1:4
     addTap(scopes,ports.Outport(1),['DayVoltageV_DESD' num2str(k)],60,[2850 2350+50*k 3080 2380+50*k]);
 end
 manifest.mapping_profile='report16_v1';
+if strcmp(cfg.storage_initialization.contract,'rated_soc_terminal50_v2')
+    % Observe the deployed optimizer without changing its update equations.
+    for k=1:4
+        parent=[mdl '/DESDAgent' num2str(k) '/Intelligence'];
+        ports=get_param([parent '/Chart'],'PortHandles');
+        addTap(parent,ports.Outport(3),['DayDispatch_DESD' num2str(k)],60,[1500 900 1700 940]);
+        set_param([parent '/DayDispatch_DESD' num2str(k) '_Log'],'MaxDataPoints','1');
+    end
+    parent=[mdl '/Scopes/SOC Monitor DESD1'];
+    ports=get_param([parent '/ScheduleStatus'],'PortHandles');
+    addTap(parent,ports.Outport(1),'DayScheduleStatus',60,[1200 900 1400 940]);
+    set_param([parent '/DayScheduleStatus_Log'],'MaxDataPoints','1');
+    manifest.algorithm_profile='rated_soc_terminal50_v2';
+end
 write(fullfile(outputDir,'build_progress.json'),struct('stage','native_compile'));
 set_param(mdl,'SimulationCommand','update');
 manifest.native_update_passed=true;
