@@ -32,7 +32,7 @@ cfg=read_day_configuration(fullfile(outputDir,'compiled.json'));
         'ready_start_sim_seconds',readyStart,'measured_start_percent',socStart,'measured_end_percent',socEnd,'tolerance_percent',1e-6));
     names=simOut.who;
     terminalReport=struct();
-    if strcmp(cfg.storage_initialization.contract,'rated_soc_terminal50_v2')
+    if any(strcmp(cfg.storage_initialization.contract,{'rated_soc_floor10_v3','rated_soc_terminal50_v2'}))
         status=simOut.get('DayScheduleStatus');
         check(double(status.Data(end))==1,'optimizer_converged',double(status.Data(end)));
         cap=reshape(cfg.storage_initialization.E_capacity_Wh,1,4);
@@ -47,10 +47,24 @@ cfg=read_day_configuration(fullfile(outputDir,'compiled.json'));
             energy=initial(k)-cumsum(plan);
             residual=energy(end)-target(k);
             check(abs(residual)<0.1,['scheduled_terminal_soc_DESD' num2str(k)],residual);
-            check(all(energy>=0.2*cap(k)-0.1 & energy<=0.8*cap(k)+0.1), ...
+            check(all(energy>=cfg.storage_initialization.E_min_Wh(k)-0.1 & energy<=cfg.storage_initialization.E_max_Wh(k)+0.1), ...
                 ['scheduled_soc_bounds_DESD' num2str(k)],100*[min(energy),max(energy)]/cap(k));
             terminalReport.planned_final_soc_percent(k)=100*energy(end)/cap(k);
             terminalReport.terminal_error_Wh(k)=residual;
+            if strcmp(cfg.storage_initialization.contract,'rated_soc_floor10_v3')
+                soc=simOut.get(sprintf('DaySOCPercent_DESD%d',k));
+                use=soc.Time>=readyStart-1e-5 & soc.Time<=readyStart+86400+1e-5;
+                pct=reshape(double(soc.Data(use)),[],1);
+                check(all(pct>=10-1e-6 & pct<=80+1e-6),sprintf('actual_soc_bounds_DESD%d',k),[min(pct),max(pct)]);
+                power=simOut.get(sprintf('DayPowerW_DESD%d',k));
+                watts=reshape(double(power.Data(use)),[],1);
+                % Actual electrical power is held over each 60 s local solver step.
+                measuredWh=cap(k)*pct/100;
+                auditWh=measuredWh(1)-[0;cumsum(watts(1:end-1))/60];
+                errWh=max(abs(measuredWh-auditWh));
+                check(errWh<0.1,sprintf('actual_energy_balance_DESD%d',k),errWh);
+                check(all(watts(pct<=10+1e-6)<=1),sprintf('no_discharge_at_floor_DESD%d',k),sum(pct<=10+1e-6));
+            end
         end
         terminalReport.actual_final_soc_percent=socEnd;
         terminalReport.actual_minus_planned_pp=socEnd-terminalReport.planned_final_soc_percent;

@@ -7,7 +7,8 @@ class EventPlanTests(unittest.TestCase):
    s=transition(s,kind,value);self.assertEqual(appearance(s),want)
  def test_no_false_fault(self):
   self.assertEqual(appearance(transition(State(),'demand',0)),'normal')
-  self.assertEqual(led(State(),0,1000)[1],128)
+  self.assertEqual(led(State(),0,1000)[2],0)
+  self.assertEqual(led(State(fault=True),300,1000,hue=64)[1],64)
  def test_latched_fault(self):
   s=transition(State(),'fault');s=transition(s,'capacity',1)
   self.assertEqual(appearance(s),'fault')

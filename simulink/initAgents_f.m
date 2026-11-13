@@ -127,7 +127,7 @@ P_Grid_min = -P_Grid_max;
 
 % All SOC fractions refer to rated energy capacity (Wh).
 E_capacity = [12 9 16 10] * 1000;
-E_min = 0.2 * E_capacity;
+E_min = 0.1 * E_capacity;
 E_max = 0.8 * E_capacity;
 E_init = 0.5 * E_capacity;
 E_target = 0.5 * E_capacity;

@@ -149,7 +149,12 @@ for k=1:4
     addTap(scopes,ports.Outport(1),['DayVoltageV_DESD' num2str(k)],60,[2850 2350+50*k 3080 2380+50*k]);
 end
 manifest.mapping_profile='report16_v1';
-if strcmp(cfg.storage_initialization.contract,'rated_soc_terminal50_v2')
+if strcmp(cfg.storage_initialization.contract,'rated_soc_floor10_v3')
+    for k=1:4
+        addStoragePowerGuard(mdl,k);
+    end
+end
+if any(strcmp(cfg.storage_initialization.contract,{'rated_soc_floor10_v3','rated_soc_terminal50_v2'}))
     % Observe the deployed optimizer without changing its update equations.
     for k=1:4
         parent=[mdl '/DESDAgent' num2str(k) '/Intelligence'];
@@ -161,7 +166,7 @@ if strcmp(cfg.storage_initialization.contract,'rated_soc_terminal50_v2')
     ports=get_param([parent '/ScheduleStatus'],'PortHandles');
     addTap(parent,ports.Outport(1),'DayScheduleStatus',60,[1200 900 1400 940]);
     set_param([parent '/DayScheduleStatus_Log'],'MaxDataPoints','1');
-    manifest.algorithm_profile='rated_soc_terminal50_v2';
+    manifest.algorithm_profile=cfg.storage_initialization.contract;
 end
 write(fullfile(outputDir,'build_progress.json'),struct('stage','native_compile'));
 set_param(mdl,'SimulationCommand','update');
@@ -169,6 +174,42 @@ manifest.native_update_passed=true;
 save_system(mdl);
 write(fullfile(outputDir,'model_build.json'),manifest);
 write(fullfile(outputDir,'build_progress.json'),struct('stage','compiled'));
+end
+
+function addStoragePowerGuard(mdl,k)
+% Feed measured, integrated Wh back to the power request before P/V.
+monitor=sprintf('%s/Scopes/SOC Monitor DESD%d',mdl,k);
+energy=[monitor '/EnergyWh'];
+set_param(energy,'LimitOutput','off'); % expose any actual energy overshoot
+tag=sprintf('DayEnergyWh_DESD%d',k);
+add_block('simulink/Signal Routing/Goto',[monitor '/EnergyFeedback'], ...
+    'GotoTag',tag,'TagVisibility','global','Position',[840 240 970 270]);
+add_line(monitor,'EnergyWh/1','EnergyFeedback/1','autorouting','on');
+control=sprintf('%s/DESDAgent%d/Control Layer',mdl,k);
+add_block('simulink/Signal Routing/From',[control '/StoredWh'],'GotoTag',tag, ...
+    'Position',[100 220 220 245]);
+lookup=find_system(control,'SearchDepth',1,'BlockType','Lookup_n-D');
+divider=find_system(control,'SearchDepth',1,'BlockType','Product','Inputs','*/');
+assert(isscalar(lookup) && isscalar(divider),'SOC:Guard','Unexpected storage power path.');
+req=get_param(lookup{1},'PortHandles'); div=get_param(divider{1},'PortHandles');
+% The native electrical solver updates once per minute. Allow two updates
+% of headroom for the current-source delay close to either energy limit.
+guard=[control '/EnergyLimitedPower'];
+add_block('simulink/User-Defined Functions/MATLAB Function',guard,'Position',[380 205 535 265]);
+sf=sfroot;
+chart=sf.find('-isa','Stateflow.EMChart','Path',guard);
+chart.Script=sprintf(['function allowed = limit(request,energy)\n' ...
+    'allowed = storage_allowed_power(request,energy,E_min(%d),E_max(%d),P_DESD_min(%d),P_DESD_max(%d));\nend\n'],k,k,k,k);
+for param={'E_min','E_max','P_DESD_min','P_DESD_max'}
+    d=Stateflow.Data(chart); d.Name=param{1}; d.Scope='Parameter';
+    d.Props.Array.Size='[1 4]';
+end
+gp=get_param(guard,'PortHandles');
+delete_line(control,req.Outport(1),div.Inport(1));
+add_line(control,req.Outport(1),gp.Inport(1),'autorouting','on');
+add_line(control,'StoredWh/1','EnergyLimitedPower/2','autorouting','on');
+add_line(control,gp.Outport(1),div.Inport(1),'autorouting','on');
+addTap(control,gp.Outport(1),sprintf('DayAllowedPower_DESD%d',k),60,[560 260 720 290]);
 end
 
 function out=addLocalDayClock(parent)

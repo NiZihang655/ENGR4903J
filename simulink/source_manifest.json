@@ -7,7 +7,7 @@
     },
     {
       "path": "initAgents_f.m",
-      "sha256": "c94c2ff4102381de0be185b88082b3ada96ac041fe48a9cd596003d0fa739536"
+      "sha256": "6e461975287d07bdd4075c447452b7f7144fa55c8a16cab7c8a6a58b90af6f61"
     },
     {
       "path": "microgrid_topology_config.m",
@@ -24,7 +24,11 @@
     {
       "path": "README.md",
       "sha256": "c888cef0cf9023dd1cd0e50f5e46f3dd5a190bcd881f4e64181c39b2e8daafe2"
+    },
+    {
+      "path": "storage_allowed_power.m",
+      "sha256": "93f5713719bcc66fbadc0b93449036507f9f591735a4bbd0c520bca2d43d47b7"
     }
   ],
-  "identity": "05f1f778a84e7c389132ab3a41185a906e0e54de2c1f531938652af4e803a5cc"
+  "identity": "29f7f3975be3b9287e838bca3c31e6c654330f91ee105497e938be5253d77c23"
 }

@@ -63,28 +63,28 @@
       "display_feeder",
       "F110",
       "capacity",
-      "{\"value\": 0.35, \"reason\": \"Storm clouds limit PV output. Color indicates curtailment; brightness follows simulated power.\"}"
+      "{\"value\": 0.35, \"reason\": \"Storm clouds limit PV output. Battery feeder colour follows measured SOC.\"}"
     ],
     [
       "08:00",
       "display_feeder",
       "F111",
       "capacity",
-      "{\"value\": 0.35, \"reason\": \"Storm clouds limit PV output. Color indicates curtailment; brightness follows simulated power.\"}"
+      "{\"value\": 0.35, \"reason\": \"Storm clouds limit PV output. Battery feeder colour follows measured SOC.\"}"
     ],
     [
       "08:00",
       "display_feeder",
       "F105",
       "capacity",
-      "{\"value\": 0.35, \"reason\": \"Storm clouds limit PV output. Color indicates curtailment; brightness follows simulated power.\"}"
+      "{\"value\": 0.35, \"reason\": \"Storm clouds limit PV output. Battery feeder colour follows measured SOC.\"}"
     ],
     [
       "08:00",
       "display_feeder",
       "F113",
       "capacity",
-      "{\"value\": 0.35, \"reason\": \"Storm clouds limit PV output. Color indicates curtailment; brightness follows simulated power.\"}"
+      "{\"value\": 0.35, \"reason\": \"Storm clouds limit PV output. Battery feeder colour follows measured SOC.\"}"
     ],
     [
       "09:00",

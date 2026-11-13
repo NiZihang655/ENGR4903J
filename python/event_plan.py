@@ -1,13 +1,9 @@
-"""Explicit event state contract. Not yet wired to the production day runner.
-Physical execution must use a separately validated model binding; display events
-never advertise that an electrical fault was simulated.
-"""
+"""Minute-resolution operator annotations and display permissions."""
 from dataclasses import dataclass, replace
 import math
 
 NODES={'PV1','PV2','WT1','Gen1','Gen2','DESD1','DESD2','DESD3','DESD4','Hospital','CommCenter','ResArea1','ResArea2','GRID'}
 TARGETS=NODES|{f'F{i}' for i in range(101,116)}
-COLORS={'normal':128,'limited':32,'fault':0}
 
 @dataclass(frozen=True)
 class State:
@@ -38,23 +34,22 @@ def transition(state,kind,value=True):
 
 
 def appearance(state):
-    # Isolation has priority; a red preview requires a separate playback cue.
+    # A disconnected feeder stays dark through repair and capacity annotations.
     if not state.connected or not state.permitted or state.shed:return 'off'
     if state.fault:return 'fault'
     return 'limited' if state.capacity<1 else 'normal'
 
 
-def led(state,flow_w,rated_w,forward=0,deadband_w=1,previous_direction=None):
+def led(state,flow_w,rated_w,forward=0,deadband_w=1,previous_direction=None,*,hue=160):
+    """Preview a line with its resolved SOC hue, or blue for an unassigned line."""
     if not all(math.isfinite(x) for x in (flow_w,rated_w,deadband_w)) or rated_w<=0 or deadband_w<0:
         raise ValueError('功率和额定值无效')
     if forward not in (0,1) or previous_direction not in (None,0,1):raise ValueError('方向字节无效')
     direction=previous_direction if abs(flow_w)<=deadband_w and previous_direction is not None else (forward if flow_w>=0 else 1-forward)
     visual=appearance(state)
-    if visual=='off':return (direction,0,0,0,0)
-    if visual=='fault':return (direction,0,255,35,45)
-    if abs(flow_w)<=deadband_w:return (direction,COLORS[visual],80,35,45)
+    if visual=='off' or abs(flow_w)<=deadband_w:return (direction,0,0,0,0)
     load=min(abs(flow_w)/rated_w,1)
-    return (direction,COLORS[visual],round(80+175*load),35,round(45-42*load))
+    return (direction,hue,round(80+175*load),35,round(45-42*load))
 
 
 def compile_plan(plan):

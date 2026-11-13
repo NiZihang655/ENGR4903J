@@ -15,7 +15,7 @@ from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
-sys.path.insert(0,str(ROOT))
+sys.path.insert(0,str(HERE))
 from bridge import (BackendUnavailable, MatlabRunner, ScenarioServer, receive_frame, send_frame)
 from scenario import compile_scenario, write_json
 from day_results import attach_result_payload, load_saved_result, display_response

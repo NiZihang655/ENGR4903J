@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "scenario_id": "soc_emergency_day",
+  "horizon_hours": 24,
+  "input_format": "table_v1",
+  "initial_table": [],
+  "event_table": [
+    ["00:00","component","PV1","power_scale","0"],
+    ["00:00","component","PV2","power_scale","0"],
+    ["12:00","component","PV1","power_scale","1"],
+    ["12:00","component","PV2","power_scale","1"],
+    ["12:00","component","CommCenter","power_scale","0.25"]
+  ]
+}
