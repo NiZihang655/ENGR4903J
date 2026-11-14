@@ -14,7 +14,11 @@ copyfile(fullfile(source,[mdl '.slx']),target);
 copyfile(fullfile(source,'Resources'),fullfile(outputDir,'Resources'));
 copyfile(fullfile(source,'*.m'),outputDir);
 mkdir(fullfile(outputDir,'Output'));
-copyfile(fullfile(source,'Output','forecasted_data_1h.mat'),fullfile(outputDir,'Output','forecasted_data_1h.mat'));
+forecast=fullfile(outputDir,'forecast_input.mat');
+if ~isfile(forecast)
+    forecast=fullfile(source,'Output','forecasted_data_1h.mat');
+end
+copyfile(forecast,fullfile(outputDir,'Output','forecasted_data_1h.mat'));
 copyfile(fullfile(root,'matlab','apply_latest_v2_day.m'),outputDir);
 common=fullfile(root,'matlab','common');
 for name={'prepare_day_inputs.m','read_day_configuration.m','weight_day_messages.m','apply_initial_soc.m'}

@@ -138,6 +138,8 @@ class ScenarioServer(socketserver.ThreadingTCPServer):
 
 class ScenarioHandler(socketserver.BaseRequestHandler):
     def send_response(self, value):
+        if getattr(self, 'profile_operation', False):
+            value = {**value, 'profile_operation': True}
         if self.server.response_adapter is not None:
             value = self.server.response_adapter(value)
         send_frame(self.request, value)
@@ -156,9 +158,34 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
             if not isinstance(message, dict) or set(message) != {"operation", "scenario"}:
                 raise ScenarioError("request requires exactly operation and scenario")
             operation = message["operation"]
+            if operation in ("edit_profile", "load_profile", "default_profile"):
+                self.profile_operation = True
+                acquired = self.server.run_lock.acquire(blocking=False)
+                if not acquired:
+                    self.send_response({"status": "busy", "terminal": True, "simulation_executed": False})
+                    return
+                from forecast_editor import edit, load, use_default
+                def editor_progress(status, details=None):
+                    self.send_response({"status": status, "terminal": False, **(details or {})})
+                actions = {"edit_profile": lambda: edit(self.server.runner, editor_progress),
+                           "load_profile": lambda: load(self.server.runner, editor_progress),
+                           "default_profile": use_default}
+                self.send_response(actions[operation]())
+                return
             if operation not in ("validate", "prepare", "run", "results"):
                 raise ScenarioError("operation must be validate, prepare, run or results")
-            compiled = compile_scenario(message["scenario"])
+            scenario = message["scenario"]
+            if isinstance(scenario, dict) and scenario.get('input_format') == 'table_v1':
+                from scenario import normalize
+                from forecast_editor import selected_digest
+                scenario = normalize(scenario)
+                digest = selected_digest()
+                if digest:
+                    scenario['forecast_sha256'] = digest
+            compiled = compile_scenario(scenario)
+            if compiled['scenario'].get('forecast_sha256'):
+                from forecast_editor import snapshot
+                forecast = snapshot(compiled['scenario']['forecast_sha256'])
             if operation == "results":
                 loader = getattr(self.server.runner, "results", None)
                 if loader is None:
@@ -174,6 +201,7 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
             if operation == "validate":
                 self.send_response({"status": "validated", "terminal": True, "simulation_executed": False,
                            "scenario_sha256": compiled["scenario_sha256"],
+                           "forecast_sha256": compiled['scenario'].get('forecast_sha256'),
                            "storage_initialization":compiled['storage_initialization']})
                 return
             acquired = self.server.run_lock.acquire(blocking=False)
@@ -182,6 +210,13 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
                 return
             job_id = uuid.uuid4().hex
             job_dir = self.server.output_root / job_id
+            if compiled['scenario'].get('forecast_sha256'):
+                import shutil
+                import hashlib
+                job_dir.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(forecast, job_dir / 'forecast_input.mat')
+                if hashlib.sha256((job_dir / 'forecast_input.mat').read_bytes()).hexdigest() != compiled['scenario']['forecast_sha256']:
+                    raise ScenarioError('Selected forecast changed while creating the job.')
             write_json(job_dir / "compiled.json", compiled)
             write_json(job_dir / "scenario.json", compiled["scenario"])
 

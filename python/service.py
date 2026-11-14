@@ -124,6 +124,8 @@ class SavedResultsRunner:
 
 
 def version_response(value):
+    if value.get('profile_operation'):
+        return {**value, 'server_version': version(), 'server_root': str(ROOT), 'server_pid': os.getpid()}
     if value.get('status')=='ready':
         return {**value, 'server_version': version(), 'server_root': str(ROOT), 'server_pid': os.getpid()}
     response=display_response(value)

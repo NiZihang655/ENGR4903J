@@ -99,6 +99,35 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(len(self.calls), 2)
         self.assertEqual(self.calls[0], self.calls[1])
 
+    def test_native_run_freezes_selected_forecast(self):
+        from hashlib import sha256
+        from unittest.mock import patch
+        data = b'example forecast'
+        digest = sha256(data).hexdigest()
+        source = Path(self.temp.name) / 'selected.mat'
+        source.write_bytes(data)
+        native = dict(schema_version=1, scenario_id='profile_test', horizon_hours=24,
+                      input_format='table_v1', initial_table=[], event_table=[])
+        with patch('forecast_editor.selected_digest', return_value=digest), \
+             patch('forecast_editor.snapshot', return_value=source):
+            result = list(submit(native, 'run', self.port))[-1]
+        self.assertEqual(result['status'], 'completed')
+        folder = Path(self.temp.name) / result['job_id']
+        self.assertEqual((folder / 'forecast_input.mat').read_bytes(), data)
+        self.assertEqual(self.calls[-1]['scenario']['forecast_sha256'], digest)
+
+    def test_changed_forecast_is_not_used_for_job(self):
+        from unittest.mock import patch
+        source = Path(self.temp.name) / 'selected.mat'
+        source.write_bytes(b'changed forecast')
+        native = dict(schema_version=1, scenario_id='profile_test', horizon_hours=24,
+                      input_format='table_v1', initial_table=[], event_table=[])
+        with patch('forecast_editor.selected_digest', return_value='a' * 64), \
+             patch('forecast_editor.snapshot', return_value=source):
+            result = list(submit(native, 'run', self.port))[-1]
+        self.assertEqual(result['status'], 'rejected')
+        self.assertEqual(self.calls, [])
+
     def test_matlab_failure_never_becomes_success(self):
         self.fail = True
         result = list(submit(self.scenario, "run", self.port))

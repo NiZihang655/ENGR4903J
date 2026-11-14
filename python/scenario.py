@@ -177,7 +177,7 @@ def scenario_from_tables(scenario):
 def normalize(scenario):
     if isinstance(scenario, dict) and "input_format" in scenario:
         scenario = scenario_from_tables(scenario)
-    _keys(scenario, ("schema_version", "scenario_id", "horizon_hours", "initial", "events"), ("display_events",))
+    _keys(scenario, ("schema_version", "scenario_id", "horizon_hours", "initial", "events"), ("display_events", "forecast_sha256"))
     if type(scenario["schema_version"]) is not int or scenario["schema_version"] != 1:
         raise ScenarioError("schema_version must be integer 1")
     if type(scenario["horizon_hours"]) is not int or scenario["horizon_hours"] != HOURS:
@@ -186,6 +186,8 @@ def normalize(scenario):
         raise ScenarioError("scenario_id must contain 1..64 ASCII letters, digits, '_' or '-'")
     _keys(scenario["initial"], (), ("components", "electrical_edges", "communication_edges", "storage"), "initial")
     normalized = copy.deepcopy(scenario)
+    if 'forecast_sha256' in normalized and not re.fullmatch(r'[0-9a-f]{64}', str(normalized['forecast_sha256'])):
+        raise ScenarioError('forecast_sha256 must be a SHA-256 digest')
     if 'display_events' in normalized:
         from event_plan import compile_plan
         try:

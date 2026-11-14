@@ -106,6 +106,12 @@ def build_result_payload(folder, expected_sha):
     folder = Path(folder)
     result = strict_json((folder / "run_result.json").read_text(encoding="utf-8"))
     compiled = strict_json((folder / "compiled.json").read_text(encoding="utf-8"))
+    digest = compiled['scenario'].get('forecast_sha256')
+    if digest:
+        import hashlib
+        forecast = folder / 'forecast_input.mat'
+        if not forecast.is_file() or hashlib.sha256(forecast.read_bytes()).hexdigest() != digest:
+            raise ValueError('Saved forecast snapshot does not match the scenario')
     if result.get('mapping_profile') != 'report16_v1':
         raise ValueError('Historical/unknown component mapping: cannot label old curves using the new building names')
     if compiled['components'] != compile_scenario(compiled['scenario'])['components']:

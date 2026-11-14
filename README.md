@@ -42,6 +42,14 @@ The current SOC algorithm snapshot and forecasts are under `simulink/`. The prev
 
 ### 操作步骤
 
+#### 使用 Signal Editor 调整预测输入
+
+在 Day Simulation 的 Action 输入框填入 `edit_profile` 并点击 Submit，打开 MATLAB Signal Editor。展开 `scenario`，双击设备行的眼睛图标显示曲线。选择“选择”工具后拖动数据点，点击保存。回到 LabVIEW，输入 `load_profile` 并点击 Submit，状态显示 `profile_loaded` 后，使用 `validate`、`run` 和 `results`。
+
+支持 PV1、PV2、WT1、Hospital、CommCenter、ResArea1 和 ResArea2。新建曲线的横轴以小时为单位，早期编辑文件以秒为单位。加载时对每个整点使用最近一个之前的值，按阶梯保持生成 24 个小时输入。输入须覆盖 00:00–23:00，时间严格递增，功率为有限非负数。事件倍率继续作用于所加载的预测，电气隔离仍由事件表控制。
+
+输入 `default_profile` 并提交可以切回仓库默认预测。加载后的预测持续用于后续 LabVIEW 单日请求，直到切回默认或加载其他修改。每个任务将所选预测副本保存为 `forecast_input.mat`，其 SHA-256 纳入场景身份，结果查询要求相同的事件和预测。编辑文件及预测快照位于本机 `runtime/forecast_editor/`，复制或迁移已完成任务时请保留任务的原始数据。当前操作使用 Action 和 Submit，编辑曲线在弹出的 Signal Editor 中显示。
+
 1. 双击 `start.cmd`，它使用 `py -3.11` 对应的 Python。虚拟环境用户可使用该环境的 Python 执行 `tools/launch.py`。
 2. 出现 `READY v6_soc_feeders` 后，在打开的主 VI 点击 Run 箭头，打开 Day Simulation。
 3. Day Simulation 不再提供 Initial 输入，四个储能初始 SOC 固定为 50%，调度日末目标为 50%。运行后在 Results 查看实际日末值及目标偏差。
