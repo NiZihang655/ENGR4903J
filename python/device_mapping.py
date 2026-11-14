@@ -76,9 +76,29 @@ def _node_injection(node_type: str, power_w: float) -> float:
     return 0.0
 
 
+def feeder_display(from_record, from_type, to_record, to_type, flow_w, display):
+    """Return a discrete appearance from the same raw values used for the TXT."""
+    deadband = display['deadband_w']
+    if not _is_on(from_record['status']) or not _is_on(to_record['status']):
+        return 'off'
+    if abs(flow_w) <= deadband:
+        return 'off'
+    batteries = [r for r, t in ((from_record, from_type), (to_record, to_type)) if t == 'DESD']
+    if not batteries:
+        return 'line'
+    active = [r for r in batteries if abs(r['P']) > deadband
+              and not (r['P'] > 0 and r['soc_pct'] <= 10 + 1e-6)]
+    if not active:
+        return 'off'
+    soc = min(r['soc_pct'] for r in active)
+    if soc < 20:
+        return 'critical'
+    return 'warning' if soc <= 30 else 'normal'
+
+
 def map_feeder(feeder_cfg: dict, from_record: dict, from_type: str,
                 to_record: Optional[dict] = None, to_type: Optional[str] = None,
-                branch_flow_w: Optional[float] = None) -> LedParams:
+                branch_flow_w: Optional[float] = None, *, display=None) -> LedParams:
     """
     feeder_cfg: topology.json["feeders"][feeder_id]
     from_record / from_type: canonical record entry + type for feeder_cfg["from"]
@@ -149,7 +169,12 @@ def map_feeder(feeder_cfg: dict, from_record: dict, from_type: str,
 
     direction = 1 if flow_w >= 0 else 0
 
-    if from_status == "WARNING" or to_status == "WARNING":
+    if display is not None:
+        state = feeder_display(from_record, from_type, to_record, to_type, flow_w, display)
+        if state == 'off':
+            return LedParams(direction, COLOR_OFF, 0, 0, 0)
+        color = display['hue'][state]
+    elif from_status == "WARNING" or to_status == "WARNING":
         color = COLOR_BLUE
     else:
         color = COLOR_GREEN

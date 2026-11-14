@@ -36,7 +36,7 @@ def _parameters(records,topology):
     for edge,cfg in topology['feeders'].items():
         f,t=cfg['from'],cfg['to']
         p=mapping.map_feeder(cfg,records[f],topology['nodes'][f]['type'],
-                             records[t],topology['nodes'][t]['type'])
+                             records[t],topology['nodes'][t]['type'],display=topology['feeder_display'])
         # Legacy mapping used 1=forward; the manual specifies 0=forward.
         direction=topology['direction_forward'] if p.direction==1 else 1-topology['direction_forward']
         commands[int(cfg['device_id'].removeprefix('LED'))]=(direction,p.color,p.brightness,p.length,p.speed)
@@ -88,14 +88,15 @@ def export_commands(folder, *, demo_ms=None, step_seconds=3600, config_path=None
     for i in range(1,5):
         if any(not -1e-8<=v<=100+1e-8 for v in traces[f'DaySOCPercent_DESD{i}']):
             raise ValueError('SOC outside percentage range')
+        if compiled.get('storage_initialization',{}).get('contract')=='rated_soc_floor10_v3':
+            if min(traces[f'DaySOCPercent_DESD{i}']) < 10-1e-6:
+                raise ValueError(f'DESD{i}: measured SOC below the 10% floor')
     profiles={c['id']:c for c in compiled['components']}
     from event_plan import State, compile_plan, appearance
     display_events=actual['scenario'].get('display_events',[])
     display_trace=compile_plan(dict(schema='event_plan_v1',days=1,events=display_events))['trace']
     states={};event_index=0
-    boundaries=sorted(set(range(0,86401,step_seconds))|{e['minute']*60 for e in display_events})
-    blocks=[];ledger=[];last={}
-    for start,end in zip(boundaries,boundaries[1:]):
+    def interval_records(start,end):
         begin=start//60;stop=end//60;hour=start//3600; width=(end-start)//60
         records={}
         for node in ALL_POWER_NODES:
@@ -117,7 +118,33 @@ def export_commands(folder, *, demo_ms=None, step_seconds=3600, config_path=None
         # marked a visual proxy and ignores network losses.
         residual=sum(records[n]['P'] for n in ALL_POWER_NODES if topology['nodes'][n]['type']=='Load')-sum(records[n]['P'] for n in ALL_POWER_NODES if topology['nodes'][n]['type']!='Load')
         records['GRID']=dict(P=residual,status='NORMAL',provenance='unmeasured_balance_proxy')
+        return records
+
+    boundaries=set(range(0,86401,step_seconds))|{e['minute']*60 for e in display_events}
+    previous=None
+    for start in range(0,86400,60):
+        minute_records=interval_records(start,start+60)
+        minute_params=_parameters(minute_records,topology)
+        # Split at colour, direction and transmission changes even during an hourly block.
+        signature=tuple((p[0],p[1],p[2]>0) for dev,p in minute_params.items() if 101<=dev<=115)
+        signature += tuple(minute_records[f'DESD{i}']['P']>0 for i in range(1,5))
+        if signature!=previous:
+            boundaries.add(start)
+        previous=signature
+    boundaries=sorted(boundaries)
+    blocks=[];ledger=[];last={}
+    for start,end in zip(boundaries,boundaries[1:]):
+        records=interval_records(start,end)
         current=_parameters(records,topology)
+        # Mean wattage controls intensity. Preserve the classification at the
+        # interval start even if a deadband condition changes sign inside it.
+        sample=_parameters(interval_records(start,start+60),topology)
+        for dev in range(101,116):
+            direction,hue,brightness,length,speed=sample[dev]
+            if brightness==0 or current[dev][2]==0:
+                current[dev]=sample[dev]
+            else:
+                current[dev]=(direction,hue,*current[dev][2:])
         applied=[]
         while event_index<len(display_trace) and display_trace[event_index]['minute']*60<=start:
             event=display_trace[event_index];states[event['target']]=State(**event['after']);applied.append(event);event_index+=1
@@ -125,8 +152,6 @@ def export_commands(folder, *, demo_ms=None, step_seconds=3600, config_path=None
             dev=int(target[1:]);old=current[dev];visual=appearance(state)
             # Retain physical endpoint isolation: a normal overlay cannot energise it.
             if visual=='off':current[dev]=(old[0],0,0,0,0)
-            elif visual=='fault':current[dev]=(old[0],0,255,35,45)
-            elif old[2]>0:current[dev]=(old[0],32 if visual=='limited' else 128,*old[2:])
         changed=[(dev,p) for dev,p in current.items() if _changed(dev,last.get(dev),p)]
         wait=round(end/86400*demo_ms)-round(start/86400*demo_ms)
         if changed:
@@ -134,8 +159,9 @@ def export_commands(folder, *, demo_ms=None, step_seconds=3600, config_path=None
             last.update(changed)
         else:
             blocks[-1]['wait']+=wait
-        ledger.append(dict(effective_start_seconds=start,effective_end_seconds=end,records=records,display_events_applied=applied,display_states={k:v.__dict__ for k,v in states.items()}))
-    lines=[f'# v4_soc_input job={folder.name} scenario_sha256={actual["scenario_sha256"]}',
+        led_values={f'F{dev}':{'hue':p[1],'brightness':p[2]} for dev,p in current.items() if 101<=dev<=115}
+        ledger.append(dict(effective_start_seconds=start,effective_end_seconds=end,records=records,feeder_output=led_values,display_events_applied=applied,display_states={k:v.__dict__ for k,v in states.items()}))
+    lines=[f'# soc_feeder_v1 job={folder.name} scenario_sha256={actual["scenario_sha256"]}',
            '# Units: W / Wh / SOC percent. Feeder direction and grid balance are visual proxies.',
            '# Display timing: power interval mean; SOC at interval start; final endpoint is validation only.']
     for block in blocks:
@@ -159,6 +185,7 @@ def export_commands(folder, *, demo_ms=None, step_seconds=3600, config_path=None
                     'Offline OLED is explicitly set to zero; no documented hardware blanking opcode.',
                     'Wind speed is a power-based visual estimate.', 'Physical hardware response requires鐜板満楠屾敹.'])
     manifest['display_event_count']=len(display_events)
+    manifest['feeder_display']=topology['feeder_display']
     manifest['display_events_are_physical']=False
     write_json(output/'event_trace.json',dict(schema='event_trace_v1',physical_executed=False,trace=display_trace))
     write_json(output/'commands_manifest.json',manifest)

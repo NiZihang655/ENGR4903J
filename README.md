@@ -4,9 +4,13 @@
 
 ## 当前单日版本 / Current single-day update
 
+单日仿真完成后，Python 使用四块电池的分钟 SOC 生成沙盘 TXT。电池相邻且正在传输的灯带在 SOC > 30% 时为绿，20%–30%（含两端）为黄，10%–20%（不含 20%）为红。放电下限为额定容量的 10%，触底后允许回充。无电池端点的传输线为蓝，断开或空闲的线熄灭。故障与限容写入事件记录。应急示例见 [soc_emergency_day.json](config/soc_emergency_day.json)，操作见[灯带与分钟事件](docs/分钟馈线展示事件操作说明.md)。
+
 Day Simulation 仅保留事件与执行控制；初始 SOC 固定为 50%，调度日末目标为 50%。全部五张图和实际日末 SOC、目标、百分点偏差已集中到 Controller 的 Results。事件表统一使用 HH:MM，物理事件为整点 HH:00，馈线展示事件可到分钟；最新 42 行示例的原因已改为英文。
 
-The current SOC algorithm snapshot and forecasts are under `simulink/`, identified by `simulink/source_manifest.json`. A fresh native 24-hour run passed 79 model checks and produced 154 commands for 21 devices; the Python suite has 76 tests. Actual terminal SOC is reported separately from the scheduled 50% target.
+The current SOC algorithm snapshot and forecasts are under `simulink/`. The previous 20% floor release passed 79 model checks and produced 154 commands. The 10% floor release colours active battery feeders from measured minute SOC and records the palette in each new command manifest.
+
+本版实测：[应急场景与 TXT 核对结果](docs/integration/soc_feeders_20261114/emergency.json)。单日应急任务通过 85 项模型检查。DESD2 的 F108 在 08:15 变黄，10:21 变红，回充后在 12:55 变黄、13:52 变绿。该任务共 218 条指令，按返回的 job ID 查找 TXT。原始模型附带的 `simulink/README.md` 中 20% 的说明属于旧模型；当前参数见 `simulink/initAgents_f.m`。
 
 - [本次改动与运行证据](docs/单日模拟与界面发布_20261109.md)
 - [项目交接：文件、入口、复现、限制与下一步](docs/项目交接_20261110.md)
@@ -14,7 +18,7 @@ The current SOC algorithm snapshot and forecasts are under `simulink/`, identifi
 
 ## 中文说明
 
-本项目在 Windows 上配置一天的微电网场景，通过 MATLAB/Simulink 计算功率与储能变化，在 LabVIEW 查看结果，并导出沙盘控制 TXT。当前版本为 `v5_integrated`。
+本项目在 Windows 上配置一天的微电网场景，通过 MATLAB/Simulink 计算功率与储能变化，在 LabVIEW 查看结果，并导出沙盘控制 TXT。当前版本为 `v6_soc_feeders`。
 
 ### 工作流与目录
 
@@ -39,7 +43,7 @@ The current SOC algorithm snapshot and forecasts are under `simulink/`, identifi
 ### 操作步骤
 
 1. 双击 `start.cmd`，它使用 `py -3.11` 对应的 Python。虚拟环境用户可使用该环境的 Python 执行 `tools/launch.py`。
-2. 出现 `READY v5_integrated` 后，在打开的主 VI 点击 Run 箭头，打开 Day Simulation。
+2. 出现 `READY v6_soc_feeders` 后，在打开的主 VI 点击 Run 箭头，打开 Day Simulation。
 3. Day Simulation 不再提供 Initial 输入，四个储能初始 SOC 固定为 50%，调度日末目标为 50%。运行后在 Results 查看实际日末值及目标偏差。
 4. 事件表按 `HH:MM | object_type | object_id | property | value` 填写。物理事件只接受整点 `00:00`–`23:00`（兼容旧整数小时），组件支持 `enabled` 和 `power_scale`，电气及通信连接支持 `closed`。
 5. 馈线展示事件使用 `HH:MM | display_feeder | F106 | fault | {"value":true,"reason":"Fault indication"}`。支持的状态及恢复规则见[分钟馈线说明](docs/分钟馈线展示事件操作说明.md)。
@@ -66,7 +70,7 @@ The current SOC algorithm snapshot and forecasts are under `simulink/`, identifi
 
 # ENGR4903J Microgrid Simulation and Sandbox Controller
 
-This Windows project lets the SJTU team configure a one-day microgrid scenario, run a MATLAB/Simulink model, inspect power and storage results in LabVIEW, and export commands for the physical sandbox. The current repository version is `v5_integrated`. The local simulation and hardware playback have separate verification records.
+This Windows project lets the SJTU team configure a one-day microgrid scenario, run a MATLAB/Simulink model, inspect power and storage results in LabVIEW, and export commands for the physical sandbox. The current repository version is `v6_soc_feeders`. The local simulation and hardware playback have separate verification records.
 
 ## System architecture
 
@@ -129,7 +133,7 @@ Use forward slashes or escaped backslashes in JSON paths. Keep environment files
 ## Run a scenario
 
 1. With the virtual environment above, run `& $engr4903Python -B tools/launch.py`. For the double-click workflow, install `requirements.txt` into the interpreter selected by `py -3.11`, then open `start.cmd`. Both invoke the same launcher. `start.cmd` does not select the virtual environment above.
-2. Look for `READY v5_integrated` in the launcher output. The launcher opens `labview/Controller.vi`. Click **Run** and open **Day Simulation**.
+2. Look for `READY v6_soc_feeders` in the launcher output. The launcher opens `labview/Controller.vi`. Click **Run** and open **Day Simulation**.
 3. Initial SOC is fixed internally at 50% for DESD1–DESD4. The scheduled end-of-day target is 50%. There is no Initial table in Day Simulation; actual terminal SOC and target deviation appear in Results.
 4. In the event table, enter `HH:MM | object_type | object_id | property | value`. For example, enter `08:00 | component | PV1 | enabled | false` and `12:00 | component | PV1 | enabled | true`. Physical events require HH:00; legacy integer hours remain accepted. A display-only feeder row can use `10:15 | display_feeder | F106 | fault | {"value":true,"reason":"Fault indication"}`. See the [feeder event guide](docs/分钟馈线展示事件操作说明.md).
 5. Set `operation` to `validate` and press **Submit**. Expect `validated`. If rejected, read the response JSON and correct the input.

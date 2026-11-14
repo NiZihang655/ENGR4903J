@@ -19,6 +19,12 @@ class LatestSOCProfileTests(unittest.TestCase):
         self.assertEqual(s['E_min_Wh'],[2400,1800,3200,2000])
         self.assertEqual(s['E_max_Wh'],[9600,7200,12800,8000])
 
+    def test_emergency_profile_reserves_ten_percent_of_each_capacity(self):
+        # The published default config must select the new contract.
+        storage=compile_scenario(self.scenario)['storage_initialization']
+        self.assertEqual(storage['contract'],'rated_soc_floor10_v3')
+        self.assertEqual(storage['E_min_Wh'],[1200,900,1600,1000])
+
     def test_reject_old_script_soc(self):
         self.scenario['initial_table'][0][3]='30'
         with patch('project_config.settings',return_value=self.config):

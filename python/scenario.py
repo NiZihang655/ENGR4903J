@@ -20,15 +20,17 @@ def storage_initialization(scenario):
     from project_config import settings
     cfg=settings()
     rows=scenario['initial'].get('storage')
-    if cfg.get('storage_profile')=='rated_soc_terminal50_v2':
+    profile = cfg.get('storage_profile')
+    if profile in ('rated_soc_terminal50_v2', 'rated_soc_floor10_v3'):
+        floor = 0.10 if profile == 'rated_soc_floor10_v3' else 0.20
         values=(50.,)*4 if rows is None else tuple(next(r['soc_percent'] for r in rows if r['id']==name) for name in STORAGE_IDS)
         if any(abs(p-50)>1e-9 for p in values):
             raise ScenarioError('The current SOC algorithm requires all four initial SOC values to be 50%.')
         cap=list(STORAGE_MAX_WH)
-        return dict(contract='rated_soc_terminal50_v2',source='fixed_initial_and_terminal_50_percent',
+        return dict(contract=profile,source='fixed_initial_and_terminal_50_percent',
                     order=list(STORAGE_IDS),soc_percent=list(values),E_capacity_Wh=cap,
                     E_init_Wh=[0.5*c for c in cap],E_target_Wh=[0.5*c for c in cap],
-                    E_min_Wh=[0.2*c for c in cap],E_max_Wh=[0.8*c for c in cap])
+                    E_min_Wh=[floor*c for c in cap],E_max_Wh=[0.8*c for c in cap])
     values=STORAGE_DEFAULT_SOC if rows is None else tuple(next(r['soc_percent'] for r in rows if r['id']==name) for name in STORAGE_IDS)
     energy=[e if p==default else lo+p/100*(hi-lo) for p,default,e,lo,hi in zip(values,STORAGE_DEFAULT_SOC,STORAGE_DEFAULT_WH,STORAGE_MIN_WH,STORAGE_MAX_WH)]
     return dict(contract='initial_soc_v1',source='legacy_model_default' if rows is None else 'explicit_soc_percent',

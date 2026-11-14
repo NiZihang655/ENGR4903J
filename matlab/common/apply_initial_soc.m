@@ -2,7 +2,7 @@ function receipt=apply_initial_soc(cfg,mdl)
 % Called AFTER initAgents_f, before native update/sim initialization.
 s=cfg.storage_initialization;
 lo=reshape(evalin('base','E_min'),1,4);hi=reshape(evalin('base','E_max'),1,4);
-rated=strcmp(s.contract,'rated_soc_terminal50_v2');
+rated=any(strcmp(s.contract,{'rated_soc_floor10_v3','rated_soc_terminal50_v2'}));
 assert(rated || strcmp(s.contract,'initial_soc_v1'),'SOC:Contract','Unknown SOC input contract.');
 assert(isequal(s.order(:),{'DESD1';'DESD2';'DESD3';'DESD4'}),'SOC:Order','Unexpected storage IDs.');
 assert(max(abs(lo-reshape(s.E_min_Wh,1,4)))<1e-9 && max(abs(hi-reshape(s.E_max_Wh,1,4)))<1e-9, ...

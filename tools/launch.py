@@ -112,7 +112,7 @@ def main():
             if probe(port):break
             time.sleep(.5)
         else:raise TimeoutError('Bridge did not start; inspect logs/bridge.log')
-    print(f'READY v5_integrated {host}:{port}')
+    print(f'READY {version()} {host}:{port}')
     if not args.check:
         labview_exe()
         import win32com.client.dynamic

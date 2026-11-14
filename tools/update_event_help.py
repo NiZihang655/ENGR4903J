@@ -1,16 +1,58 @@
+"""Update event-table help on the two idle VIs in this checkout."""
 from pathlib import Path
-import re,win32com.client.dynamic
-R=Path(__file__).resolve().parents[1];O=R/'evidence/ui_guard_20261107'
-a=win32com.client.dynamic.Dispatch('LabVIEW.Application');a._FlagAsMethod('GetVIReference')
-helptext='Display only: HH:MM | display_feeder | F101..F115 | capacity/fault/connected/repairing/repair_complete | {""value"":true,""reason"":""explanation""}. capacity uses 0..1. fault=true red; connected=false off; repair_complete=true clears fault without reconnect. Physical events still use integer hours.'
-for n in ['Day_Control_Panel.vi','Day_Scenario_Table_Editor.vi']:
- s=(O/(n+'.xml')).read_text(encoding='utf-8-sig')
- pat=r'(<CONTROL ID=225 type="Table Control" name="event_table[^\n]*>\s*<DESC>).*?(</DESC>\s*<TIP>).*?(</TIP>)'
- s,count=re.subn(pat,lambda m:m[1]+helptext+m[2]+helptext+m[3],s,flags=re.S);assert count==1
- if n=='Day_Control_Panel.vi':
-  s=s.replace('Validate/prepare/error clear current playback. Finish playback before changing the scenario.','Display events: HH:MM | display_feeder | F101..F115. Hover event table for choices.<LF>\nStop playback before publishing; deferred results require matching results again.')
- q=O/(n+'.updated.xml');q.write_text(s,encoding='utf-8')
- v=a.GetVIReference(str(R/'labview'/n),'',False,0);assert v.ExecState!=2
- v._FlagAsMethod('ImportVIStrings','SaveInstrument','ExportVIStringsUTF8')
- v.ImportVIStrings(str(q));v.SaveInstrument();v.ExportVIStringsUTF8(str(O/(n+'.verified.xml')),False,str(O/'verify.log'),True,True)
- print(n,'saved')
+from tempfile import TemporaryDirectory
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+LABEL = 'event_table: hour | object_type | object_id | property | value'
+HELP = ('Physical events: HH:00. Display events: HH:MM. Active battery feeders use measured SOC: '
+        'above 30% green, 20-30% yellow, below 20% red. At 10% only charging is allowed. '
+        'Idle and disconnected feeders are dark. Other active feeders are blue. '
+        'Fault and capacity are event annotations; repair_complete does not reconnect.')
+
+
+def update(vi, folder):
+    vi._FlagAsMethod('ExportVIStringsUTF8', 'ImportVIStrings', 'GetControlValue',
+                     'SetControlValue', 'MakeCurValueDefault', 'SaveInstrument')
+    strings = folder / 'strings.xml'
+    log = str(folder / 'strings.log')
+    vi.ExportVIStringsUTF8(str(strings), False, log, True, True)
+    source = strings.read_text(encoding='utf-8-sig')
+    pattern = r'(<CONTROL [^>]*type="Table Control" name="event_table[^>]*>\s*<DESC>).*?(</DESC>\s*<TIP>).*?(</TIP>)'
+    changed, count = re.subn(pattern, lambda m: m[1]+HELP+m[2]+HELP+m[3], source, flags=re.S)
+    if count != 1:
+        raise ValueError('Expected one event table')
+    rows = [list(row) for row in vi.GetControlValue(LABEL)]
+    old = 'Color indicates curtailment; brightness follows simulated power.'
+    new = 'Battery feeder colour follows measured SOC.'
+    revised = [[cell.replace(old,new) for cell in row] for row in rows]
+    if rows == revised and changed == source:
+        return
+    strings.write_text(changed, encoding='utf-8')
+    vi.ImportVIStrings(str(strings), False, log)
+    if rows != revised:
+        vi.SetControlValue(LABEL, tuple(map(tuple,revised)))
+        vi.MakeCurValueDefault()
+    vi.SaveInstrument()
+    verify = folder / 'verified.xml'
+    vi.ExportVIStringsUTF8(str(verify), False, log, True, True)
+    assert HELP in verify.read_text(encoding='utf-8-sig')
+    assert [list(row) for row in vi.GetControlValue(LABEL)] == revised
+
+
+def main():
+    import win32com.client.dynamic as com
+    app = com.Dispatch('LabVIEW.Application')
+    app._FlagAsMethod('GetVIReference')
+    for name in ('Day_Control_Panel.vi', 'Day_Scenario_Table_Editor.vi'):
+        path = ROOT / 'labview' / name
+        vi = app.GetVIReference(str(path),'',False,0)
+        if Path(vi.Path).resolve() != path or vi.ExecState == 2:
+            raise RuntimeError(f'Expected idle checkout copy of {name}')
+        with TemporaryDirectory() as temp:
+            update(vi, Path(temp))
+        print(name, 'verified')
+
+
+if __name__ == '__main__':
+    main()

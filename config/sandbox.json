@@ -249,6 +249,11 @@
   "schema": "sandbox_mapping_v1",
   "mapping_profile": "report16_v1",
   "direction_forward": 0,
+  "feeder_display": {
+    "version": "soc_feeder_v1",
+    "deadband_w": 1.0,
+    "hue": {"normal": 96, "warning": 64, "critical": 0, "line": 160}
+  },
   "notes": [
     "Report page16 names; W, Wh, SOC percent.",
     "Feeder flows are visual proxies, not measured branch flows.",

@@ -1,0 +1,748 @@
+{
+  "status": "completed",
+  "simulation_executed": true,
+  "timed_events_executed": true,
+  "matlab_release": "2026a",
+  "scenario_sha256": "4e9c2803d06e21dee035087b6b29e5719173cd9571d0bee61c44c2742a157709",
+  "effective_day_seconds": 86400.0000000002,
+  "ready_start_sim_seconds": 1.0124999999999998E+6,
+  "model": "E:\\JI\\3.1\\4903\\codex\\tmp\\github_main_publish_20261109\\runs\\3306a637db1e4aea80c973bea3ac3c57\\simulator_uncertainty.slx",
+  "checks": [
+    {
+      "name": "effective_24_hours",
+      "passed": true,
+      "detail": 86400.0000000002
+    },
+    {
+      "name": "applied_scenario_identity",
+      "passed": true,
+      "detail": "4e9c2803d06e21dee035087b6b29e5719173cd9571d0bee61c44c2742a157709"
+    },
+    {
+      "name": "initial_soc_DESD1",
+      "passed": true,
+      "detail": {
+        "requested_percent": 50,
+        "measured_percent": 50,
+        "absolute_error_percent": 0,
+        "tolerance_percent": 1E-6
+      }
+    },
+    {
+      "name": "initial_soc_DESD2",
+      "passed": true,
+      "detail": {
+        "requested_percent": 50,
+        "measured_percent": 50,
+        "absolute_error_percent": 0,
+        "tolerance_percent": 1E-6
+      }
+    },
+    {
+      "name": "initial_soc_DESD3",
+      "passed": true,
+      "detail": {
+        "requested_percent": 50,
+        "measured_percent": 50,
+        "absolute_error_percent": 0,
+        "tolerance_percent": 1E-6
+      }
+    },
+    {
+      "name": "initial_soc_DESD4",
+      "passed": true,
+      "detail": {
+        "requested_percent": 50,
+        "measured_percent": 50,
+        "absolute_error_percent": 0,
+        "tolerance_percent": 1E-6
+      }
+    },
+    {
+      "name": "optimizer_converged",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "scheduled_terminal_soc_DESD1",
+      "passed": true,
+      "detail": 0.00044195574173500063
+    },
+    {
+      "name": "scheduled_soc_bounds_DESD1",
+      "passed": true,
+      "detail": [
+        10.000005286320219,
+        58.481459007502394
+      ]
+    },
+    {
+      "name": "actual_soc_bounds_DESD1",
+      "passed": true,
+      "detail": [
+        10.091667692100245,
+        58.586877278380406
+      ]
+    },
+    {
+      "name": "actual_energy_balance_DESD1",
+      "passed": true,
+      "detail": 1.3733369996771216E-10
+    },
+    {
+      "name": "no_discharge_at_floor_DESD1",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "scheduled_terminal_soc_DESD2",
+      "passed": true,
+      "detail": -0.00054695132348570041
+    },
+    {
+      "name": "scheduled_soc_bounds_DESD2",
+      "passed": true,
+      "detail": [
+        10.00002482715184,
+        68.64263220027064
+      ]
+    },
+    {
+      "name": "actual_soc_bounds_DESD2",
+      "passed": true,
+      "detail": [
+        10.100339212069487,
+        68.760862396150017
+      ]
+    },
+    {
+      "name": "actual_energy_balance_DESD2",
+      "passed": true,
+      "detail": 2.0099832909181714E-10
+    },
+    {
+      "name": "no_discharge_at_floor_DESD2",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "scheduled_terminal_soc_DESD3",
+      "passed": true,
+      "detail": -0.0014522746778311557
+    },
+    {
+      "name": "scheduled_soc_bounds_DESD3",
+      "passed": true,
+      "detail": [
+        10.000023120547638,
+        51.70193986342229
+      ]
+    },
+    {
+      "name": "actual_soc_bounds_DESD3",
+      "passed": true,
+      "detail": [
+        10.084444820887057,
+        51.799464483482566
+      ]
+    },
+    {
+      "name": "actual_energy_balance_DESD3",
+      "passed": true,
+      "detail": 1.646185410209E-10
+    },
+    {
+      "name": "no_discharge_at_floor_DESD3",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "scheduled_terminal_soc_DESD4",
+      "passed": true,
+      "detail": 0.00063976124874898233
+    },
+    {
+      "name": "scheduled_soc_bounds_DESD4",
+      "passed": true,
+      "detail": [
+        10.000003143023868,
+        64.605941348429454
+      ]
+    },
+    {
+      "name": "actual_soc_bounds_DESD4",
+      "passed": true,
+      "detail": [
+        10.096588683551431,
+        64.719762835627677
+      ]
+    },
+    {
+      "name": "actual_energy_balance_DESD4",
+      "passed": true,
+      "detail": 2.8558133635669947E-10
+    },
+    {
+      "name": "no_discharge_at_floor_DESD4",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "applied_forecast_PV1",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "availability_PV1",
+      "passed": true,
+      "detail": 1416
+    },
+    {
+      "name": "switch_control_PV1",
+      "passed": true,
+      "detail": 1416
+    },
+    {
+      "name": "finite_actual_current_PV1",
+      "passed": true,
+      "detail": 18316
+    },
+    {
+      "name": "finite_actual_power_PV1",
+      "passed": true,
+      "detail": 18316
+    },
+    {
+      "name": "applied_forecast_PV2",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "availability_PV2",
+      "passed": true,
+      "detail": 1416
+    },
+    {
+      "name": "switch_control_PV2",
+      "passed": true,
+      "detail": 1416
+    },
+    {
+      "name": "finite_actual_current_PV2",
+      "passed": true,
+      "detail": 18316
+    },
+    {
+      "name": "finite_actual_power_PV2",
+      "passed": true,
+      "detail": 18316
+    },
+    {
+      "name": "applied_forecast_Hospital",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "availability_Hospital",
+      "passed": true,
+      "detail": 1416
+    },
+    {
+      "name": "switch_control_Hospital",
+      "passed": true,
+      "detail": 1416
+    },
+    {
+      "name": "finite_actual_current_Hospital",
+      "passed": true,
+      "detail": 18316
+    },
+    {
+      "name": "finite_actual_power_Hospital",
+      "passed": true,
+      "detail": 18316
+    },
+    {
+      "name": "actual_load_power_command_Hospital",
+      "passed": true,
+      "detail": {
+        "max_abs_error_W": 0
+      }
+    },
+    {
+      "name": "applied_forecast_CommCenter",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "availability_CommCenter",
+      "passed": true,
+      "detail": 1416
+    },
+    {
+      "name": "switch_control_CommCenter",
+      "passed": true,
+      "detail": 1416
+    },
+    {
+      "name": "finite_actual_current_CommCenter",
+      "passed": true,
+      "detail": 18316
+    },
+    {
+      "name": "finite_actual_power_CommCenter",
+      "passed": true,
+      "detail": 18316
+    },
+    {
+      "name": "actual_load_power_command_CommCenter",
+      "passed": true,
+      "detail": {
+        "max_abs_error_W": 0
+      }
+    },
+    {
+      "name": "applied_forecast_ResArea1",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "availability_ResArea1",
+      "passed": true,
+      "detail": 1416
+    },
+    {
+      "name": "switch_control_ResArea1",
+      "passed": true,
+      "detail": 1416
+    },
+    {
+      "name": "finite_actual_current_ResArea1",
+      "passed": true,
+      "detail": 18316
+    },
+    {
+      "name": "finite_actual_power_ResArea1",
+      "passed": true,
+      "detail": 18316
+    },
+    {
+      "name": "actual_load_power_command_ResArea1",
+      "passed": true,
+      "detail": {
+        "max_abs_error_W": 0
+      }
+    },
+    {
+      "name": "applied_forecast_ResArea2",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "availability_ResArea2",
+      "passed": true,
+      "detail": 1416
+    },
+    {
+      "name": "switch_control_ResArea2",
+      "passed": true,
+      "detail": 1416
+    },
+    {
+      "name": "finite_actual_current_ResArea2",
+      "passed": true,
+      "detail": 18316
+    },
+    {
+      "name": "finite_actual_power_ResArea2",
+      "passed": true,
+      "detail": 18316
+    },
+    {
+      "name": "actual_load_power_command_ResArea2",
+      "passed": true,
+      "detail": {
+        "max_abs_error_W": 0
+      }
+    },
+    {
+      "name": "all_node_power_PV1",
+      "passed": true,
+      "detail": {
+        "samples": 1441,
+        "min_signed_W": -0.25499995522371427,
+        "max_signed_W": 2181.2248314081266
+      }
+    },
+    {
+      "name": "all_node_power_Hospital",
+      "passed": true,
+      "detail": {
+        "samples": 1441,
+        "min_signed_W": 0.24999799926351002,
+        "max_signed_W": 525.99746590883831
+      }
+    },
+    {
+      "name": "all_node_power_Gen1",
+      "passed": true,
+      "detail": {
+        "samples": 1441,
+        "min_signed_W": -0.24999749926826254,
+        "max_signed_W": 2689.423331070202
+      }
+    },
+    {
+      "name": "all_node_power_WT1",
+      "passed": true,
+      "detail": {
+        "samples": 1441,
+        "min_signed_W": -0.2499964992902671,
+        "max_signed_W": 982.25617947017531
+      }
+    },
+    {
+      "name": "all_node_power_CommCenter",
+      "passed": true,
+      "detail": {
+        "samples": 1441,
+        "min_signed_W": 0.24999499931752425,
+        "max_signed_W": 6909.55184240533
+      }
+    },
+    {
+      "name": "all_node_power_DESD1",
+      "passed": true,
+      "detail": {
+        "samples": 1441,
+        "min_signed_W": -1073.2149065381477,
+        "max_signed_W": 561.21495267883972
+      }
+    },
+    {
+      "name": "all_node_power_DESD2",
+      "passed": true,
+      "detail": {
+        "samples": 1441,
+        "min_signed_W": -996.102944504965,
+        "max_signed_W": 547.51498676369579
+      }
+    },
+    {
+      "name": "all_node_power_Gen2",
+      "passed": true,
+      "detail": {
+        "samples": 1441,
+        "min_signed_W": -0.24999549930777196,
+        "max_signed_W": 3619.470681032592
+      }
+    },
+    {
+      "name": "all_node_power_ResArea1",
+      "passed": true,
+      "detail": {
+        "samples": 1441,
+        "min_signed_W": 0.24999799926900984,
+        "max_signed_W": 172.56893764442307
+      }
+    },
+    {
+      "name": "all_node_power_DESD3",
+      "passed": true,
+      "detail": {
+        "samples": 1441,
+        "min_signed_W": -1180.3280033499584,
+        "max_signed_W": 676.50164167626576
+      }
+    },
+    {
+      "name": "all_node_power_PV2",
+      "passed": true,
+      "detail": {
+        "samples": 1441,
+        "min_signed_W": -0.24999949925075252,
+        "max_signed_W": 2801.8931336867581
+      }
+    },
+    {
+      "name": "all_node_power_DESD4",
+      "passed": true,
+      "detail": {
+        "samples": 1441,
+        "min_signed_W": -1020.6400166352604,
+        "max_signed_W": 524.2777460233815
+      }
+    },
+    {
+      "name": "all_node_power_ResArea2",
+      "passed": true,
+      "detail": {
+        "samples": 1441,
+        "min_signed_W": 0.24999749926826254,
+        "max_signed_W": 1297.8180571516637
+      }
+    },
+    {
+      "name": "timed_DaySOCPercent_DESD1",
+      "passed": true,
+      "detail": {
+        "samples": 1441
+      }
+    },
+    {
+      "name": "timed_DayVoltageV_DESD1",
+      "passed": true,
+      "detail": {
+        "samples": 1441
+      }
+    },
+    {
+      "name": "timed_DaySOCPercent_DESD2",
+      "passed": true,
+      "detail": {
+        "samples": 1441
+      }
+    },
+    {
+      "name": "timed_DayVoltageV_DESD2",
+      "passed": true,
+      "detail": {
+        "samples": 1441
+      }
+    },
+    {
+      "name": "timed_DaySOCPercent_DESD3",
+      "passed": true,
+      "detail": {
+        "samples": 1441
+      }
+    },
+    {
+      "name": "timed_DayVoltageV_DESD3",
+      "passed": true,
+      "detail": {
+        "samples": 1441
+      }
+    },
+    {
+      "name": "timed_DaySOCPercent_DESD4",
+      "passed": true,
+      "detail": {
+        "samples": 1441
+      }
+    },
+    {
+      "name": "timed_DayVoltageV_DESD4",
+      "passed": true,
+      "detail": {
+        "samples": 1441
+      }
+    },
+    {
+      "name": "actual_communication_probe_shape",
+      "passed": true,
+      "detail": [
+        113,
+        72
+      ]
+    },
+    {
+      "name": "actual_comm_adapter_hourly_weights",
+      "passed": true,
+      "detail": [
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927,
+        0.076923076923076927
+      ]
+    },
+    {
+      "name": "actual_neighbor_message_contribution",
+      "passed": true,
+      "detail": 0
+    }
+  ],
+  "output_dir": "E:\\JI\\3.1\\4903\\codex\\tmp\\github_main_publish_20261109\\runs\\3306a637db1e4aea80c973bea3ac3c57",
+  "mapping_profile": "report16_v1",
+  "storage_initialization": {
+    "contract": "rated_soc_floor10_v3",
+    "source": "fixed_initial_and_terminal_50_percent",
+    "order": [
+      "DESD1",
+      "DESD2",
+      "DESD3",
+      "DESD4"
+    ],
+    "soc_percent": [
+      50,
+      50,
+      50,
+      50
+    ],
+    "E_capacity_Wh": [
+      12000,
+      9000,
+      16000,
+      10000
+    ],
+    "E_init_Wh": [
+      6000,
+      4500,
+      8000,
+      5000
+    ],
+    "E_target_Wh": [
+      6000,
+      4500,
+      8000,
+      5000
+    ],
+    "E_min_Wh": [
+      1200,
+      900,
+      1600,
+      1000
+    ],
+    "E_max_Wh": [
+      9600,
+      7200,
+      12800,
+      8000
+    ],
+    "actual_E_init_Wh": [
+      6000,
+      4500,
+      8000,
+      5000
+    ],
+    "before_override_E_init_Wh": [
+      6000,
+      4500,
+      8000,
+      5000
+    ],
+    "actual_E_min_Wh": [
+      1200,
+      900,
+      1600,
+      1000
+    ],
+    "actual_E_max_Wh": [
+      9600,
+      7200,
+      12800,
+      8000
+    ],
+    "seed": 1,
+    "integrators": [
+      {
+        "id": "DESD1",
+        "path": "simulator_uncertainty/Scopes/SOC Monitor DESD1/EnergyWh",
+        "expression": "E_init(1)",
+        "resolved_Wh": 6000
+      },
+      {
+        "id": "DESD2",
+        "path": "simulator_uncertainty/Scopes/SOC Monitor DESD2/EnergyWh",
+        "expression": "E_init(2)",
+        "resolved_Wh": 4500
+      },
+      {
+        "id": "DESD3",
+        "path": "simulator_uncertainty/Scopes/SOC Monitor DESD3/EnergyWh",
+        "expression": "E_init(3)",
+        "resolved_Wh": 8000
+      },
+      {
+        "id": "DESD4",
+        "path": "simulator_uncertainty/Scopes/SOC Monitor DESD4/EnergyWh",
+        "expression": "E_init(4)",
+        "resolved_Wh": 5000
+      }
+    ],
+    "schedulers": [
+      {
+        "id": "DESD1",
+        "path": "simulator_uncertainty/DESDAgent1/Intelligence/Chart",
+        "parameter_scope": "Parameter",
+        "resolved_Wh": 6000
+      },
+      {
+        "id": "DESD2",
+        "path": "simulator_uncertainty/DESDAgent2/Intelligence/Chart",
+        "parameter_scope": "Parameter",
+        "resolved_Wh": 4500
+      },
+      {
+        "id": "DESD3",
+        "path": "simulator_uncertainty/DESDAgent3/Intelligence/Chart",
+        "parameter_scope": "Parameter",
+        "resolved_Wh": 8000
+      },
+      {
+        "id": "DESD4",
+        "path": "simulator_uncertainty/DESDAgent4/Intelligence/Chart",
+        "parameter_scope": "Parameter",
+        "resolved_Wh": 5000
+      }
+    ]
+  },
+  "soc_start_percent": [
+    50,
+    50,
+    50,
+    50
+  ],
+  "soc_end_percent": [
+    50.115947371926964,
+    50.132408133764272,
+    50.103746484723274,
+    50.12616821192168
+  ],
+  "terminal_soc": {
+    "planned_final_soc_percent": [
+      50.000003682964511,
+      49.999993922763068,
+      49.999990923283264,
+      50.000006397612488
+    ],
+    "terminal_error_Wh": [
+      0.00044195574173500063,
+      -0.00054695132348570041,
+      -0.0014522746778311557,
+      0.00063976124874898233
+    ],
+    "actual_final_soc_percent": [
+      50.115947371926964,
+      50.132408133764272,
+      50.103746484723274,
+      50.12616821192168
+    ],
+    "actual_minus_planned_pp": [
+      0.115943688962453,
+      0.13241421100120476,
+      0.10375556144001052,
+      0.12616181430919227
+    ]
+  }
+}

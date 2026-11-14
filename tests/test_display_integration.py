@@ -16,10 +16,29 @@ class DisplayIntegrationTests(unittest.TestCase):
   c=scenario.compile_scenario(self.plan())
   with tempfile.TemporaryDirectory() as tmp:
    p=Path(tmp);(p/'compiled.json').write_text(json.dumps(c));(p/'run_result.json').write_text(json.dumps(dict(mapping_profile='report16_v1',ready_start_sim_seconds=0)))
-   def trace(folder,name,ready):return [(i*60,i*60,80 if 'SOC' in name else 300) for i in range(1441)]
+   def trace(folder,name,ready):
+    def value(i):
+     if name=='DaySOCPercent_DESD3':
+      return {615:30,616:20,617:19.99,618:10,619:10,620:20,621:30.01}.get(i,50)
+     if 'SOC' in name:return 50
+     if name=='DayPowerW_DESD3':return -120 if i>=619 else 120
+     return 300
+    return [(i*60,i*60,value(i)) for i in range(1441)]
    with patch.object(sandbox,'build_result_payload'),patch.object(sandbox,'_read_trace',side_effect=trace),patch.object(sandbox,'sha',return_value='test-fixture'):
     sandbox.export_commands(p,output_dir=p/'output',demo_ms=60000)
    ledger=json.loads((p/'output/display_ledger.json').read_text(encoding='utf-8'));self.assertTrue({36900,36960,37020}.issubset({x['effective_start_seconds'] for x in ledger['intervals']}))
-   rows=sandbox.read_commands(p/'output/commands.txt');seq=[x[2:4] for x in rows if x[0]==106]
-   self.assertTrue(any(x[0]==32 for x in seq));self.assertTrue(any(x==(0,255) for x in seq));self.assertTrue(any(x==(0,0) for x in seq));self.assertEqual(sum(x[-1] for x in rows),60000)
+   rows=sandbox.read_commands(p/'output/commands.txt')
+   times={};elapsed=0
+   for dev,direction,hue,brightness,length,speed,wait in rows:
+    times.setdefault(dev,{})[elapsed]=(hue if brightness else None)
+    elapsed+=wait
+   def shown(dev,minute):
+    instant=round(minute/1440*60000)
+    return times[dev][max(t for t in times[dev] if t<=instant)]
+   self.assertEqual(elapsed,60000)
+   self.assertEqual([shown(107,m) for m in range(614,622)],[96,64,64,0,None,0,64,96])
+   self.assertEqual([shown(106,m) for m in (615,616,617,620)],[64,64,None,None])
+   self.assertEqual(shown(112,617),96)
+   self.assertEqual(shown(114,617),None)
+   self.assertEqual(shown(109,617),160)
 
