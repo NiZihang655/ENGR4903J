@@ -1,0 +1,81 @@
+{
+  "job_id": "45677165d4054b4dac764783032ad630",
+  "day_has_no_initial_or_graphs": true,
+  "event_time_format": "HH:MM",
+  "event_rows": 8,
+  "graphs": [
+    {
+      "name": "All node power (kW, signed) 2",
+      "series": 4,
+      "samples": 1441
+    },
+    {
+      "name": "All node power (kW, signed)",
+      "series": 13,
+      "samples": 1441
+    },
+    {
+      "name": "PV1 power (kW)",
+      "series": 2,
+      "samples": 1441
+    },
+    {
+      "name": "ResArea1 power (kW)",
+      "series": 2,
+      "samples": 1441
+    },
+    {
+      "name": "PV2 current magnitude (A)",
+      "series": 1,
+      "samples": 1441
+    },
+    {
+      "name": "PV2 switch (0=open, 1=closed)",
+      "series": 1,
+      "samples": 1441
+    }
+  ],
+  "day_end": {
+    "day": 1,
+    "effective_end_seconds": 86400,
+    "source_job_id": "45677165d4054b4dac764783032ad630",
+    "storage": [
+      {
+        "id": "DESD1",
+        "initial_soc_percent": 50.0,
+        "final_soc_percent": 50.13022994927856,
+        "target_soc_percent": 50.0,
+        "deviation_pp": 0.1302299492785579,
+        "energy_end_Wh": 6015.627593913427,
+        "planned_final_soc_percent": 49.99998486976872
+      },
+      {
+        "id": "DESD2",
+        "initial_soc_percent": 50.0,
+        "final_soc_percent": 50.15199481760318,
+        "target_soc_percent": 50.0,
+        "deviation_pp": 0.1519948176031818,
+        "energy_end_Wh": 4513.679533584286,
+        "planned_final_soc_percent": 49.99997907599519
+      },
+      {
+        "id": "DESD3",
+        "initial_soc_percent": 50.0,
+        "final_soc_percent": 50.09829239175292,
+        "target_soc_percent": 50.0,
+        "deviation_pp": 0.0982923917529206,
+        "energy_end_Wh": 8015.726782680467,
+        "planned_final_soc_percent": 49.99998865232656
+      },
+      {
+        "id": "DESD4",
+        "initial_soc_percent": 50.0,
+        "final_soc_percent": 50.14492261608762,
+        "target_soc_percent": 50.0,
+        "deviation_pp": 0.14492261608761936,
+        "energy_end_Wh": 5014.492261608762,
+        "planned_final_soc_percent": 49.99996012388215
+      }
+    ]
+  }
+}

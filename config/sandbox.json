@@ -250,9 +250,11 @@
   "mapping_profile": "report16_v1",
   "direction_forward": 0,
   "feeder_display": {
-    "version": "soc_feeder_v1",
+    "version": "supply_soc_v2",
     "deadband_w": 1.0,
-    "hue": {"normal": 96, "warning": 64, "critical": 0, "line": 160}
+    "hue": {"normal": 96, "warning": 64, "critical": 0, "line": 96},
+    "ordinary_line_soc": "minimum_online_storage_soc",
+    "led_refresh_seconds": 3600
   },
   "notes": [
     "Report page16 names; W, Wh, SOC percent.",

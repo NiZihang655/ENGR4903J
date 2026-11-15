@@ -37,8 +37,8 @@ class DisplayIntegrationTests(unittest.TestCase):
     return times[dev][max(t for t in times[dev] if t<=instant)]
    self.assertEqual(elapsed,60000)
    self.assertEqual([shown(107,m) for m in range(614,622)],[96,64,64,0,None,0,64,96])
-   self.assertEqual([shown(106,m) for m in (615,616,617,620)],[64,64,None,None])
+   self.assertEqual([shown(106,m) for m in (615,616,617,620)],[64,0,None,None])
    self.assertEqual(shown(112,617),96)
    self.assertEqual(shown(114,617),None)
-   self.assertEqual(shown(109,617),160)
+   self.assertEqual(shown(109,617),0)  # Ordinary line shows low system reserve.
 

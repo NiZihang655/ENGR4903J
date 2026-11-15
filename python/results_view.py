@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 TABLE_LABEL='initial_table: object_type | object_id | property | value'
 GRAPHS={
+    'All node power (kW, signed) 2':'plot_soc_tsv',
     'All node power (kW, signed)':'plot_all_power_tsv',
     'PV1 power (kW)':'plot_pv1_tsv',
     'ResArea1 power (kW)':'plot_load3_tsv',
@@ -48,7 +49,7 @@ def native_results(response):
         else:
             table.append(('No completed result','--','--','--'))
         vi.SetControlValue(TABLE_LABEL,tuple(table))
-        return dict(native_results_updated=True)
+        return dict(native_results_updated=True,native_soc_updated=True)
     except Exception as exc:
         return dict(native_results_updated=False,native_results_error=str(exc))
     finally:

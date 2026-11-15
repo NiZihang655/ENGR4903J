@@ -1,0 +1,24 @@
+{
+  "job_id": "45677165d4054b4dac764783032ad630",
+  "minimum_soc_percent": [
+    11.0266185272071,
+    10.114150410614,
+    20.7704209316992,
+    10.1105332467893
+  ],
+  "maximum_simultaneous_critical_batteries": 3,
+  "final_soc_percent": [
+    50.1302299492786,
+    50.1519948176032,
+    50.0982923917529,
+    50.1449226160876
+  ],
+  "soc_embedded_in_controller_results": true,
+  "native_exact_soc_readback": true,
+  "soc_samples": 1441,
+  "commands": 522,
+  "devices": 21,
+  "total_wait_ms": 120000,
+  "model_checks": 88,
+  "physical_hardware_tested": false
+}

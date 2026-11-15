@@ -61,6 +61,20 @@ class ResultTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'No completed'):
             load_saved_result(changed, self.root)
 
+    def test_soc_curves_are_actual_aligned_percentages_and_clear_on_failure(self):
+        for i in range(1,5):
+            with (self.folder/f'DaySOCPercent_DESD{i}.csv').open('w',newline='') as stream:
+                csv.writer(stream).writerows((120000+t*60,t*60,50-i*t/1440) for t in range(1441))
+        value=build_result_payload(self.folder,self.sha)
+        rows=[[float(x) for x in line.split('\t')] for line in value['plot_soc_tsv'].splitlines()]
+        self.assertEqual([len(row) for row in rows],[1441]*4)
+        self.assertEqual([row[-1] for row in rows],[49,48,47,46])
+        cleared=display_response(dict(status='failed',terminal=True,**value))
+        self.assertFalse(cleared['result_soc_available'])
+        self.assertEqual(cleared['plot_soc_tsv'],'')
+        (self.folder/'DaySOCPercent_DESD2.csv').unlink()
+        with self.assertRaises(FileNotFoundError):build_result_payload(self.folder,self.sha)
+
     def test_partial_or_failed_simulation_is_refused(self):
         for updates in (dict(simulation_executed=False), dict(timed_events_executed=False),
                         dict(status='failed'), dict(effective_day_seconds=72000),

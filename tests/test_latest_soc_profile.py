@@ -11,6 +11,14 @@ class LatestSOCProfileTests(unittest.TestCase):
         self.scenario=json.loads((ROOT/'config/rainstorm_soc50_latest_20261109.json').read_text(encoding='utf-8'))
         self.config={'storage_profile':'rated_soc_terminal50_v2','algorithm_identity':'test-model-A'}
 
+    def test_two_minute_demo_has_one_local_outage_and_two_minute_default(self):
+        from project_config import settings
+        demo=json.loads((ROOT/'config/demo_two_minutes.json').read_text(encoding='utf8'))
+        compiled=compile_scenario(demo)
+        edges=[e for e in compiled['scenario']['events'] if e['object_type']=='electrical_edge']
+        self.assertEqual([(e['hour'],e['object_id'],e['value']) for e in edges],[(10,'E_ResArea2',False),(15,'E_ResArea2',True)])
+        self.assertEqual(settings()['demo_duration_ms'],120000)
+
     def test_rated_capacity_and_limits(self):
         with patch('project_config.settings',return_value=self.config):
             s=compile_scenario(self.scenario)['storage_initialization']

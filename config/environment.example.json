@@ -3,7 +3,7 @@
   "labview_exe": "",
   "tcp_host": "127.0.0.3",
   "tcp_port": 18022,
-  "demo_duration_ms": 60000,
+  "demo_duration_ms": 120000,
   "storage_profile": "rated_soc_floor10_v3",
   "algorithm_identity": "29f7f3975be3b9287e838bca3c31e6c654330f91ee105497e938be5253d77c23",
   "matlab_startup_timeout_seconds": 120,

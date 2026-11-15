@@ -32,6 +32,9 @@ def read_commands(path):
 
 
 def _parameters(records,topology):
+    reserve=min((r['soc_pct'] for n,r in records.items()
+                if topology['nodes'][n]['type']=='DESD' and r['status'] in mapping.ON_STATUSES),default=0)
+    records={n:{**r,'system_reserve_soc_pct':reserve} for n,r in records.items()}
     commands={}
     for edge,cfg in topology['feeders'].items():
         f,t=cfg['from'],cfg['to']
@@ -109,7 +112,8 @@ def export_commands(folder, *, demo_ms=None, step_seconds=3600, config_path=None
             status='NORMAL'
             if profile and not profile['enabled'][hour]:status='OFFLINE'
             elif profile and not profile['closed'][hour]:status='ISOLATED'
-            record=dict(P=power,status=status,measured_signed_w=raw)
+            record=dict(P=power,status=status,measured_signed_w=raw,
+                        power_scale=profile['power_scale'][hour] if profile else 1)
             if cfg['type']=='DESD':
                 record['soc_pct']=traces[f'DaySOCPercent_{node}'][begin]
                 record['voltage_v']=traces[f'DayVoltageV_{node}'][begin]
@@ -152,7 +156,13 @@ def export_commands(folder, *, demo_ms=None, step_seconds=3600, config_path=None
             dev=int(target[1:]);old=current[dev];visual=appearance(state)
             # Retain physical endpoint isolation: a normal overlay cannot energise it.
             if visual=='off':current[dev]=(old[0],0,0,0,0)
-        changed=[(dev,p) for dev,p in current.items() if _changed(dev,last.get(dev),p)]
+            elif old[2]>0 and visual=='fault':current[dev]=(old[0],topology['feeder_display']['hue']['critical'],*old[2:])
+            elif old[2]>0 and visual=='limited' and old[1]!=topology['feeder_display']['hue']['critical']:
+                current[dev]=(old[0],topology['feeder_display']['hue']['warning'],*old[2:])
+        # Reassert every LED at hourly boundaries, including unchanged strips.
+        refresh=topology['feeder_display'].get('led_refresh_seconds',3600)
+        changed=[(dev,p) for dev,p in current.items()
+                 if _changed(dev,last.get(dev),p) or (101<=dev<=115 and start%refresh==0)]
         wait=round(end/86400*demo_ms)-round(start/86400*demo_ms)
         if changed:
             blocks.append(dict(start=start,commands=changed,wait=wait))
@@ -161,7 +171,7 @@ def export_commands(folder, *, demo_ms=None, step_seconds=3600, config_path=None
             blocks[-1]['wait']+=wait
         led_values={f'F{dev}':{'hue':p[1],'brightness':p[2]} for dev,p in current.items() if 101<=dev<=115}
         ledger.append(dict(effective_start_seconds=start,effective_end_seconds=end,records=records,feeder_output=led_values,display_events_applied=applied,display_states={k:v.__dict__ for k,v in states.items()}))
-    lines=[f'# soc_feeder_v1 job={folder.name} scenario_sha256={actual["scenario_sha256"]}',
+    lines=[f'# {topology["feeder_display"]["version"]} job={folder.name} scenario_sha256={actual["scenario_sha256"]}',
            '# Units: W / Wh / SOC percent. Feeder direction and grid balance are visual proxies.',
            '# Display timing: power interval mean; SOC at interval start; final endpoint is validation only.']
     for block in blocks:

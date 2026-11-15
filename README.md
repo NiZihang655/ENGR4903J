@@ -4,6 +4,8 @@
 
 本项目在 LabVIEW 中设置单日场景，通过 MATLAB/Simulink 计算微电网运行状态，在 LabVIEW 查看结果，并生成供沙盘回放的 `commands.txt`。
 
+最新演示默认播放 **120 秒**，四台储能 SOC 曲线直接显示在 **Controller → Results** 首屏。详见 [演示说明](docs/supply_soc_v2.md)。
+
 ## 中文使用说明
 
 ### 1. 准备环境

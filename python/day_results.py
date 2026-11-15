@@ -24,6 +24,7 @@ ALL_POWER_NODES = ("PV1", "Hospital", "Gen1", "WT1", "CommCenter", "DESD1", "DES
                    "Gen2", "ResArea1", "DESD3", "PV2", "DESD4", "ResArea2")
 EXTRA_POWER_NODES = ("Gen1", "WT1", "DESD1", "DESD2", "Gen2", "DESD3", "DESD4")
 ALL_POWER_PLOT = "plot_all_power_tsv"
+SOC_PLOT = "plot_soc_tsv"
 
 
 def display_response(value):
@@ -43,7 +44,8 @@ def display_response(value):
         return {**value, "result_available": True}
     return {**value, "result_available": False, "result_all_power_available": False,
             "result_day_end_available": False, "result_day_end": {},
-            **dict.fromkeys((*PLOT_FIELDS, ALL_POWER_PLOT), "")}
+            "result_soc_available": False,
+            **dict.fromkeys((*PLOT_FIELDS, ALL_POWER_PLOT, SOC_PLOT), "")}
 
 
 def _read_trace(folder, name, ready):
@@ -163,6 +165,21 @@ def build_result_payload(folder, expected_sha):
                                plot_pv2_current_tsv="A (magnitude)", plot_pv2_switch_tsv="0=open, 1=closed"),
     )
     payload.update(_all_power_fields(folder, ready, reference, traces))
+    # Historical jobs without SOC traces remain readable, but never get fabricated curves.
+    soc_files=[folder/f'DaySOCPercent_DESD{i}.csv' for i in range(1,5)]
+    payload.update(result_soc_available=False,plot_soc_tsv='')
+    if any(p.is_file() for p in soc_files):
+        soc_rows=[]
+        for file in soc_files:
+            trace=_read_trace(folder,file.stem,ready)
+            if any(abs(row[j]-ref[j])>TIME_TOLERANCE
+                   for row,ref in zip(trace,reference) for j in (0,1)):
+                raise ValueError(f'{file.stem}: SOC time axis mismatch')
+            values_soc=[row[2] for row in trace]
+            if any(not 0<=v<=100 for v in values_soc):raise ValueError('SOC outside percentage range')
+            soc_rows.append(values_soc)
+        payload.update(result_soc_available=True,result_soc_node_order=[f'DESD{i}' for i in range(1,5)],
+                       plot_soc_tsv=_tsv(*soc_rows),result_soc_unit='percent')
     if 'storage_initialization' in compiled:
         expected_storage=compile_scenario(compiled['scenario'])['storage_initialization']
         if compiled['storage_initialization']!=expected_storage:

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "scenario_id": "supply_isolation_recovery_demo",
+  "horizon_hours": 24,
+  "input_format": "table_v1",
+  "initial_table": [],
+  "event_table": [
+    [
+      "00:00",
+      "component",
+      "CommCenter",
+      "power_scale",
+      "0.25"
+    ],
+    [
+      "00:00",
+      "component",
+      "PV1",
+      "power_scale",
+      "0.8"
+    ],
+    [
+      "00:00",
+      "component",
+      "PV2",
+      "power_scale",
+      "0.8"
+    ],
+    [
+      "10:00",
+      "electrical_edge",
+      "E_ResArea2",
+      "closed",
+      "false"
+    ],
+    [
+      "12:00",
+      "component",
+      "PV1",
+      "power_scale",
+      "1"
+    ],
+    [
+      "12:00",
+      "component",
+      "PV2",
+      "power_scale",
+      "1"
+    ],
+    [
+      "12:00",
+      "component",
+      "CommCenter",
+      "power_scale",
+      "0.15"
+    ],
+    [
+      "15:00",
+      "electrical_edge",
+      "E_ResArea2",
+      "closed",
+      "true"
+    ]
+  ]
+}
