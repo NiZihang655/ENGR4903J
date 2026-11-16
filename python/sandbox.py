@@ -154,11 +154,9 @@ def export_commands(folder, *, demo_ms=None, step_seconds=3600, config_path=None
             event=display_trace[event_index];states[event['target']]=State(**event['after']);applied.append(event);event_index+=1
         for target,state in states.items():
             dev=int(target[1:]);old=current[dev];visual=appearance(state)
-            # Retain physical endpoint isolation: a normal overlay cannot energise it.
+            # Display permissions can extinguish a line, but annotations must
+            # never override its SOC colour or energise an isolated endpoint.
             if visual=='off':current[dev]=(old[0],0,0,0,0)
-            elif old[2]>0 and visual=='fault':current[dev]=(old[0],topology['feeder_display']['hue']['critical'],*old[2:])
-            elif old[2]>0 and visual=='limited' and old[1]!=topology['feeder_display']['hue']['critical']:
-                current[dev]=(old[0],topology['feeder_display']['hue']['warning'],*old[2:])
         # Reassert every LED at hourly boundaries, including unchanged strips.
         refresh=topology['feeder_display'].get('led_refresh_seconds',3600)
         changed=[(dev,p) for dev,p in current.items()

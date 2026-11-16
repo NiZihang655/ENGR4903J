@@ -12,6 +12,21 @@ class DisplayIntegrationTests(unittest.TestCase):
   with self.assertRaises(scenario.ScenarioError):scenario.compile_scenario(p)
   p=self.plan();p['event_table'][0][2]='GRID'
   with self.assertRaises(scenario.ScenarioError):scenario.compile_scenario(p)
+ def test_capacity_and_fault_annotations_do_not_override_high_soc(self):
+  c=scenario.compile_scenario(self.plan())
+  with tempfile.TemporaryDirectory() as tmp:
+   p=Path(tmp);(p/'compiled.json').write_text(json.dumps(c));(p/'run_result.json').write_text(json.dumps(dict(mapping_profile='report16_v1',ready_start_sim_seconds=0)))
+   def trace(folder,name,ready):
+    value=50 if 'SOC' in name else 120 if name=='DayPowerW_DESD3' else 300
+    return [(i*60,i*60,value) for i in range(1441)]
+   with patch.object(sandbox,'build_result_payload'),patch.object(sandbox,'_read_trace',side_effect=trace),patch.object(sandbox,'sha',return_value='test-fixture'):
+    sandbox.export_commands(p,output_dir=p/'output',demo_ms=120000)
+   intervals=json.loads((p/'output/display_ledger.json').read_text(encoding='utf-8'))['intervals']
+   outputs={row['effective_start_seconds']:row['feeder_output']['F106'] for row in intervals}
+   for minute in (615,616):
+    self.assertEqual(outputs[minute*60]['hue'],96)
+    self.assertGreater(outputs[minute*60]['brightness'],0)
+   self.assertEqual(outputs[617*60]['brightness'],0)
  def test_export_preserves_short_events(self):
   c=scenario.compile_scenario(self.plan())
   with tempfile.TemporaryDirectory() as tmp:
@@ -37,7 +52,7 @@ class DisplayIntegrationTests(unittest.TestCase):
     return times[dev][max(t for t in times[dev] if t<=instant)]
    self.assertEqual(elapsed,60000)
    self.assertEqual([shown(107,m) for m in range(614,622)],[96,64,64,0,None,0,64,96])
-   self.assertEqual([shown(106,m) for m in (615,616,617,620)],[64,0,None,None])
+   self.assertEqual([shown(106,m) for m in (615,616,617,620)],[64,64,None,None])
    self.assertEqual(shown(112,617),96)
    self.assertEqual(shown(114,617),None)
    self.assertEqual(shown(109,617),0)  # Ordinary line shows low system reserve.

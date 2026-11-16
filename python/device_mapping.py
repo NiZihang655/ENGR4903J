@@ -90,15 +90,15 @@ def feeder_display(from_record, from_type, to_record, to_type, flow_w, display):
         if not active:
             return 'off'
         soc = min(r['soc_pct'] for r in active)
-    elif display.get('version') == 'supply_soc_v2':
+    elif display.get('version') in {'supply_soc_v2', 'soc_only_v3'}:
         # No local battery: show system reserve, not an invented branch SOC.
         soc = min(from_record['system_reserve_soc_pct'], to_record['system_reserve_soc_pct'])
     else:
         return 'line'
     if soc < 20:
         return 'critical'
-    limited = min(from_record.get('power_scale', 1), to_record.get('power_scale', 1)) < 1
-    return 'warning' if soc <= 30 or limited else 'normal'
+    # Colour encodes SOC only; forecast scaling cannot override it.
+    return 'warning' if soc <= 30 else 'normal'
 
 
 def map_feeder(feeder_cfg: dict, from_record: dict, from_type: str,

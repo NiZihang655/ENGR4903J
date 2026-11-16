@@ -250,7 +250,7 @@
   "mapping_profile": "report16_v1",
   "direction_forward": 0,
   "feeder_display": {
-    "version": "supply_soc_v2",
+    "version": "soc_only_v3",
     "deadband_w": 1.0,
     "hue": {"normal": 96, "warning": 64, "critical": 0, "line": 96},
     "ordinary_line_soc": "minimum_online_storage_soc",
