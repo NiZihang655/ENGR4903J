@@ -157,10 +157,11 @@ def export_commands(folder, *, demo_ms=None, step_seconds=3600, config_path=None
             # Display permissions can extinguish a line, but annotations must
             # never override its SOC colour or energise an isolated endpoint.
             if visual=='off':current[dev]=(old[0],0,0,0,0)
-        # Reassert every LED at hourly boundaries, including unchanged strips.
+        # Reassert LEDs and the wind motor hourly, even when unchanged, so a
+        # lost start command cannot leave the motor stopped for the whole day.
         refresh=topology['feeder_display'].get('led_refresh_seconds',3600)
         changed=[(dev,p) for dev,p in current.items()
-                 if _changed(dev,last.get(dev),p) or (101<=dev<=115 and start%refresh==0)]
+                 if _changed(dev,last.get(dev),p) or ((101<=dev<=115 or dev==81) and start%refresh==0)]
         wait=round(end/86400*demo_ms)-round(start/86400*demo_ms)
         if changed:
             blocks.append(dict(start=start,commands=changed,wait=wait))

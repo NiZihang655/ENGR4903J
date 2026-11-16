@@ -89,6 +89,16 @@ class SandboxTests(unittest.TestCase):
         records['Hospital']['status']='ISOLATED'
         self.assertEqual(_parameters(records,topology)[109][2:],(0,0,45))
 
+    def test_wind_motor_reasserts_unchanged_running_state_every_hour(self):
+        export_commands(self.folder,demo_ms=86400000)
+        elapsed=0;hours=set()
+        for row in read_commands(self.folder/'commands.txt'):
+            if row[0]==81 and elapsed%3600000==0:
+                self.assertEqual(row[1],255)
+                hours.add(elapsed//3600000)
+            elapsed+=row[-1]
+        self.assertEqual(hours,set(range(24)))
+
     def test_local_soc_thresholds_ignore_forecast_limits_and_isolation_is_dark(self):
         topology=json.loads((ROOT/'config/sandbox.json').read_text(encoding='utf-8'))
         records={n:dict(P=100,status='NORMAL',soc_pct=50,voltage_v=380) for n in topology['nodes']}

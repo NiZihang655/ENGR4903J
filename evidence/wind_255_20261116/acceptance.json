@@ -1,0 +1,119 @@
+{
+  "job_id": "7ac5513078304b979ee00655559ff4ed",
+  "simulation_rerun": false,
+  "native_results_updated": true,
+  "native_publication_verified": true,
+  "non_wind_commands_and_timing_unchanged": true,
+  "initial_pwm": 0,
+  "active_pwm_min": 255,
+  "active_pwm_max": 255,
+  "configured_pwm_min": 255,
+  "configured_pwm_max": 255,
+  "user_reported_255_rotates": true,
+  "motor_commands": [
+    {
+      "playback_ms": 0,
+      "pwm": 0
+    },
+    {
+      "playback_ms": 83,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 5000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 10000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 15000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 20000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 25000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 30000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 35000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 40000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 45000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 50000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 55000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 60000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 65000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 70000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 75000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 80000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 85000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 90000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 95000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 100000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 105000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 110000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 115000,
+      "pwm": 255
+    }
+  ],
+  "command_count": 534,
+  "total_wait_ms": 120000,
+  "physical_hardware_tested": false,
+  "command_sha256": "29e1db19fb0786157656969f76ed23d7d4e30b07b1993513cde9f500e72f21d6"
+}
