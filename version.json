@@ -1,5 +1,5 @@
 {
-  "version": "v7_soc_only",
+  "version": "v8_wind_display",
   "parent": "v5_integrated",
   "mapping_profile": "report16_v1",
   "stage": "local_terminal_integrated_hardware_pending",

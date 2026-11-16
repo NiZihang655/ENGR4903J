@@ -8,6 +8,8 @@ All 15 LED channels initialize and refresh hourly even when unchanged. Colour re
 
 The current-task TXT is published automatically after successful native run/results. Select Current Task Playback (TXT) only when ready for the sandbox. Physical device response requires site acceptance.
 
+Wind motor display: WT1 in config/sandbox.json sets motor_pwm_min=120, motor_pwm_max=200 and motor_deadband_w=1. The display uses relative wind (the cube root of measured power/rated power when no wind-speed signal is available) to interpolate between these PWM limits. Power at or below 1 W, or an isolated/offline turbine, produces zero PWM. These are configurable display values pending site calibration, not measured RPM or a verified starting threshold. This changes only device 81 commands; model forecasts, actual power, SOC curves and feeder colours are unaffected.
+
 Acceptance on 2026-11-15: job 45677165d4054b4dac764783032ad630 completed 86400 seconds with 88 model checks. The four minimum SOC values were 11.03%, 10.11%, 20.77%, 10.11%; at most three were below 20% concurrently. Final SOC was 50.10-50.15%. Native Results readback verifies all four SOC series (1441 samples each). Python regression: 86 tests passed.
 
 Native LabVIEW playback loopback: 522/522 UDP frames received across 21 devices, per-device payload and order verified; maximum schedule error 0.094 seconds. Original physical addresses restored afterward.

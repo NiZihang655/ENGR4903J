@@ -3,6 +3,7 @@ SOC uses percentage points; voltages use V. Feeder flow is an injection-differen
 """
 from __future__ import annotations
 from dataclasses import dataclass
+import math
 from typing import Optional
 
 
@@ -42,7 +43,7 @@ class OledParams:
 
 @dataclass
 class MotorParams:
-    speed: int           # 0-255, = round(wind_speed_ms * 8.5), clamped
+    speed: int           # configured display PWM; zero means stopped
 
 
 def _is_on(status: str) -> bool:
@@ -230,14 +231,22 @@ def map_desd_oled(record: dict) -> Optional[OledParams]:
 
 def map_wind_turbine(record: dict, node_cfg: dict) -> MotorParams:
     """
-    txt指令.md's formula is speed = wind_speed_ms * 8.5, which needs an
-    actual wind-speed signal -- NOT Result_WTAgent1 (dispatched power).
-    If the canonical record carries "wind_speed_ms" (from the Simulink
-    renewable-profile-generation module, which does take wind speed as an
-    input), use that directly. Otherwise fall back to a cube-root
-    approximation from the power fraction, which is a rough visual stand-in
-    only -- flag this with the Simulink teammate rather than trusting it.
+    Map relative wind to a configurable display PWM range, not physical RPM.
+    Without measured wind, use the cube root of actual power/rated power as
+    a visual proxy. The display minimum is a candidate for site calibration,
+    not a measured motor starting threshold. This never changes model power.
     """
+    pwm_min = node_cfg.get('motor_pwm_min', 120)
+    pwm_max = node_cfg.get('motor_pwm_max', 200)
+    deadband = node_cfg.get('motor_deadband_w', 1.0)
+    rated_wind = node_cfg.get('rated_wind_speed_ms', 12)
+    if (type(pwm_min) is not int or type(pwm_max) is not int
+            or not 1 <= pwm_min <= pwm_max <= 255):
+        raise ValueError('Wind motor PWM requires 1 <= min <= max <= 255')
+    if not math.isfinite(deadband) or deadband < 0:
+        raise ValueError('Wind motor power deadband must be finite and nonnegative')
+    if not math.isfinite(rated_wind) or rated_wind <= 0:
+        raise ValueError('Rated wind speed must be finite and positive')
     status = record.get("status", "NORMAL")
     if not _is_on(status):
         return MotorParams(speed=0)
@@ -245,11 +254,19 @@ def map_wind_turbine(record: dict, node_cfg: dict) -> MotorParams:
     wind_speed_ms = record.get("wind_speed_ms")
     if wind_speed_ms is None:
         rated_w = node_cfg.get("rated_w", 0)
-        rated_wind = node_cfg.get("rated_wind_speed_ms", 12)
-        fraction = _clamp(record.get("P", 0.0) / rated_w, 0.0, 1.0) if rated_w else 0.0
-        wind_speed_ms = (fraction ** (1 / 3)) * rated_wind   # rough P ~ v^3 inversion
-
-    speed_byte = int(round(_clamp(wind_speed_ms * 8.5, 0, 255)))
+        power = record.get("P", 0.0)
+        if not math.isfinite(power) or not math.isfinite(rated_w) or rated_w <= 0:
+            raise ValueError('Wind power must be finite and rated power positive')
+        if power <= deadband:
+            return MotorParams(speed=0)
+        relative_wind = _clamp(power / rated_w, 0.0, 1.0) ** (1 / 3)
+    else:
+        if not math.isfinite(wind_speed_ms):
+            raise ValueError('Wind speed must be finite')
+        relative_wind = _clamp(wind_speed_ms / rated_wind, 0.0, 1.0)
+        if relative_wind == 0:
+            return MotorParams(speed=0)
+    speed_byte = int(round(pwm_min + (pwm_max - pwm_min) * relative_wind))
     return MotorParams(speed=speed_byte)
 
 

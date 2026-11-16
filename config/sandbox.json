@@ -25,6 +25,9 @@
       "io_bit": 12,
       "device_id": "81",
       "rated_wind_speed_ms": 12,
+      "motor_pwm_min": 120,
+      "motor_pwm_max": 200,
+      "motor_deadband_w": 1.0,
       "power_signal": "Power_WT1",
       "current_signal": "IScopeFrom_WT1",
       "rated_w": 1050
