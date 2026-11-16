@@ -1,0 +1,109 @@
+{
+  "server_version": "v9_wind_on_off",
+  "github_commit": "63fb9e9",
+  "wind_commands": [
+    {
+      "playback_ms": 0,
+      "pwm": 0
+    },
+    {
+      "playback_ms": 83,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 5000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 10000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 15000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 20000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 25000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 30000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 35000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 40000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 45000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 50000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 55000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 60000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 65000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 70000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 75000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 80000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 85000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 90000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 95000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 100000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 105000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 110000,
+      "pwm": 255
+    },
+    {
+      "playback_ms": 115000,
+      "pwm": 255
+    }
+  ],
+  "total_wait_ms": 120000,
+  "first_lit_lines_green": true,
+  "simulation_rerun": true
+}

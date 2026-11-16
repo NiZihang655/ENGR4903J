@@ -1,0 +1,60 @@
+{
+  "schema": "sandbox_commands_v1",
+  "available": true,
+  "job_id": "f816e5c97ac94cf4aad4ced99e1b31c7",
+  "scenario_sha256": "43dac47d472fdcf71a305dedaa6aa368cee4e0cc325d1772470ce0edc93a1a84",
+  "mapping_profile": "report16_v1",
+  "mapping_config_sha256": "3c70c5de1aa6a415caec33d7234f1c7c9d6d3c3a50982cb6b7078ebdbdd12777",
+  "command_sha256": "8028f30926dec28c1ee00b3e23031d692e79cd3422d1762e62daac47263d3872",
+  "commands_file": "E:\\JI\\3.1\\4903\\codex\\ENGR4903J\\runs\\f816e5c97ac94cf4aad4ced99e1b31c7\\commands.txt",
+  "command_count": 534,
+  "total_wait_ms": 120000,
+  "playback_step_seconds": 3600,
+  "source_hashes": {
+    "DayPowerW_PV1.csv": "23ed7dbc0c2cbf86aa4b090251be982d53f9db8ebce8a40a1ad784a72b443c43",
+    "DayPowerW_Hospital.csv": "f9dc442c776179627b0a888a832aeb241d2d3c542f01ff1adf7651450668f723",
+    "DayPowerW_Gen1.csv": "099e804b6caa86e46ec8f07fd2f172bb0f98d20dff40f2b646713deac21a7a6d",
+    "DayPowerW_WT1.csv": "fe5d49db021dc250280d2446b7e7df96cb54e985a18cd2be4dcc3f91156ecafa",
+    "DayPowerW_CommCenter.csv": "2cbec9d34b69a585d9dd666e6d5372a1a7b0bc04c5b89646f1a1686f46f807ef",
+    "DayPowerW_DESD1.csv": "5963270ff4b4ffbec8e26bdaf453e8eb96165dbe42630d139fd929ff4dcd9be7",
+    "DayPowerW_DESD2.csv": "44221450039a119e44bf966afbc34e4373f2dbb910fcc49ddb041574bfd76415",
+    "DayPowerW_Gen2.csv": "61dacc088897e2f1ceccd1f21e770dca990f452ae291156a08211e51e3cb1476",
+    "DayPowerW_ResArea1.csv": "93ded170749c689f105c620921ba5d104ec1efb36eb7c9dbe48513c146f1411e",
+    "DayPowerW_DESD3.csv": "c3d9082d3a19862f82fc0dc2cf3b3a3f0e2782ff3fea32d515e65d6ff69e532c",
+    "DayPowerW_PV2.csv": "56e8c80510d079b89669ba7d15407441f050260e4de8c6fad21b2b5934b53ace",
+    "DayPowerW_DESD4.csv": "192cf935ddc2323c6f4d342ed8f915ab8926f8de7976481148a4aeba72b958fe",
+    "DayPowerW_ResArea2.csv": "bf0ccc0ce7b0fe46299d1eb05421bb7fdb77d7a2df1b849e7fd111b372af5641",
+    "DaySOCPercent_DESD1.csv": "3b53dbacf3e52759624617659299737548e2b3ddd8a57f06fc260bafb2390632",
+    "DaySOCPercent_DESD2.csv": "f415d050f2592be752480613852d84afcf1be8042c6ec70fc45ecd5fcd3ee4aa",
+    "DaySOCPercent_DESD3.csv": "8bf7d35851d11a214c88260d0575515c972e359fd7d684582a4784489d39f127",
+    "DaySOCPercent_DESD4.csv": "c2570192e5255caf9c3a2ba15006e1de7bcfe384a2c55fe44771e34ac885ed99",
+    "DayVoltageV_DESD1.csv": "045a7194bdb33293543692e15df15b902a1ffc405dda3acf5c9e60621d600db9",
+    "DayVoltageV_DESD2.csv": "0cf71e06fb29a90aee402aaa28964e32ab4d9a947509c8a61ee854c662f42062",
+    "DayVoltageV_DESD3.csv": "d560726bbea26b305834f195e40c49d5de857ebd0d3fe0bc89da7ceb8ab32a98",
+    "DayVoltageV_DESD4.csv": "7271c39eb2187a782f2cb7ba83c893f32393191715aee0571dbeff95bb010cce"
+  },
+  "endpoint_policy": "validate 1441; aggregate 1440 minute intervals",
+  "power_unit": "W",
+  "energy_unit": "Wh",
+  "soc_unit": "percent",
+  "limitations": [
+    "Feeder flows and main-grid balance are visual estimates, not branch measurements.",
+    "Offline OLED is explicitly set to zero; no documented hardware blanking opcode.",
+    "Wind speed is a power-based visual estimate.",
+    "Physical hardware response requires鐜板満楠屾敹."
+  ],
+  "display_event_count": 0,
+  "feeder_display": {
+    "version": "soc_only_v3",
+    "deadband_w": 1.0,
+    "hue": {
+      "normal": 96,
+      "warning": 64,
+      "critical": 0,
+      "line": 96
+    },
+    "ordinary_line_soc": "minimum_online_storage_soc",
+    "led_refresh_seconds": 3600
+  },
+  "display_events_are_physical": false
+}

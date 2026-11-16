@@ -1,0 +1,74 @@
+{
+  "job_id": "f816e5c97ac94cf4aad4ced99e1b31c7",
+  "job_dir": "E:\\JI\\3.1\\4903\\codex\\ENGR4903J\\runs\\f816e5c97ac94cf4aad4ced99e1b31c7",
+  "field_dir": "E:\\JI\\3.1\\4903\\codex\\output\\sandbox_demo_120s_20261116_153808",
+  "commands": 534,
+  "devices": 21,
+  "total_wait_ms": 120000,
+  "sha256": "8028f30926dec28c1ee00b3e23031d692e79cd3422d1762e62daac47263d3872",
+  "model_checks": 88,
+  "effective_day_seconds": 86400.00000000022,
+  "native_results_updated": true,
+  "native_labview_submission": true,
+  "playback_enabled": false,
+  "physical_sends_performed": false,
+  "forecast": "bundled default",
+  "scenario_events": [
+    [
+      "00:00",
+      "component",
+      "CommCenter",
+      "power_scale",
+      "0.25"
+    ],
+    [
+      "00:00",
+      "component",
+      "PV1",
+      "power_scale",
+      "0.8"
+    ],
+    [
+      "00:00",
+      "component",
+      "PV2",
+      "power_scale",
+      "0.8"
+    ],
+    [
+      "10:00",
+      "electrical_edge",
+      "E_ResArea2",
+      "closed",
+      "false"
+    ],
+    [
+      "12:00",
+      "component",
+      "PV1",
+      "power_scale",
+      "1"
+    ],
+    [
+      "12:00",
+      "component",
+      "PV2",
+      "power_scale",
+      "1"
+    ],
+    [
+      "12:00",
+      "component",
+      "CommCenter",
+      "power_scale",
+      "0.15"
+    ],
+    [
+      "15:00",
+      "electrical_edge",
+      "E_ResArea2",
+      "closed",
+      "true"
+    ]
+  ]
+}
