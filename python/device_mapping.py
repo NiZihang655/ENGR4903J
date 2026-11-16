@@ -91,11 +91,10 @@ def feeder_display(from_record, from_type, to_record, to_type, flow_w, display):
         if not active:
             return 'off'
         soc = min(r['soc_pct'] for r in active)
-    elif display.get('version') in {'supply_soc_v2', 'soc_only_v3'}:
-        # No local battery: show system reserve, not an invented branch SOC.
-        soc = min(from_record['system_reserve_soc_pct'], to_record['system_reserve_soc_pct'])
     else:
-        return 'line'
+        # A feeder without a battery endpoint indicates continuity only.
+        # Its colour must not depend on any other battery's SOC.
+        return 'normal'
     if soc < 20:
         return 'critical'
     # Colour encodes SOC only; forecast scaling cannot override it.

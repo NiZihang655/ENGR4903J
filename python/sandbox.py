@@ -32,9 +32,6 @@ def read_commands(path):
 
 
 def _parameters(records,topology):
-    reserve=min((r['soc_pct'] for n,r in records.items()
-                if topology['nodes'][n]['type']=='DESD' and r['status'] in mapping.ON_STATUSES),default=0)
-    records={n:{**r,'system_reserve_soc_pct':reserve} for n,r in records.items()}
     commands={}
     for edge,cfg in topology['feeders'].items():
         f,t=cfg['from'],cfg['to']

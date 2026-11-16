@@ -1,6 +1,10 @@
-# Latest complete native LabVIEW run
+# Complete native LabVIEW run and current re-export
 
-2026-11-16; source code main 63fb9e9; server v9_wind_on_off.
+2026-11-16: current TXT re-export uses server v10_local_soc_green and local_soc_green_v4. It contains 508 commands over 120 seconds; SHA256 26ae8295a0cefe4c1ee6c740da852f43ff59fc7403ff7bafc9a34796f2e2d416. Ordinary powered lines are fixed green; only battery-adjacent lines use local SOC. See ../local_soc_green_20261116/acceptance.json. This supersedes the original 534-command export described below.
+
+## Original full model run and original export
+
+Source code main 63fb9e9; original server v9_wind_on_off. The recorded model run, SOC traces and physical quantities are unchanged. Historical receipts below retain the original export identity.
 
 Job: f816e5c97ac94cf4aad4ced99e1b31c7.
 

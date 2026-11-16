@@ -74,20 +74,26 @@ class SandboxTests(unittest.TestCase):
             elapsed+=row[-1]
         self.assertTrue(all(devices==set(range(101,116)) for devices in at_hour.values()))
 
-    def test_ordinary_lines_show_only_system_reserve_soc(self):
+    def test_ordinary_lines_stay_green_independent_of_battery_soc(self):
         topology=json.loads((ROOT/'config/sandbox.json').read_text(encoding='utf-8'))
         records={n:dict(P=100,status='NORMAL',soc_pct=50,voltage_v=380) for n in topology['nodes']}
         records['Gen1']['P']=1000
         self.assertEqual(_parameters(records,topology)[109][1],96)
         records['DESD1']['soc_pct']=25
-        self.assertEqual(_parameters(records,topology)[109][1],64)
+        self.assertEqual(_parameters(records,topology)[109][1],96)
         records['DESD1']['soc_pct']=15
-        self.assertEqual(_parameters(records,topology)[109][1],0)
+        self.assertEqual(_parameters(records,topology)[109][1],96)
         self.assertGreater(_parameters(records,topology)[109][2],0)
+        for node in ('DESD1','DESD2','DESD3','DESD4'):
+            records[node]['soc_pct']=10
+        self.assertEqual(_parameters(records,topology)[109][1],96)
         records['DESD1']['soc_pct']=50;records['Hospital']['power_scale']=0.5
         self.assertEqual(_parameters(records,topology)[109][1],96)
         records['Hospital']['status']='ISOLATED'
         self.assertEqual(_parameters(records,topology)[109][2:],(0,0,45))
+        records['Hospital']['status']='NORMAL'
+        records['Hospital']['P']=records['Gen1']['P']=0
+        self.assertEqual(_parameters(records,topology)[109][2],0)
 
     def test_wind_motor_reasserts_unchanged_running_state_every_hour(self):
         export_commands(self.folder,demo_ms=86400000)

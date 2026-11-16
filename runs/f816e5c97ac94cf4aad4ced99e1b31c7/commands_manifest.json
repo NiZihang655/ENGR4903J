@@ -4,10 +4,10 @@
   "job_id": "f816e5c97ac94cf4aad4ced99e1b31c7",
   "scenario_sha256": "43dac47d472fdcf71a305dedaa6aa368cee4e0cc325d1772470ce0edc93a1a84",
   "mapping_profile": "report16_v1",
-  "mapping_config_sha256": "3c70c5de1aa6a415caec33d7234f1c7c9d6d3c3a50982cb6b7078ebdbdd12777",
-  "command_sha256": "8028f30926dec28c1ee00b3e23031d692e79cd3422d1762e62daac47263d3872",
+  "mapping_config_sha256": "28d252a173163ec6909932ef335298c5a32c16cca621ab60a8813ae1b3b64008",
+  "command_sha256": "26ae8295a0cefe4c1ee6c740da852f43ff59fc7403ff7bafc9a34796f2e2d416",
   "commands_file": "E:\\JI\\3.1\\4903\\codex\\ENGR4903J\\runs\\f816e5c97ac94cf4aad4ced99e1b31c7\\commands.txt",
-  "command_count": 534,
+  "command_count": 508,
   "total_wait_ms": 120000,
   "playback_step_seconds": 3600,
   "source_hashes": {
@@ -45,7 +45,7 @@
   ],
   "display_event_count": 0,
   "feeder_display": {
-    "version": "soc_only_v3",
+    "version": "local_soc_green_v4",
     "deadband_w": 1.0,
     "hue": {
       "normal": 96,
@@ -53,7 +53,7 @@
       "critical": 0,
       "line": 96
     },
-    "ordinary_line_soc": "minimum_online_storage_soc",
+    "ordinary_line_colour": "green_when_powered",
     "led_refresh_seconds": 3600
   },
   "display_events_are_physical": false
