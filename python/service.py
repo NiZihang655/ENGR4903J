@@ -60,9 +60,9 @@ class LatestRunner(MatlabRunner):
         self.engine.addpath(str(source),nargout=0)
         self.engine.cd(str(source),nargout=0)
 
-    def run_recovery(self, output_dir, progress):
+    def run_recovery(self, output_dir, progress, *, expansion=False):
         from forecast_editor import selected_digest, snapshot
-        from recovery import hospital_island, plot_fields
+        from recovery import hospital_island, island_expansion, plot_fields
 
         progress("recovery_loading_forecast", {})
         self._ensure_engine(progress)
@@ -76,8 +76,9 @@ class LatestRunner(MatlabRunner):
         output_dir.mkdir(parents=True, exist_ok=False)
         frozen_forecast = output_dir / "forecast_input.mat"
         frozen_forecast.write_bytes(data)
-        load_matrix = self.engine.load(str(frozen_forecast), "Load_profile", nargout=1)["Load_profile"]
-        report = hospital_island(load_matrix)
+        fields = ("Load_profile", "PV_profile", "WT_profile") if expansion else ("Load_profile",)
+        matrices = self.engine.load(str(frozen_forecast), *fields, nargout=1)
+        report = island_expansion(*(matrices[field] for field in fields)) if expansion else hospital_island(matrices["Load_profile"])
         plots = plot_fields(report)
         report["forecast_sha256"] = forecast_digest
         report["forecast_source"] = "selected_profile" if digest else "project_baseline"

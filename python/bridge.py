@@ -160,7 +160,7 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
             if not isinstance(message, dict) or set(message) != {"operation", "scenario"}:
                 raise ScenarioError("request requires exactly operation and scenario")
             operation = message["operation"]
-            if operation == "run_recovery":
+            if operation in ("run_recovery", "run_expansion"):
                 self.recovery_operation = True
                 run_recovery = getattr(self.server.runner, "run_recovery", None)
                 if run_recovery is None:
@@ -178,7 +178,7 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
                     except OSError:
                         pass
 
-                result = run_recovery(recovery_folder, recovery_progress)
+                result = run_recovery(recovery_folder, recovery_progress, expansion=operation == "run_expansion")
                 self.send_response(dict(status="recovery_completed", terminal=True, job_id=recovery_id, **result))
                 return
             if operation == "storyline":
@@ -205,7 +205,7 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
                 self.send_response(actions[operation]())
                 return
             if operation not in ("validate", "prepare", "run", "results"):
-                raise ScenarioError("operation must be storyline, run_recovery, validate, prepare, run or results")
+                raise ScenarioError("operation must be storyline, run_recovery, run_expansion, validate, prepare, run or results")
             scenario = message["scenario"]
             if isinstance(scenario, dict) and scenario.get('input_format') == 'table_v1':
                 from scenario import normalize

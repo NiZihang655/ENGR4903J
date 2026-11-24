@@ -15,6 +15,22 @@ GRAPHS={
     'PV2 switch (0=open, 1=closed)':'plot_pv2_switch_tsv',
 }
 
+def expansion_rows(report):
+    rows = [('D4 hourly model', 'Demand (kW)', 'Served (kW)', 'Supply state')]
+    reasons = {None: 'Full supply', 'path_unavailable': 'Isolated',
+               'insufficient_supply': 'Capacity limited'}
+    for sample in report['samples']:
+        if sample['time'] not in ('D4 06:00', 'D4 10:00', 'D4 15:00'):
+            continue
+        rows.append((sample['time'], '', '', 'Grid tie open'))
+        for load in report['load_priority']:
+            demand = sample['demand_w'][load]
+            served = sample['served_w'][load]
+            state = reasons[sample['unserved_reason'][load]] if demand > 1e-6 else 'No demand'
+            rows.append((load, f'{demand / 1000:.3f}', f'{served / 1000:.3f}', state))
+    return rows
+
+
 def native_results(response):
     """Return presentation status; a missing VI must not alter a simulation result."""
     import subprocess
@@ -42,7 +58,9 @@ def native_results(response):
             vi.SetControlValue(label,rows or ((),))
         summary=response.get('result_day_end',{}) if available else {}
         table=[]
-        if recovery:
+        if recovery and recovery['schema'] == 'island_expansion_hourly_v1':
+            table = expansion_rows(recovery)
+        elif recovery:
             table.append(('D2-D3 hourly model', 'Demand (kW)', 'Served (kW)', 'DESD3 SOC (%)'))
             for sample in recovery['samples']:
                 if sample['time'] not in ('D2 06:00', 'D3 07:00', 'D3 08:00', 'D3 09:00'):
