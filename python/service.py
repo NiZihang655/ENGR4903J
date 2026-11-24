@@ -3,6 +3,7 @@
 prepare is explicitly parameter-only. run never falls back to the older model.
 """
 import argparse
+import hashlib
 import io
 import json
 import os
@@ -58,6 +59,32 @@ class LatestRunner(MatlabRunner):
         self.engine.setenv('ENGR4903_MODEL_SOURCE',str(source),nargout=0)
         self.engine.addpath(str(source),nargout=0)
         self.engine.cd(str(source),nargout=0)
+
+    def run_recovery(self, output_dir, progress):
+        from forecast_editor import selected_digest, snapshot
+        from recovery import hospital_island, plot_fields
+
+        progress("recovery_loading_forecast", {})
+        self._ensure_engine(progress)
+        digest = selected_digest()
+        model_source = Path(settings().get("model_source") or ROOT / "simulink")
+        forecast = snapshot(digest) if digest else model_source / "Output" / "forecasted_data_1h.mat"
+        data = forecast.read_bytes()
+        forecast_digest = hashlib.sha256(data).hexdigest()
+        if digest and forecast_digest != digest:
+            raise ValueError("The selected forecast changed. Load it again.")
+        output_dir.mkdir(parents=True, exist_ok=False)
+        frozen_forecast = output_dir / "forecast_input.mat"
+        frozen_forecast.write_bytes(data)
+        load_matrix = self.engine.load(str(frozen_forecast), "Load_profile", nargout=1)["Load_profile"]
+        report = hospital_island(load_matrix)
+        plots = plot_fields(report)
+        report["forecast_sha256"] = forecast_digest
+        report["forecast_source"] = "selected_profile" if digest else "project_baseline"
+        report_path = output_dir / "recovery_result.json"
+        write_json(report_path, report)
+        return dict(simulation_executed=True, physical_simulation_executed=False,
+                    recovery=report, recovery_file=str(report_path), **plots)
 
     def prepare(self,compiled_file,output_dir,progress):
         self._ensure_engine(progress)
@@ -124,6 +151,12 @@ class SavedResultsRunner:
 
 
 def version_response(value):
+    if value.get("recovery_operation"):
+        response = dict(value, result_available=False, commands_available=False)
+        if response.get("status") == "recovery_completed":
+            from results_view import native_results
+            response.update(native_results(response))
+        return {**response, "server_version": version(), "server_root": str(ROOT), "server_pid": os.getpid()}
     if value.get('profile_operation'):
         return {**value, 'server_version': version(), 'server_root': str(ROOT), 'server_pid': os.getpid()}
     if value.get('status')=='ready':

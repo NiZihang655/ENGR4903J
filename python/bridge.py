@@ -140,6 +140,8 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
     def send_response(self, value):
         if getattr(self, 'profile_operation', False):
             value = {**value, 'profile_operation': True}
+        if getattr(self, 'recovery_operation', False):
+            value = {**value, 'recovery_operation': True}
         if self.server.response_adapter is not None:
             value = self.server.response_adapter(value)
         send_frame(self.request, value)
@@ -158,6 +160,27 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
             if not isinstance(message, dict) or set(message) != {"operation", "scenario"}:
                 raise ScenarioError("request requires exactly operation and scenario")
             operation = message["operation"]
+            if operation == "run_recovery":
+                self.recovery_operation = True
+                run_recovery = getattr(self.server.runner, "run_recovery", None)
+                if run_recovery is None:
+                    raise ScenarioError("The recovery calculation is unavailable on this bridge.")
+                acquired = self.server.run_lock.acquire(blocking=False)
+                if not acquired:
+                    self.send_response(dict(status="busy", terminal=True, simulation_executed=False))
+                    return
+                recovery_id = uuid.uuid4().hex
+                recovery_folder = self.server.output_root / recovery_id
+
+                def recovery_progress(status, details):
+                    try:
+                        self.send_response(dict(status=status, terminal=False, job_id=recovery_id, **details))
+                    except OSError:
+                        pass
+
+                result = run_recovery(recovery_folder, recovery_progress)
+                self.send_response(dict(status="recovery_completed", terminal=True, job_id=recovery_id, **result))
+                return
             if operation == "storyline":
                 from project_config import ROOT
 
@@ -182,7 +205,7 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
                 self.send_response(actions[operation]())
                 return
             if operation not in ("validate", "prepare", "run", "results"):
-                raise ScenarioError("operation must be storyline, validate, prepare, run or results")
+                raise ScenarioError("operation must be storyline, run_recovery, validate, prepare, run or results")
             scenario = message["scenario"]
             if isinstance(scenario, dict) and scenario.get('input_format') == 'table_v1':
                 from scenario import normalize

@@ -35,13 +35,25 @@ def native_results(response):
             raise RuntimeError('A different Results Viewer is loaded')
         vi._FlagAsMethod('SetControlValue')
         available=response.get('result_available') is True
+        recovery=response.get('recovery') if response.get('status') == 'recovery_completed' else None
         for label,key in GRAPHS.items():
-            raw=response.get(key,'') if available else ''
+            raw=response.get(key,'') if available or recovery else ''
             rows=tuple(tuple(float(x) for x in line.split('\t')) for line in raw.splitlines())
             vi.SetControlValue(label,rows or ((),))
         summary=response.get('result_day_end',{}) if available else {}
         table=[]
-        if response.get('status') == 'storyline_preview':
+        if recovery:
+            table.append(('D2-D3 hourly model', 'Demand (kW)', 'Served (kW)', 'DESD3 SOC (%)'))
+            for sample in recovery['samples']:
+                if sample['time'] not in ('D2 06:00', 'D3 07:00', 'D3 08:00', 'D3 09:00'):
+                    continue
+                soc = sample['desd3_soc_end_percent']
+                table.append((sample['time'], f"{sample['demand_w']['Hospital'] / 1000:.3f}",
+                              f"{sample['served_w']['Hospital'] / 1000:.3f}",
+                              '--' if soc is None else f'{soc:.2f}'))
+            table.append(('Hospital unserved', f"{recovery['unserved_wh']['Hospital'] / 1000:.3f} kWh",
+                          'Grid: 0 kW', 'Tie open'))
+        elif response.get('status') == 'storyline_preview':
             table.append(('Five-day preview', 'Planned event', 'Planned state', 'Expected check'))
             table.extend(tuple(row) for row in response['storyline_rows'])
         elif summary:
