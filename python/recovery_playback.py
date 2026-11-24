@@ -4,7 +4,7 @@ from pathlib import Path
 
 from integrated_playback import atomic, publish
 from project_config import ROOT, settings
-from recovery import BUS_READY_HOUR, LOADS, STORY_END_HOUR
+from recovery_events import LOADS, STORY_END_HOUR
 from sandbox import DEVICE_IDS, _parameters, read_commands, sha
 from scenario import ScenarioError, strict_json, write_json
 
@@ -14,7 +14,6 @@ PLAYBACK_KIND = "five_day_recovery"
 
 
 def _hour_parameters(sample, topology):
-    hour = sample["hour"]
     sources = sample["source_w"]
     served = sample["served_w"]
     caps = sample["source_capacity_w"]
@@ -35,7 +34,7 @@ def _hour_parameters(sample, topology):
         power = served[name] if kind == "Load" else sources[name]
         lit = power > deadband
         if kind == "DESD":
-            lit = name in sample["connected_storage"]
+            lit = name in sample["connected_storage"] or name in sample.get("storage_arrivals", ())
             battery_soc = soc.get(name, 0)
             if not math.isfinite(battery_soc) or not 0 <= battery_soc <= 100:
                 raise ValueError(f"Invalid SOC for {name}.")
@@ -48,13 +47,15 @@ def _hour_parameters(sample, topology):
         elif kind == "Grid":
             lit = sample["grid_tie_closed"]
         connected = sample["load_eligible"][name] if kind == "Load" else lit
+        if kind == "DESD":
+            connected = name in sample["connected_storage"]
         records[name] = {"P": power, "status": "NORMAL" if connected else "ISOLATED", **state}
         lights[name] = {"status": "NORMAL" if lit else "ISOLATED"}
 
     # F115 depicts the model grid import. During the hospital-only stage F109
     # depicts Gen1 supply to the hospital. Other lines use existing proxies.
     flows = {"115": grid_w}
-    if BUS_READY_HOUR <= hour < 72:
+    if not sample["grid_tie_closed"] and not any(sample["load_eligible"][name] for name in LOADS[1:]):
         flows["109"] = sources["Gen1"]
     return _parameters(records, topology, branch_flows=flows, building_records=lights)
 
@@ -121,8 +122,12 @@ def stage_latest_five_day(output_root):
             break
     else:
         raise ScenarioError("Run run_five_days to create a playback source.")
-    manifest = export_five_day_commands(path)
-    response = publish(dict(output_dir=str(path.parent), job_id=manifest["job_id"],
+    return stage_five_day_result(path)
+
+
+def stage_five_day_result(result_file):
+    manifest = export_five_day_commands(result_file)
+    response = publish(dict(output_dir=str(Path(result_file).parent), job_id=manifest["job_id"],
                             scenario_sha256=manifest["scenario_sha256"]))
     return {**response, "job_id": manifest["job_id"], "command_count": manifest["command_count"],
             "total_wait_ms": manifest["total_wait_ms"], "source_commands_file": manifest["commands_file"]}

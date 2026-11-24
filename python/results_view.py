@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 TABLE_LABEL='initial_table: object_type | object_id | property | value'
+EVENT_TABLE_LABEL = 'event_table: hour | object_type | object_id | property | value'
 GRAPHS={
     'All node power (kW, signed) 2':'plot_soc_tsv',
     'All node power (kW, signed)':'plot_all_power_tsv',
@@ -31,6 +32,24 @@ def expansion_rows(report):
     return rows
 
 
+def load_native_event_table(rows):
+    import pythoncom
+    import win32com.client.dynamic
+
+    pythoncom.CoInitialize()
+    try:
+        app = win32com.client.dynamic.Dispatch('LabVIEW.Application')
+        app._FlagAsMethod('GetVIReference')
+        path = ROOT / 'labview/Day_Control_Panel.vi'
+        vi = app.GetVIReference(str(path), '', False, 0)
+        if Path(vi.Path).resolve() != path:
+            raise RuntimeError('A different Day Simulation panel is loaded')
+        vi._FlagAsMethod('SetControlValue')
+        vi.SetControlValue(EVENT_TABLE_LABEL, tuple(map(tuple, rows)))
+    finally:
+        pythoncom.CoUninitialize()
+
+
 def five_day_rows(report):
     rows = [('Five-day model', 'Grid (kW)', 'Unserved (kWh)', 'Operating state')]
     milestones = {
@@ -41,10 +60,11 @@ def five_day_rows(report):
     }
     for sample in report['samples']:
         time = sample['time']
-        if time in milestones:
+        label = sample.get('event_label', milestones.get(time, ''))
+        if label:
             missing = sum(sample['demand_w'][load] - sample['served_w'][load] for load in report['load_priority'])
             rows.append((time, f"{sample['grid_exchange_w'] / 1000:.3f}",
-                         f'{missing / 1000:.3f}', milestones[time]))
+                         f'{missing / 1000:.3f}', label))
     summary = report['restoration_summary']
     rows.extend([
         ('Sustained full service', summary['full_service_restored'] or '--', '', ''),

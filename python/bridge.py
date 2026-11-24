@@ -160,6 +160,13 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
             if not isinstance(message, dict) or set(message) != {"operation", "scenario"}:
                 raise ScenarioError("request requires exactly operation and scenario")
             operation = message["operation"]
+            if operation == "load_five_day_events":
+                from recovery_events import default_event_table
+
+                self.recovery_operation = True
+                self.send_response(dict(status="five_day_events_loaded", terminal=True,
+                                        simulation_executed=False, event_table=default_event_table()))
+                return
             if operation == "stage_five_day":
                 from recovery_playback import stage_latest_five_day
 
@@ -175,6 +182,13 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
                 return
             if operation in ("run_recovery", "run_expansion", "run_five_days"):
                 self.recovery_operation = True
+                event_table = None
+                if operation == "run_five_days":
+                    from recovery_events import compile_event_table
+
+                    request = message["scenario"]
+                    event_table = request.get("event_table") if isinstance(request, dict) else None
+                    compile_event_table(event_table)
                 run_recovery = getattr(self.server.runner, "run_recovery", None)
                 if run_recovery is None:
                     raise ScenarioError("The recovery calculation is unavailable on this bridge.")
@@ -191,7 +205,7 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
                     except OSError:
                         pass
 
-                result = run_recovery(recovery_folder, recovery_progress, operation=operation)
+                result = run_recovery(recovery_folder, recovery_progress, operation=operation, event_table=event_table)
                 self.send_response(dict(status="recovery_completed", terminal=True, job_id=recovery_id, **result))
                 return
             if operation == "storyline":
@@ -218,7 +232,7 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
                 self.send_response(actions[operation]())
                 return
             if operation not in ("validate", "prepare", "run", "results"):
-                raise ScenarioError("operation must be storyline, run_recovery, run_expansion, run_five_days, stage_five_day, validate, prepare, run or results")
+                raise ScenarioError("Unknown operation. Use load_five_day_events and run_five_days, or validate and run.")
             scenario = message["scenario"]
             if isinstance(scenario, dict) and scenario.get('input_format') == 'table_v1':
                 from scenario import normalize

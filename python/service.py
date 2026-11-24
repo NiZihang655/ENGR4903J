@@ -60,7 +60,7 @@ class LatestRunner(MatlabRunner):
         self.engine.addpath(str(source),nargout=0)
         self.engine.cd(str(source),nargout=0)
 
-    def run_recovery(self, output_dir, progress, *, operation="run_recovery"):
+    def run_recovery(self, output_dir, progress, *, operation="run_recovery", event_table=None):
         from forecast_editor import selected_digest, snapshot
         from recovery import five_day_recovery, hospital_island, island_expansion, plot_fields
 
@@ -81,14 +81,22 @@ class LatestRunner(MatlabRunner):
         frozen_forecast.write_bytes(data)
         fields = ("Load_profile",) if operation == "run_recovery" else ("Load_profile", "PV_profile", "WT_profile")
         matrices = self.engine.load(str(frozen_forecast), *fields, nargout=1)
-        report = calculate(*(matrices[field] for field in fields))
+        options = {"event_table": event_table} if operation == "run_five_days" else {}
+        report = calculate(*(matrices[field] for field in fields), **options)
         plots = plot_fields(report)
         report["forecast_sha256"] = forecast_digest
         report["forecast_source"] = "selected_profile" if digest else "project_baseline"
         report_path = output_dir / "recovery_result.json"
         write_json(report_path, report)
+        playback = {}
+        if operation == "run_five_days":
+            from recovery_playback import stage_five_day_result
+
+            playback = stage_five_day_result(report_path)
+            playback.pop("job_id")
+            playback["commands_available"] = True
         return dict(simulation_executed=True, physical_simulation_executed=False,
-                    recovery=report, recovery_file=str(report_path), **plots)
+                    recovery=report, recovery_file=str(report_path), **plots, **playback)
 
     def prepare(self,compiled_file,output_dir,progress):
         self._ensure_engine(progress)
@@ -158,6 +166,12 @@ def version_response(value):
     if value.get("recovery_operation"):
         response = dict(value, result_available=False)
         response.setdefault("commands_available", False)
+        if response.get("status") == "five_day_events_loaded":
+            from results_view import load_native_event_table
+            try:
+                load_native_event_table(response["event_table"])
+            except Exception as exc:
+                response.update(status="failed", error=f"Could not load the native event table: {exc}")
         if response.get("status") == "recovery_completed":
             from results_view import native_results
             response.update(native_results(response))

@@ -4,30 +4,16 @@ import math
 
 from day_results import ALL_POWER_NODES, _tsv
 from project_config import ROOT
+from recovery_events import LOADS, STORY_END_HOUR, compile_event_table, default_event_table
 from scenario import COMPONENTS, STORAGE_IDS, STORAGE_MAX_WH
 
 
-STORM_HOUR = 8
-DESD1_ISOLATION_HOUR = 16
 OUTAGE_HOUR = 24 + 6
-ARRIVAL_HOUR = 48 + 7
-BUS_READY_HOUR = 48 + 8
-PICKUP_HOUR = 48 + 9
 END_HOUR = 48 + 10
-COMM_HOUR = 72 + 6
-AREA1_HOUR = 72 + 10
-AREA2_HOUR = 72 + 15
 EXPANSION_END_HOUR = 96
-GRID_AVAILABLE_HOUR = 96 + 7
-GRID_RECONNECT_HOUR = 96 + 9
-REPAIRS_HOUR = 96 + 12
-STORY_END_HOUR = 120
-STORM_WIND_FACTOR = 1.25
-LOADS = ("Hospital", "CommCenter", "ResArea1", "ResArea2")
-LOAD_PICKUP = dict(zip(LOADS, (PICKUP_HOUR, COMM_HOUR, AREA1_HOUR, AREA2_HOUR)))
 # Equipment ratings from simulink/initAgents_f.m.
-GENERATORS = {"Gen1": (BUS_READY_HOUR, 4000.0), "Gen2": (COMM_HOUR, 6000.0)}
-BATTERIES = {"DESD3": (ARRIVAL_HOUR, 4000.0), "DESD2": (COMM_HOUR, 1800.0), "DESD4": (AREA2_HOUR, 2000.0)}
+GENERATORS = {"Gen1": 4000.0, "Gen2": 6000.0}
+BATTERIES = {"DESD3": 4000.0, "DESD2": 1800.0, "DESD4": 2000.0}
 CAPACITY_WH = dict(zip(STORAGE_IDS, STORAGE_MAX_WH))
 
 
@@ -44,21 +30,12 @@ def island_expansion(load_matrix, pv_matrix, wind_matrix):
                         {"PV1": pv_matrix[0], "WT1": wind_matrix[0]})
 
 
-def five_day_recovery(load_matrix, pv_matrix, wind_matrix):
+def five_day_recovery(load_matrix, pv_matrix, wind_matrix, *, event_table=None):
     return _restoration(load_matrix, 0, STORY_END_HOUR,
-                        {"PV1": pv_matrix[0], "PV2": pv_matrix[1], "WT1": wind_matrix[0]})
+                        {"PV1": pv_matrix[0], "PV2": pv_matrix[1], "WT1": wind_matrix[0]}, event_table)
 
 
-def renewable_factors(hour):
-    if hour < OUTAGE_HOUR:
-        storm = hour >= STORM_HOUR
-        return {"PV1": 0.50 if storm else 1.0, "PV2": 0.0 if storm else 1.0,
-                "WT1": STORM_WIND_FACTOR if storm else 1.0}
-    return {"PV1": float(hour >= AREA1_HOUR), "PV2": float(hour >= REPAIRS_HOUR),
-            "WT1": float(hour >= AREA2_HOUR)}
-
-
-def _restoration(load_matrix, start_hour, end_hour, renewables):
+def _restoration(load_matrix, start_hour, end_hour, renewables, event_table=None):
     """Repeat the daily forecast and carry battery energy between hours."""
     profiles = {
         name: [float(watts) for watts in load_matrix[COMPONENTS[name][2] - 1]]
@@ -69,9 +46,12 @@ def _restoration(load_matrix, start_hour, end_hour, renewables):
         raise ValueError("Recovery requires finite nonnegative 24-hour forecasts.")
     nodes = json.loads((ROOT / "config/sandbox.json").read_text(encoding="utf-8"))["nodes"]
     full_story = start_hour == 0
+    table = default_event_table() if event_table is None else event_table
+    schedule = compile_event_table(table)
+    outage_hour = next((hour for hour, step in enumerate(schedule) if not step["grid_tie_closed"]), end_hour)
     batteries = dict(BATTERIES)
     if full_story:
-        batteries["DESD1"] = (0, nodes["DESD1"]["rated_w"])
+        batteries["DESD1"] = nodes["DESD1"]["rated_w"]
     energy_wh = {}
     samples = []
     unserved_wh = dict.fromkeys(LOADS, 0.0)
@@ -79,29 +59,32 @@ def _restoration(load_matrix, start_hour, end_hour, renewables):
     first_full_supply = dict.fromkeys(LOADS)
 
     for hour in range(start_hour, end_hour):
-        for name, (arrival, _) in batteries.items():
-            if hour == arrival:
-                energy_wh[name] = CAPACITY_WH[name] * 0.50
+        step = schedule[hour]
+        for name, initial_soc in step["arrivals"].items():
+            energy_wh[name] = CAPACITY_WH[name] * initial_soc / 100
         soc_start = {name: energy / CAPACITY_WH[name] * 100 for name, energy in energy_wh.items()}
         demand = {name: values[hour % 24] for name, values in profiles.items()}
-        eligible = {name: hour < OUTAGE_HOUR or hour >= pickup for name, pickup in LOAD_PICKUP.items()}
+        eligible = step["eligible"]
         requested_w = math.fsum(demand[name] for name in LOADS if eligible[name])
-        factors = renewable_factors(hour)
+        grid_available = step["grid_available"]
+        grid_tie_closed = step["grid_tie_closed"]
+        bus_ready = step["generators"]["Gen1"]
+        energized = grid_tie_closed or bus_ready
+        factors = step["renewable_factors"]
         caps = {
             name: min(float(values[hour % 24]) * factors[name], nodes[name]["rated_w"] * min(1, factors[name]))
+            if energized else 0.0
             for name, values in renewables.items()
         }
-        grid_available = hour < OUTAGE_HOUR or hour >= GRID_AVAILABLE_HOUR
-        grid_tie_closed = hour < OUTAGE_HOUR or hour >= GRID_RECONNECT_HOUR
         if full_story:
             caps["GRID"] = nodes["GRID"]["rated_w"] if grid_tie_closed else 0.0
-        gens_in_standby = hour >= REPAIRS_HOUR and math.fsum(caps.values()) >= requested_w
-        caps.update({name: rated if hour >= available_hour and not gens_in_standby else 0.0
-                     for name, (available_hour, rated) in GENERATORS.items()})
-        connected_storage = {name for name in energy_wh
-                             if name != "DESD1" or hour < DESD1_ISOLATION_HOUR or hour >= REPAIRS_HOUR}
+        gens_in_standby = (step["standby_allowed"] and grid_tie_closed
+                           and math.fsum(caps.values()) >= requested_w)
+        caps.update({name: rated if energized and step["generators"][name] and not gens_in_standby else 0.0
+                     for name, rated in GENERATORS.items()})
+        connected_storage = energy_wh.keys() & step["connected_storage"]
         caps.update({name: min(rated, max(0.0, energy_wh[name] - 0.10 * CAPACITY_WH[name]))
-                     if name in connected_storage else 0.0 for name, (_, rated) in batteries.items()})
+                     if energized and name in connected_storage else 0.0 for name, rated in batteries.items()})
         dispatch = {}
         remaining_w = requested_w
         for name, cap_w in caps.items():
@@ -121,17 +104,18 @@ def _restoration(load_matrix, start_hour, end_hour, renewables):
             unserved_reason[name] = None if missing <= 1e-6 else (
                 "insufficient_supply" if eligible[name] else "path_unavailable"
             )
-            if hour >= OUTAGE_HOUR and served[name] > 1e-6 and first_supply[name] is None:
+            if hour >= outage_hour and served[name] > 1e-6 and first_supply[name] is None:
                 first_supply[name] = clock(hour)
-            if hour >= OUTAGE_HOUR and demand[name] > 1e-6 and missing <= 1e-6 and first_full_supply[name] is None:
+            if hour >= outage_hour and demand[name] > 1e-6 and missing <= 1e-6 and first_full_supply[name] is None:
                 first_full_supply[name] = clock(hour)
         samples.append(dict(hour=hour, time=clock(hour), demand_w=demand, served_w=served,
-                            equipment_arrived="DESD3" in energy_wh, bus_ready=hour >= BUS_READY_HOUR,
+                            equipment_arrived="DESD3" in energy_wh, bus_ready=bus_ready,
                             hospital_pickup_allowed=eligible["Hospital"], grid_exchange_w=dispatch.get("GRID", 0.0),
                             grid_available=grid_available, grid_tie_closed=grid_tie_closed,
                             emergency_gens_in_standby=gens_in_standby,
                             load_eligible=eligible, unserved_reason=unserved_reason, source_w=dispatch,
                             source_capacity_w=caps, connected_storage=sorted(connected_storage),
+                            storage_arrivals=sorted(step["arrivals"]), event_label=step["event_label"],
                             gen1_w=dispatch["Gen1"], desd3_w=dispatch["DESD3"],
                             soc_start_percent=soc_start, soc_end_percent=soc_end,
                             desd3_soc_start_percent=soc_start.get("DESD3"),
@@ -153,17 +137,18 @@ def _restoration(load_matrix, start_hour, end_hour, renewables):
     )
     if full_story:
         result["assumptions"].extend([
-            "Storm wind availability is scaled by 1.25 before applying the rated power cap.",
-            "Grid exchange is import-only. The scheduled D5 tie closure is assumed feasible.",
+            "Renewable availability uses the event-table scale before applying the rated power cap.",
+            "Grid exchange is import-only. Event-table tie closure is assumed feasible.",
         ])
-        result["restoration_summary"] = restoration_summary(samples)
+        result["event_table"] = table
+        result["restoration_summary"] = restoration_summary(samples, outage_hour)
     return result
 
 
-def restoration_summary(samples):
-    after_outage = samples[OUTAGE_HOUR:]
+def restoration_summary(samples, outage_hour):
+    after_outage = samples[outage_hour:]
     last_shortage = max((row["hour"] for row in after_outage if any(row["unserved_reason"].values())),
-                        default=OUTAGE_HOUR - 1)
+                        default=outage_hour - 1)
     full_service = next((row["time"] for row in after_outage
                          if row["hour"] > last_shortage and any(row["demand_w"].values())), None)
     last = samples[-1]

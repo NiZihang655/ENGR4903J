@@ -1,0 +1,96 @@
+"""Validate and compile the five-column LabVIEW event table for a five-day run."""
+import math
+import re
+
+from project_config import ROOT
+from scenario import STORAGE_IDS, ScenarioError, strict_json
+
+
+LOADS = ("Hospital", "CommCenter", "ResArea1", "ResArea2")
+STORY_END_HOUR = 120
+
+
+def default_event_table():
+    return strict_json((ROOT / "config/recovery_event_table.json").read_text(encoding="utf-8"))
+
+
+def compile_event_table(rows):
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 4096:
+        raise ScenarioError("Load the five-day template with load_five_day_events, then edit the event table.")
+    permitted = {
+        ("grid", "available"): ("GRID",),
+        ("grid", "tie_closed"): ("GRID",),
+        ("renewable", "scale"): ("PV1", "PV2", "WT1"),
+        ("load", "eligible"): LOADS,
+        ("generator", "available"): ("Gen1", "Gen2"),
+        ("generator", "standby_allowed"): ("Emergency",),
+        ("storage", "connected"): STORAGE_IDS,
+        ("storage", "arrival_soc"): STORAGE_IDS[1:],
+        ("note", "label"): ("Scenario",),
+    }
+    events = {}
+    for number, row in enumerate(rows, 1):
+        if not isinstance(row, list) or len(row) != 5 or any(not isinstance(cell, str) for cell in row):
+            raise ScenarioError(f"Event row {number}: expected five text cells.")
+        cells = [cell.strip() for cell in row]
+        if not any(cells):
+            continue
+        time, kind, name, prop, text = cells
+        match = re.fullmatch(r"D([1-5])\s+([0-2][0-9]):00", time, flags=re.I)
+        if not match or int(match[2]) >= 24:
+            raise ScenarioError(f"Event row {number}: use D1 00:00 through D5 23:00 at whole hours.")
+        hour = (int(match[1]) - 1) * 24 + int(match[2])
+        key = (kind, name, prop)
+        if name not in permitted.get((kind, prop), ()):
+            raise ScenarioError(f"Event row {number}: unsupported {kind} {name}.{prop}.")
+        if kind == "note":
+            if not text or len(text) > 100:
+                raise ScenarioError(f"Event row {number}: enter a note of 1 to 100 characters.")
+            value = text
+        else:
+            value = strict_json(text)
+            if prop in ("scale", "arrival_soc"):
+                lo, hi = (0, 10) if prop == "scale" else (10, 80)
+                if type(value) not in (int, float) or not math.isfinite(value) or not lo <= value <= hi:
+                    raise ScenarioError(f"Event row {number}: {prop} must be between {lo} and {hi}.")
+            elif type(value) is not bool:
+                raise ScenarioError(f"Event row {number}: expected true or false.")
+        group = events.setdefault(hour, {})
+        if key in group:
+            raise ScenarioError(f"Event row {number}: duplicate setting for {name}.{prop} at {time}.")
+        group[key] = value
+
+    if not events:
+        raise ScenarioError("The five-day event table is empty.")
+
+    state = {("grid", "GRID", "available"): True, ("grid", "GRID", "tie_closed"): True,
+             ("storage", "DESD1", "connected"): True}
+    state.update({("renewable", name, "scale"): 1.0 for name in ("PV1", "PV2", "WT1")})
+    state.update({("load", name, "eligible"): True for name in LOADS})
+    installed = {"DESD1"}
+    schedule = []
+    for hour in range(STORY_END_HOUR):
+        changes = events.get(hour, {})
+        state.update(changes)
+        arrivals = {name: value for (kind, name, prop), value in changes.items() if prop == "arrival_soc"}
+        if installed.intersection(arrivals):
+            raise ScenarioError(f"Hour {hour}: a battery can arrive only once.")
+        installed.update(arrivals)
+        connected = {name for name in STORAGE_IDS if state.get(("storage", name, "connected"), False)}
+        available = state["grid", "GRID", "available"]
+        tie_closed = state["grid", "GRID", "tie_closed"]
+        time = f"D{hour // 24 + 1} {hour % 24:02}:00"
+        if not connected <= installed:
+            raise ScenarioError(f"{time}: a battery cannot connect before its arrival.")
+        if tie_closed and not available:
+            raise ScenarioError(f"{time}: the grid tie cannot be closed while the grid is unavailable.")
+        schedule.append(dict(
+            arrivals={**({"DESD1": 50} if hour == 0 else {}), **arrivals}, connected_storage=connected,
+            grid_available=available, grid_tie_closed=tie_closed,
+            renewable_factors={name: state["renewable", name, "scale"] for name in ("PV1", "PV2", "WT1")},
+            eligible={name: state["load", name, "eligible"] for name in LOADS},
+            generators={name: state.get(("generator", name, "available"), False) for name in ("Gen1", "Gen2")},
+            standby_allowed=state.get(("generator", "Emergency", "standby_allowed"), False),
+            event_label=changes.get(("note", "Scenario", "label"), "Event settings changed" if changes else ""),
+        ))
+    return schedule
