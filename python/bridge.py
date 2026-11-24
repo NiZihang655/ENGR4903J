@@ -158,6 +158,15 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
             if not isinstance(message, dict) or set(message) != {"operation", "scenario"}:
                 raise ScenarioError("request requires exactly operation and scenario")
             operation = message["operation"]
+            if operation == "storyline":
+                from project_config import ROOT
+
+                rows = strict_json((ROOT / "config/recovery_storyline.json").read_text(encoding="utf-8"))
+                self.send_response({
+                    "status": "storyline_preview", "terminal": True, "simulation_executed": False,
+                    "storyline_rows": rows,
+                })
+                return
             if operation in ("edit_profile", "load_profile", "default_profile"):
                 self.profile_operation = True
                 acquired = self.server.run_lock.acquire(blocking=False)
@@ -173,7 +182,7 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
                 self.send_response(actions[operation]())
                 return
             if operation not in ("validate", "prepare", "run", "results"):
-                raise ScenarioError("operation must be validate, prepare, run or results")
+                raise ScenarioError("operation must be storyline, validate, prepare, run or results")
             scenario = message["scenario"]
             if isinstance(scenario, dict) and scenario.get('input_format') == 'table_v1':
                 from scenario import normalize

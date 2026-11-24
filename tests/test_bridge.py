@@ -52,6 +52,31 @@ class BridgeTests(unittest.TestCase):
         self.assertFalse(result[0]["simulation_executed"])
         self.assertEqual(self.calls, [])
 
+    def test_storyline_preview_does_not_create_jobs_or_change_playback(self):
+        from unittest.mock import patch
+        from service import version_response
+
+        # Preview is available while the operator is editing an incomplete table.
+        response, = submit({}, "storyline", self.port)
+        self.assertEqual(response["status"], "storyline_preview")
+        self.assertFalse(response["simulation_executed"])
+        self.assertEqual(len(response["storyline_rows"]), 16)
+        self.assertEqual(
+            [row[0] for row in response["storyline_rows"] if row[0].startswith("D3")],
+            ["D3 07:00", "D3 08:00", "D3 09:00", "D3 18:00"],
+        )
+        with (
+            patch("results_view.native_results", return_value={"native_results_updated": True}),
+            patch("service.invalidate") as invalidate,
+            patch("service.publish") as publish,
+        ):
+            adapted = version_response(response)
+        self.assertFalse(adapted["result_available"])
+        invalidate.assert_not_called()
+        publish.assert_not_called()
+        self.assertEqual(self.calls, [])
+        self.assertEqual(list(Path(self.temp.name).iterdir()), [])
+
     def test_health_check_does_not_create_jobs_or_change_current_commands(self):
         from unittest.mock import patch
         from service import version_response

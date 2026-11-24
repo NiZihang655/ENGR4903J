@@ -41,7 +41,7 @@ def main():
     assert response.get('result_day_end_available')
     summary=response['result_day_end']
     fmt=lambda value:'--' if value is None else f'{value:.3f}'
-    expected_table=[
+    expected_table=[['Day / storage','Actual SOC (%)','Target SOC (%)','Difference (pp)']]+[
         [f"Day {summary['day']} / {row['id']}",fmt(row['final_soc_percent']),
          fmt(row['target_soc_percent']),fmt(row['deviation_pp'])]
         for row in summary['storage']]

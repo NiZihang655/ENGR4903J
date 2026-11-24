@@ -41,7 +41,11 @@ def native_results(response):
             vi.SetControlValue(label,rows or ((),))
         summary=response.get('result_day_end',{}) if available else {}
         table=[]
-        if summary:
+        if response.get('status') == 'storyline_preview':
+            table.append(('Five-day preview', 'Planned event', 'Planned state', 'Expected check'))
+            table.extend(tuple(row) for row in response['storyline_rows'])
+        elif summary:
+            table.append(('Day / storage', 'Actual SOC (%)', 'Target SOC (%)', 'Difference (pp)'))
             for row in summary['storage']:
                 fmt=lambda v:'--' if v is None else f'{v:.3f}'
                 table.append((f"Day {summary['day']} / {row['id']}",fmt(row['final_soc_percent']),

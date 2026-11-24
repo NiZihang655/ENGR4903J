@@ -132,6 +132,8 @@ def version_response(value):
     if response.get('terminal'):
         from results_view import native_results
         response.update(native_results(response))
+    if response.get('status') == 'storyline_preview':
+        return {**response, 'server_version': version(), 'server_root': str(ROOT), 'server_pid': os.getpid()}
     if response.get('terminal') and response.get('status') in ('completed','results'):
         response.update(publish(response))
     elif response.get('status') not in ('ready',):

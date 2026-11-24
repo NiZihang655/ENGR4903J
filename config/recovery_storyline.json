@@ -1,0 +1,18 @@
+[
+  ["D1 00:00", "Normal operation", "Grid connected", "Demand baseline"],
+  ["D1 08:00", "Rainstorm", "PV1 50%; PV2 off", "WT1 storm forecast"],
+  ["D1 16:00", "Flooding", "DESD1 isolated", "Record SOC"],
+  ["D2 06:00", "Regional outage", "Grid, PV1, WT1 off", "All four loads out"],
+  ["D2 18:00", "Hospital surveyed", "Connection ready", "Hospital still out"],
+  ["D3 07:00", "Equipment arrives", "Gen1 and DESD3", "Hospital still out"],
+  ["D3 08:00", "Island bus ready", "Gen1 ready", "Hospital still out"],
+  ["D3 09:00", "Hospital pickup", "Critical load allowed", "Verify served power"],
+  ["D3 18:00", "Evening demand", "Hospital island", "Check supply and SOC"],
+  ["D4 06:00", "Expand island", "Gen2 and DESD2", "CommCenter eligible"],
+  ["D4 10:00", "PV1 restored", "Area 1 route open", "Check spare power"],
+  ["D4 15:00", "Area 2 route open", "WT1 and DESD4", "Check spare power"],
+  ["D5 07:00", "Grid available", "Tie still open", "Island supplies loads"],
+  ["D5 09:00", "Reconnection", "Tie closure allowed", "Verify grid exchange"],
+  ["D5 12:00", "Repairs complete", "PV2 and DESD1", "Gen standby if able"],
+  ["D5 23:00-24:00", "End-of-day check", "All four loads served", "Target: 0 missing Wh"]
+]

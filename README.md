@@ -8,6 +8,12 @@
 
 ## 中文使用说明
 
+### 五天恢复剧本预览
+
+在 **Day Simulation** 的 **Action** 输入 `storyline` 并提交。状态出现 `storyline_preview` 后，切到 **Results**，滚动 **Scenario timeline / storage summary** 表查看五天的 16 个计划时点。第三天的设备到场、母线就绪、医院允许接入分三行显示。
+
+预览用于查看剧情，表内状态和检查项是场景预设。实际计算仍使用单日事件表，依次提交 `validate` 和 `run`。提交 `results` 可重新显示匹配的已完成单日结果和日末 SOC。
+
 ### 1. 准备环境
 
 需要 Windows、64 位 Python 3.11、LabVIEW 2026，以及已授权的 MATLAB R2026a 或 R2026b。MATLAB 需要 Simulink、Stateflow、Simscape、Simscape Electrical 和 MATLAB Engine for Python。已有原生运行记录使用 R2026a，R2026b 需要在目标电脑上验证。
