@@ -156,7 +156,8 @@ class SavedResultsRunner:
 
 def version_response(value):
     if value.get("recovery_operation"):
-        response = dict(value, result_available=False, commands_available=False)
+        response = dict(value, result_available=False)
+        response.setdefault("commands_available", False)
         if response.get("status") == "recovery_completed":
             from results_view import native_results
             response.update(native_results(response))

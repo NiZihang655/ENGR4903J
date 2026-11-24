@@ -34,6 +34,12 @@ D1 08:00 起 PV1 降至 50%，PV2 退出，风电预测按 1.25 倍并限于额�
 
 输入预测与逐小时结果保存在 `runs/<job-id>/`。五天图表直接写入 LabVIEW Results，横轴第 0 分钟对应 D1 00:00。详细结果文件为 `recovery_result.json`。
 
+### 五天沙盘回放
+
+保持 **Current Task Playback (TXT)** 关闭。在 **Day Simulation** 提交 `stage_five_day`，把最近一份五天试算结果转换为沙盘指令。看到 `five_day_staged` 与 **FIVE-DAY TXT READY** 后，才打开 **Current Task Playback (TXT)** 开始现场发送。默认回放 120 秒，每个仿真小时对应 1 秒。重新启动控制台后可再次提交 `stage_five_day`，无需重算。
+
+建筑按实供点亮，主网灯带 115 按模型进口功率显示，其他馈线为示意。五天模型只计算 SOC，OLED 电压字段用 0 表示缺测。任务目录中的 `playback_timeline.json` 可用于按时间核对关键灯光。
+
 ### 1. 准备环境
 
 需要 Windows、64 位 Python 3.11、LabVIEW 2026，以及已授权的 MATLAB R2026a 或 R2026b。MATLAB 需要 Simulink、Stateflow、Simscape、Simscape Electrical 和 MATLAB Engine for Python。已有原生运行记录使用 R2026a，R2026b 需要在目标电脑上验证。

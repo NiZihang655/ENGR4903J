@@ -83,5 +83,8 @@ def publish(response):
  snapshot={**manifest,'source_commands_file':str(file),'integrated_commands_file':str(ROOT/'runtime/current_commands.txt')}
  atomic(ROOT/'runtime/current_task.json',json.dumps(snapshot,ensure_ascii=False,indent=2).encode('utf-8'))
  atomic(ROOT/'runs/latest_commands.json',json.dumps(manifest,ensure_ascii=False,indent=2).encode('utf-8'))
- notify_native('CURRENT JOB: '+response['job_id']+' | '+str(manifest['total_wait_ms']/1000)+' s | '+str(manifest['command_count'])+' commands. Static 5-day image is a reference only.')
+ if manifest.get('playback_kind') == 'five_day_recovery':
+  notify_native(f"FIVE-DAY TXT READY | {manifest['total_wait_ms']/1000:g} s | {manifest['command_count']} commands | {response['job_id'][:8]}")
+ else:
+  notify_native('CURRENT JOB: '+response['job_id']+' | '+str(manifest['total_wait_ms']/1000)+' s | '+str(manifest['command_count'])+' commands. Static 5-day image is a reference only.')
  return dict(integrated_commands_file=str(ROOT/'runtime/current_commands.txt'),current_task_file=str(ROOT/'runtime/current_task.json'))

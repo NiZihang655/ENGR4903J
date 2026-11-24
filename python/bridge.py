@@ -160,6 +160,19 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
             if not isinstance(message, dict) or set(message) != {"operation", "scenario"}:
                 raise ScenarioError("request requires exactly operation and scenario")
             operation = message["operation"]
+            if operation == "stage_five_day":
+                from recovery_playback import stage_latest_five_day
+
+                self.recovery_operation = True
+                acquired = self.server.run_lock.acquire(blocking=False)
+                if not acquired:
+                    self.send_response(dict(status="busy", terminal=True, simulation_executed=False))
+                    return
+                result = stage_latest_five_day(self.server.output_root)
+                staged = "integrated_commands_file" in result
+                self.send_response(dict(status="five_day_staged" if staged else "five_day_playback_busy",
+                                        terminal=True, simulation_executed=False, commands_available=staged, **result))
+                return
             if operation in ("run_recovery", "run_expansion", "run_five_days"):
                 self.recovery_operation = True
                 run_recovery = getattr(self.server.runner, "run_recovery", None)
@@ -205,7 +218,7 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
                 self.send_response(actions[operation]())
                 return
             if operation not in ("validate", "prepare", "run", "results"):
-                raise ScenarioError("operation must be storyline, run_recovery, run_expansion, run_five_days, validate, prepare, run or results")
+                raise ScenarioError("operation must be storyline, run_recovery, run_expansion, run_five_days, stage_five_day, validate, prepare, run or results")
             scenario = message["scenario"]
             if isinstance(scenario, dict) and scenario.get('input_format') == 'table_v1':
                 from scenario import normalize

@@ -31,12 +31,13 @@ def read_commands(path):
     return rows
 
 
-def _parameters(records,topology):
+def _parameters(records,topology, *, branch_flows=None, building_records=None):
     commands={}
     for edge,cfg in topology['feeders'].items():
         f,t=cfg['from'],cfg['to']
         p=mapping.map_feeder(cfg,records[f],topology['nodes'][f]['type'],
-                             records[t],topology['nodes'][t]['type'],display=topology['feeder_display'])
+                             records[t],topology['nodes'][t]['type'],
+                             branch_flow_w=(branch_flows or {}).get(edge),display=topology['feeder_display'])
         # Legacy mapping used 1=forward; the manual specifies 0=forward.
         direction=topology['direction_forward'] if p.direction==1 else 1-topology['direction_forward']
         commands[int(cfg['device_id'].removeprefix('LED'))]=(direction,p.color,p.brightness,p.length,p.speed)
@@ -49,7 +50,7 @@ def _parameters(records,topology):
         elif cfg['type']=='WT':
             p=mapping.map_wind_turbine(records[name],cfg)
             commands[int(cfg['device_id'].removeprefix('WT'))]=(p.speed,0,0,0,0)
-    a,b=mapping.map_io_bitmask(records,topology)
+    a,b=mapping.map_io_bitmask(records if building_records is None else building_records,topology)
     commands[int(topology['io_device']['device_id'])]=(a,b,0,0,0)
     return commands
 
