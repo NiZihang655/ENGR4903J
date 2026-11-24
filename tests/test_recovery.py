@@ -1,6 +1,6 @@
 import unittest
 
-from recovery import hospital_island, island_expansion
+from recovery import five_day_recovery, hospital_island, island_expansion
 
 
 class RecoveryTests(unittest.TestCase):
@@ -57,3 +57,41 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(samples["D4 14:00"]["source_w"]["WT1"], 0)
         self.assertEqual(samples["D4 15:00"]["source_w"]["WT1"], 1050)
         self.assertEqual(report["first_full_supply"]["ResArea2"], "D4 15:00")
+
+    def test_five_days_track_grid_readiness_connection_and_normal_operation(self):
+        forecast = [[1000.0] * 24] * 4
+        report = five_day_recovery(forecast, [[1000.0] * 24] * 2, [[400.0] * 24])
+        rows = {row["time"]: row for row in report["samples"]}
+        self.assertEqual(len(rows), 120)
+        self.assertEqual(rows["D1 08:00"]["source_w"]["PV1"], 500)
+        self.assertEqual(rows["D1 08:00"]["source_w"]["PV2"], 0)
+        self.assertEqual(rows["D1 08:00"]["source_w"]["WT1"], 500)
+        self.assertTrue(all(row["grid_exchange_w"] == 0 for row in report["samples"][30:105]))
+        self.assertTrue(rows["D5 07:00"]["grid_available"])
+        self.assertFalse(rows["D5 07:00"]["grid_tie_closed"])
+        self.assertTrue(rows["D5 09:00"]["grid_tie_closed"])
+        self.assertGreater(rows["D5 09:00"]["grid_exchange_w"], 0)
+        self.assertFalse(rows["D5 09:00"]["emergency_gens_in_standby"])
+        self.assertTrue(rows["D5 12:00"]["emergency_gens_in_standby"])
+        self.assertEqual(report["restoration_summary"], {
+            "full_service_restored": "D4 15:00", "grid_import_resumed": "D5 09:00",
+            "normal_operation_resumed": "D5 12:00", "normal_operation_at_end": True,
+            "end_hour_unserved_wh": 0,
+        })
+        for row in rows.values():
+            self.assertAlmostEqual(sum(row["source_w"].values()), sum(row["served_w"].values()))
+
+    def test_repairs_preserve_desd1_energy_and_gens_stay_available_if_needed(self):
+        forecasts = [[1000.0] * 24, [19_000.0] * 24, [1000.0] * 24, [1000.0] * 24]
+        report = five_day_recovery(forecasts, [[0.0] * 24] * 2, [[0.0] * 24])
+        rows = {row["time"]: row for row in report["samples"]}
+        isolated = rows["D1 16:00"]
+        repaired = rows["D5 12:00"]
+        self.assertNotIn("DESD1", isolated["connected_storage"])
+        self.assertIn("DESD1", repaired["connected_storage"])
+        self.assertLess(isolated["soc_start_percent"]["DESD1"], 50)
+        self.assertEqual(repaired["soc_start_percent"]["DESD1"], isolated["soc_start_percent"]["DESD1"])
+        self.assertFalse(repaired["emergency_gens_in_standby"])
+        self.assertEqual(repaired["grid_exchange_w"], 20_000)
+        self.assertEqual(repaired["source_w"]["Gen1"], 2000)
+        self.assertFalse(report["restoration_summary"]["normal_operation_at_end"])

@@ -60,9 +60,12 @@ class LatestRunner(MatlabRunner):
         self.engine.addpath(str(source),nargout=0)
         self.engine.cd(str(source),nargout=0)
 
-    def run_recovery(self, output_dir, progress, *, expansion=False):
+    def run_recovery(self, output_dir, progress, *, operation="run_recovery"):
         from forecast_editor import selected_digest, snapshot
-        from recovery import hospital_island, island_expansion, plot_fields
+        from recovery import five_day_recovery, hospital_island, island_expansion, plot_fields
+
+        calculate = {"run_recovery": hospital_island, "run_expansion": island_expansion,
+                     "run_five_days": five_day_recovery}[operation]
 
         progress("recovery_loading_forecast", {})
         self._ensure_engine(progress)
@@ -76,9 +79,9 @@ class LatestRunner(MatlabRunner):
         output_dir.mkdir(parents=True, exist_ok=False)
         frozen_forecast = output_dir / "forecast_input.mat"
         frozen_forecast.write_bytes(data)
-        fields = ("Load_profile", "PV_profile", "WT_profile") if expansion else ("Load_profile",)
+        fields = ("Load_profile",) if operation == "run_recovery" else ("Load_profile", "PV_profile", "WT_profile")
         matrices = self.engine.load(str(frozen_forecast), *fields, nargout=1)
-        report = island_expansion(*(matrices[field] for field in fields)) if expansion else hospital_island(matrices["Load_profile"])
+        report = calculate(*(matrices[field] for field in fields))
         plots = plot_fields(report)
         report["forecast_sha256"] = forecast_digest
         report["forecast_source"] = "selected_profile" if digest else "project_baseline"
@@ -157,6 +160,10 @@ def version_response(value):
         if response.get("status") == "recovery_completed":
             from results_view import native_results
             response.update(native_results(response))
+            # Results are sent to the VI controls locally. The five-day plots
+            # can exceed the TCP frame limit when packed as text.
+            if response["recovery"]["schema"] == "five_day_recovery_hourly_v1":
+                response = {key: value for key, value in response.items() if not key.startswith("plot_")}
         return {**response, "server_version": version(), "server_root": str(ROOT), "server_pid": os.getpid()}
     if value.get('profile_operation'):
         return {**value, 'server_version': version(), 'server_root': str(ROOT), 'server_pid': os.getpid()}

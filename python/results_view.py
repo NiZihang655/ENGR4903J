@@ -31,6 +31,31 @@ def expansion_rows(report):
     return rows
 
 
+def five_day_rows(report):
+    rows = [('Five-day model', 'Grid (kW)', 'Unserved (kWh)', 'Operating state')]
+    milestones = {
+        'D1 00:00': 'Grid connected', 'D1 08:00': 'Storm', 'D1 16:00': 'DESD1 isolated',
+        'D2 06:00': 'Regional outage', 'D3 09:00': 'Hospital pickup', 'D4 06:00': 'CommCenter eligible',
+        'D4 10:00': 'Area 1 eligible', 'D4 15:00': 'Area 2 eligible', 'D5 07:00': 'Available / tie open',
+        'D5 09:00': 'Tie closed', 'D5 12:00': 'PV2 / DESD1 restored', 'D5 23:00': 'Day-end check',
+    }
+    for sample in report['samples']:
+        time = sample['time']
+        if time in milestones:
+            missing = sum(sample['demand_w'][load] - sample['served_w'][load] for load in report['load_priority'])
+            rows.append((time, f"{sample['grid_exchange_w'] / 1000:.3f}",
+                         f'{missing / 1000:.3f}', milestones[time]))
+    summary = report['restoration_summary']
+    rows.extend([
+        ('Sustained full service', summary['full_service_restored'] or '--', '', ''),
+        ('Grid import resumed', summary['grid_import_resumed'] or '--', '', ''),
+        ('Normal operation', summary['normal_operation_resumed'] or '--', '',
+         'At day end' if summary['normal_operation_at_end'] else 'Pending at day end'),
+        ('Total unserved', '', f"{sum(report['unserved_wh'].values()) / 1000:.3f}", 'Five days'),
+    ])
+    return rows
+
+
 def native_results(response):
     """Return presentation status; a missing VI must not alter a simulation result."""
     import subprocess
@@ -58,7 +83,9 @@ def native_results(response):
             vi.SetControlValue(label,rows or ((),))
         summary=response.get('result_day_end',{}) if available else {}
         table=[]
-        if recovery and recovery['schema'] == 'island_expansion_hourly_v1':
+        if recovery and recovery['schema'] == 'five_day_recovery_hourly_v1':
+            table = five_day_rows(recovery)
+        elif recovery and recovery['schema'] == 'island_expansion_hourly_v1':
             table = expansion_rows(recovery)
         elif recovery:
             table.append(('D2-D3 hourly model', 'Demand (kW)', 'Served (kW)', 'DESD3 SOC (%)'))
