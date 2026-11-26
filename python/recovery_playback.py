@@ -203,9 +203,13 @@ def export_five_day_commands(result_file, *, duration_ms=None):
                     source_hashes={result_file.name: report_hash, "forecast_input.mat": report["forecast_sha256"]},
                     physical_simulation_executed=False,
                     dispatch_source=report.get("dispatch_source", "hourly_recovery_model"),
+                    event_row_count=len(report["event_table"]),
                     connection_notice=dict(hue=COLOR_BLUE, max_lead_hours=NOTICE_HOURS),
                     feeder_fade_ms=FADE_STEPS_MS,
                     limitations=["Feeder directions are display proxies.", "OLED voltage is unavailable and sent as zero."])
+    if report.get("daily_soc"):
+        manifest["storage_discharge_kwh"] = math.fsum(
+            battery["discharge_kwh"] for day in report["daily_soc"] for battery in day["storage"].values())
     write_json(folder / "commands_manifest.json", manifest)
     write_json(folder / "playback_timeline.json", timeline)
     return manifest
