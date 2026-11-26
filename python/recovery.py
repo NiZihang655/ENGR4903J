@@ -172,6 +172,20 @@ def plot_fields(report):
     def signed_power(row, name):
         return -row["served_w"][name] if name in LOADS else row["source_w"].get(name, 0.0)
 
+    # LabVIEW uses a one-minute index. Include the final endpoint, and leave
+    # gaps before arrival. Interpolate only within each hourly energy balance.
+    soc_rows = []
+    for name in STORAGE_IDS:
+        series = []
+        for sample in samples:
+            start = sample["soc_start_percent"].get(name, math.nan)
+            end = sample["soc_end_percent"].get(name, math.nan)
+            series.extend(start + (end - start) * minute / 60 for minute in range(60))
+        series.append(samples[-1]["soc_end_percent"].get(name, math.nan))
+        soc_rows.append(series)
+
     rows = [per_minute([signed_power(row, name) for row in samples]) for name in ALL_POWER_NODES]
     return dict(plot_load3_tsv=_tsv(demand, supply),
-                plot_all_power_tsv=_tsv(*rows))
+                plot_all_power_tsv=_tsv(*rows),
+                plot_soc_tsv=_tsv(*soc_rows),
+                result_soc_available=True, result_soc_unit="percent")
