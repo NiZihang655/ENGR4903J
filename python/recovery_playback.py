@@ -15,6 +15,13 @@ PLAYBACK_KIND = "five_day_recovery"
 NOTICE_HOURS = 2
 NOTICE_LENGTH = 12
 FADE_STEPS_MS = (200, 500)
+# Feeder cues follow the sand table geometry. CommCenter shares the Gen2 site.
+NOTICE_FEEDERS = {
+    "GRID": 115, "Gen1": 109, "Gen2": 104,
+    "Hospital": 109, "CommCenter": 106, "ResArea1": 114, "ResArea2": 102,
+    "PV1": 110, "PV2": 113, "WT1": 102,
+    "DESD1": 112, "DESD2": 108, "DESD3": 107, "DESD4": 101,
+}
 
 
 def _hour_parameters(sample, topology):
@@ -80,32 +87,28 @@ def _connection_notices(table):
     schedule = compile_event_table(table)
     notices = [{} for _ in schedule]
 
-    def connections(step):
-        eligible = step["eligible"]
-        renewables = step["renewable_factors"]
-        return {
-            102: eligible["ResArea2"] and renewables["WT1"] > 0,
-            104: all(step["generators"].values()),
-            109: eligible["Hospital"] and step["generators"]["Gen1"],
-            112: eligible["ResArea1"] and "DESD1" in step["connected_storage"],
-            113: eligible["ResArea1"] and renewables["PV2"] > 0,
-            114: eligible["ResArea1"] and eligible["Hospital"],
-            115: step["grid_tie_closed"],
-        }
-
-    states = [connections(step) for step in schedule]
+    states = [
+        {"GRID": step["grid_tie_closed"], **step["generators"], **step["eligible"],
+         **{name: scale > 0 for name, scale in step["renewable_factors"].items()},
+         **{name: name in step["connected_storage"] for name in STORAGE_IDS}}
+        for step in schedule
+    ]
     for hour, (before, upcoming) in enumerate(zip(states, states[1:]), start=1):
-        for feeder, connected in upcoming.items():
-            if not connected or before[feeder]:
+        forming_island = upcoming["Gen1"] and not (before["Gen1"] or before["GRID"])
+        for name, feeder in NOTICE_FEEDERS.items():
+            if not upcoming[name] or before[name]:
                 continue
             for lead in range(1, min(NOTICE_HOURS, hour) + 1):
                 index = hour - lead
                 step = schedule[index]
-                ready = (step["grid_available"] if feeder == 115 else
-                         step["generators"]["Gen1"] or step["grid_tie_closed"])
-                just_opened = index > 0 and states[index - 1][feeder]
-                if ready and not states[index][feeder] and not just_opened:
-                    notices[index][feeder] = lead
+                # These are visual cues. Allow a one-hour preparation cue for
+                # the sources forming the island before its bus is energized.
+                preparing_island = lead == 1 and forming_island and (name == "Gen1" or name in STORAGE_IDS)
+                ready = (step["grid_available"] if name == "GRID" else
+                         states[index]["Gen1"] or states[index]["GRID"] or preparing_island)
+                just_opened = index > 0 and states[index - 1][name]
+                if ready and not states[index][name] and not just_opened:
+                    notices[index].setdefault(feeder, {})[name] = lead
     return notices
 
 
@@ -164,11 +167,13 @@ def export_five_day_commands(result_file, *, duration_ms=None):
         if set(commands) != DEVICE_IDS:
             raise ValueError("Unexpected sandbox device mapping.")
         active_notices = {}
-        for feeder, lead in notices[hour].items():
+        notice_targets = {}
+        for feeder, targets in notices[hour].items():
             if commands[feeder][2] == 0:
                 commands[feeder] = (topology["direction_forward"], COLOR_BLUE, LED_BRIGHTNESS_MIN,
                                     NOTICE_LENGTH, LED_SPEED_MAX)
-                active_notices[feeder] = lead
+                active_notices[feeder] = min(targets.values())
+                notice_targets[feeder] = targets
         start_ms = round(hour * duration / STORY_END_HOUR)
         wait = round((hour + 1) * duration / STORY_END_HOUR) - start_ms
         lines.append(f"# {sample['time']} | playback {start_ms} ms")
@@ -180,6 +185,7 @@ def export_five_day_commands(result_file, *, duration_ms=None):
             command_count += len(frame)
         timeline.append(dict(time=sample["time"], playback_ms=start_ms,
                              connection_notice_hours=active_notices,
+                             connection_notice_targets=notice_targets,
                              feeder_fade_devices=list(frames[-1][1]) if len(frames) > 1 else [],
                              building_bytes=commands[91][:2], grid_led_brightness=commands[115][2],
                              hospital_led_brightness=commands[109][2]))

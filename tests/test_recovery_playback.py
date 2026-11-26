@@ -1,10 +1,11 @@
+import json
 import tempfile
 import unittest
 from collections import defaultdict
 from pathlib import Path
 
 from recovery import five_day_recovery
-from recovery_events import default_event_table
+from recovery_events import daily_soc_event_table, default_event_table
 from recovery_playback import export_five_day_commands
 from sandbox import DEVICE_IDS, read_commands, sha
 from scenario import write_json
@@ -20,6 +21,39 @@ def timed_frames(rows):
 
 
 class RecoveryPlaybackTests(unittest.TestCase):
+    def test_daily_soc_preset_preannounces_every_planned_connection(self):
+        loads = [[200.0] * 24, [500.0] * 24, [1000.0] * 24, [5500.0] * 24]
+        loads[3][15] = 7000
+        report = five_day_recovery(loads, [[500.0] * 24] * 2, [[100.0] * 24],
+                                   event_table=daily_soc_event_table())
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            forecast = folder / "forecast_input.mat"
+            forecast.write_bytes(b"fixture")
+            report["forecast_sha256"] = sha(forecast)
+            path = folder / "recovery_result.json"
+            write_json(path, report)
+            export_five_day_commands(path)
+            timeline = json.loads((folder / "playback_timeline.json").read_text())
+            frames = timed_frames(read_commands(folder / "commands.txt"))
+            actual = set()
+            for hour, row in enumerate(timeline):
+                for feeder, targets in row["connection_notice_targets"].items():
+                    self.assertEqual(frames[row["playback_ms"]][int(feeder)][1:3], (160, 80))
+                    actual.update((timeline[hour + lead]["time"], name, int(feeder))
+                                  for name, lead in targets.items())
+            self.assertEqual(actual, {
+                ("D3 08:00", "Gen1", 109), ("D3 08:00", "DESD3", 107),
+                ("D3 09:00", "Hospital", 109), ("D3 15:00", "CommCenter", 106),
+                ("D4 06:00", "CommCenter", 106), ("D4 06:00", "DESD2", 108), ("D4 06:00", "Gen2", 104),
+                ("D4 10:00", "PV1", 110), ("D4 10:00", "ResArea1", 114),
+                ("D4 15:00", "DESD4", 101), ("D4 15:00", "ResArea2", 102), ("D4 15:00", "WT1", 102),
+                ("D5 09:00", "GRID", 115), ("D5 12:00", "DESD1", 112), ("D5 12:00", "PV2", 113),
+            })
+            self.assertEqual(frames[55_000][91], (0, 0, 0, 0, 0))
+            self.assertEqual(frames[103_000][91][1] & 32, 0)
+            self.assertEqual(frames[84_000][108][1], 96)
+
     def test_editing_reconnection_time_moves_the_grid_led_in_txt(self):
         table = default_event_table()
         for row in table:
