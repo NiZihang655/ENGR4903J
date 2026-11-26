@@ -73,6 +73,14 @@ def five_day_rows(report):
          'At day end' if summary['normal_operation_at_end'] else 'Pending at day end'),
         ('Total unserved', '', f"{sum(report['unserved_wh'].values()) / 1000:.3f}", 'Five days'),
     ])
+    if report.get('daily_soc'):
+        rows.append(('Daily storage SOC', 'Charge (kWh)', 'Discharge (kWh)', 'End SOC by device (%)'))
+        for day in report['daily_soc']:
+            storage = day['storage']
+            charged = sum(entry['charge_kwh'] for entry in storage.values())
+            discharged = sum(entry['discharge_kwh'] for entry in storage.values())
+            ending = ', '.join(f"{name} {entry['end_soc_percent']:.2f}" for name, entry in sorted(storage.items()))
+            rows.append((f"D{day['day']} end", f'{charged:.2f}', f'{discharged:.2f}', ending))
     return rows
 
 

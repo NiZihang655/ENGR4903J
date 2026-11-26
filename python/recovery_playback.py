@@ -2,15 +2,19 @@
 import math
 from pathlib import Path
 
+from device_mapping import COLOR_BLUE, LED_BRIGHTNESS_MIN, LED_SPEED_MAX
 from integrated_playback import atomic, publish
 from project_config import ROOT, settings
-from recovery_events import LOADS, STORY_END_HOUR
+from recovery_events import LOADS, STORY_END_HOUR, compile_event_table
 from sandbox import DEVICE_IDS, _parameters, read_commands, sha
-from scenario import ScenarioError, strict_json, write_json
+from scenario import STORAGE_IDS, ScenarioError, strict_json, write_json
 
 
 SCHEMA = "five_day_recovery_hourly_v1"
 PLAYBACK_KIND = "five_day_recovery"
+NOTICE_HOURS = 2
+NOTICE_LENGTH = 12
+FADE_STEPS_MS = (200, 500)
 
 
 def _hour_parameters(sample, topology):
@@ -19,10 +23,15 @@ def _hour_parameters(sample, topology):
     caps = sample["source_capacity_w"]
     soc = sample["soc_start_percent"]
     grid_w = sample["grid_exchange_w"]
-    values = [*sources.values(), *served.values(), *sample["demand_w"].values(), grid_w]
+    values = [*(power for name, power in sources.items() if name not in STORAGE_IDS),
+              *served.values(), *sample["demand_w"].values(), grid_w]
     if any(not math.isfinite(value) or value < 0 for value in values):
         raise ValueError("Recovery power must be finite and nonnegative.")
-    if (not math.isclose(sum(sources.values()), sum(served.values()), abs_tol=1e-6)
+    for name in STORAGE_IDS:
+        power = sources[name]
+        if not math.isfinite(power) or (power != 0 and name not in sample["connected_storage"]):
+            raise ValueError(f"Invalid storage power for {name} at {sample['time']}.")
+    if (not math.isclose(math.fsum(sources.values()), math.fsum(served.values()), abs_tol=1e-6)
             or any(served[name] > sample["demand_w"][name] + 1e-6 for name in LOADS)
             or not math.isclose(sources["GRID"], grid_w, abs_tol=1e-6)
             or (not sample["grid_tie_closed"] and grid_w > 0)):
@@ -34,7 +43,7 @@ def _hour_parameters(sample, topology):
         power = served[name] if kind == "Load" else sources[name]
         lit = power > deadband
         if kind == "DESD":
-            lit = name in sample["connected_storage"] or name in sample.get("storage_arrivals", ())
+            lit = name in sample["connected_storage"]
             battery_soc = soc.get(name, 0)
             if not math.isfinite(battery_soc) or not 0 <= battery_soc <= 100:
                 raise ValueError(f"Invalid SOC for {name}.")
@@ -57,7 +66,69 @@ def _hour_parameters(sample, topology):
     flows = {"115": grid_w}
     if not sample["grid_tie_closed"] and not any(sample["load_eligible"][name] for name in LOADS[1:]):
         flows["109"] = sources["Gen1"]
+    # During charging, use the battery's signed power for the direction cue.
+    # Endpoint injections can both be negative on a load-to-battery strip.
+    for edge, feeder in topology["feeders"].items():
+        for endpoint, direction in (("from", 1), ("to", -1)):
+            name = feeder[endpoint]
+            if name in STORAGE_IDS and sources[name] < 0:
+                flows[edge] = direction * sources[name]
     return _parameters(records, topology, branch_flows=flows, building_records=lights)
+
+
+def _connection_notices(table):
+    schedule = compile_event_table(table)
+    notices = [{} for _ in schedule]
+
+    def connections(step):
+        eligible = step["eligible"]
+        renewables = step["renewable_factors"]
+        return {
+            102: eligible["ResArea2"] and renewables["WT1"] > 0,
+            104: all(step["generators"].values()),
+            109: eligible["Hospital"] and step["generators"]["Gen1"],
+            112: eligible["ResArea1"] and "DESD1" in step["connected_storage"],
+            113: eligible["ResArea1"] and renewables["PV2"] > 0,
+            114: eligible["ResArea1"] and eligible["Hospital"],
+            115: step["grid_tie_closed"],
+        }
+
+    states = [connections(step) for step in schedule]
+    for hour, (before, upcoming) in enumerate(zip(states, states[1:]), start=1):
+        for feeder, connected in upcoming.items():
+            if not connected or before[feeder]:
+                continue
+            for lead in range(1, min(NOTICE_HOURS, hour) + 1):
+                index = hour - lead
+                step = schedule[index]
+                ready = (step["grid_available"] if feeder == 115 else
+                         step["generators"]["Gen1"] or step["grid_tie_closed"])
+                just_opened = index > 0 and states[index - 1][feeder]
+                if ready and not states[index][feeder] and not just_opened:
+                    notices[index][feeder] = lead
+    return notices
+
+
+def _feeder_fade(commands, previous, wait_ms):
+    if wait_ms < 3:
+        return [(0, commands)]
+    first = commands.copy()
+    intermediate, final = {}, {}
+    for device in range(101, 116):
+        direction, hue, brightness, length, speed = commands[device]
+        old = previous.get(device)
+        if brightness <= 1 or hue == COLOR_BLUE or (old and old[2] and old[1] != COLOR_BLUE):
+            continue
+        low = min(brightness - 1, max(1, old[2] if old and old[2] else round(brightness * 0.25)))
+        mid = low + (brightness - low) // 2
+        first[device] = (direction, hue, low, length, speed)
+        intermediate[device] = (direction, hue, mid, length, speed)
+        final[device] = commands[device]
+    if not final:
+        return [(0, commands)]
+    full_ms = min(FADE_STEPS_MS[1], wait_ms - 1)
+    mid_ms = min(FADE_STEPS_MS[0], full_ms // 2)
+    return [(0, first), (mid_ms, intermediate), (full_ms, final)]
 
 
 def export_five_day_commands(result_file, *, duration_ms=None):
@@ -77,29 +148,47 @@ def export_five_day_commands(result_file, *, duration_ms=None):
         raise ValueError("Playback requires at least one millisecond per event hour.")
     config_file = ROOT / "config/sandbox.json"
     topology = strict_json(config_file.read_text(encoding="utf-8"))
+    notices = _connection_notices(report["event_table"])
     report_hash = sha(result_file)
     lines = [f"# Five-day recovery display | job={folder.name} | report_sha256={report_hash}",
-             "# Hourly ideal-bus trial. Feeder flows are display proxies. OLED voltage bytes are zero (unavailable)."]
+             "# Hourly ideal-bus trial. Feeder flows are display proxies. OLED voltage bytes are zero (unavailable).",
+             "# Blue short flow: planned connection within two simulated hours."]
+    if report.get("dispatch_source") == "prescribed_schedule":
+        lines.append("# Stored power follows a checked trial schedule, not the native optimizer.")
     timeline = []
+    previous = {}
+    command_count = 0
     for sample in samples:
         hour = sample["hour"]
         commands = _hour_parameters(sample, topology)
         if set(commands) != DEVICE_IDS:
             raise ValueError("Unexpected sandbox device mapping.")
+        active_notices = {}
+        for feeder, lead in notices[hour].items():
+            if commands[feeder][2] == 0:
+                commands[feeder] = (topology["direction_forward"], COLOR_BLUE, LED_BRIGHTNESS_MIN,
+                                    NOTICE_LENGTH, LED_SPEED_MAX)
+                active_notices[feeder] = lead
         start_ms = round(hour * duration / STORY_END_HOUR)
         wait = round((hour + 1) * duration / STORY_END_HOUR) - start_ms
         lines.append(f"# {sample['time']} | playback {start_ms} ms")
-        for index, (dev, args) in enumerate(commands.items()):
-            delay = wait if index == len(commands) - 1 else 0
-            lines.append(" ".join(map(str, (dev, *args))) + f" | {delay}")
+        frames = _feeder_fade(commands, previous, wait)
+        for (offset_ms, frame), next_ms in zip(frames, [offset for offset, _ in frames[1:]] + [wait]):
+            for index, (dev, args) in enumerate(frame.items()):
+                delay = next_ms - offset_ms if index == len(frame) - 1 else 0
+                lines.append(" ".join(map(str, (dev, *args))) + f" | {delay}")
+            command_count += len(frame)
         timeline.append(dict(time=sample["time"], playback_ms=start_ms,
+                             connection_notice_hours=active_notices,
+                             feeder_fade_devices=list(frames[-1][1]) if len(frames) > 1 else [],
                              building_bytes=commands[91][:2], grid_led_brightness=commands[115][2],
                              hospital_led_brightness=commands[109][2]))
+        previous = commands
 
     target = folder / "commands.txt"
     atomic(target, ("\n".join(lines) + "\n").encode("ascii"))
     rows = read_commands(target)
-    if len(rows) != len(DEVICE_IDS) * STORY_END_HOUR or sum(row[-1] for row in rows) != duration:
+    if len(rows) != command_count or sum(row[-1] for row in rows) != duration:
         raise ValueError("The generated five-day playback failed its timing check.")
     manifest = dict(schema="sandbox_commands_v1", playback_kind=PLAYBACK_KIND, available=True,
                     job_id=folder.name, scenario_sha256=report_hash, mapping_profile=topology["mapping_profile"],
@@ -107,6 +196,9 @@ def export_five_day_commands(result_file, *, duration_ms=None):
                     command_count=len(rows), total_wait_ms=duration, playback_step_seconds=3600,
                     source_hashes={result_file.name: report_hash, "forecast_input.mat": report["forecast_sha256"]},
                     physical_simulation_executed=False,
+                    dispatch_source=report.get("dispatch_source", "hourly_recovery_model"),
+                    connection_notice=dict(hue=COLOR_BLUE, max_lead_hours=NOTICE_HOURS),
+                    feeder_fade_ms=FADE_STEPS_MS,
                     limitations=["Feeder directions are display proxies.", "OLED voltage is unavailable and sent as zero."])
     write_json(folder / "commands_manifest.json", manifest)
     write_json(folder / "playback_timeline.json", timeline)

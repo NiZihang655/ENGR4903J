@@ -2,6 +2,8 @@ import math
 import unittest
 
 from recovery import five_day_recovery, plot_fields
+from recovery_events import daily_soc_event_table
+from scenario import ScenarioError
 
 
 class RecoverySocViewTests(unittest.TestCase):
@@ -21,3 +23,23 @@ class RecoverySocViewTests(unittest.TestCase):
         self.assertEqual(curves[2][58 * 60], 37.5)
         self.assertEqual([curve[-1] for curve in curves],
                          [report["samples"][-1]["soc_end_percent"][f"DESD{i}"] for i in range(1, 5)])
+
+    def test_daily_soc_preset_keeps_energy_continuous_and_cycles_all_four_batteries(self):
+        rows = daily_soc_event_table()
+        loads = [[200.0] * 24, [500.0] * 24, [1000.0] * 24, [5500.0] * 24]
+        loads[3][15] = 7000
+        wind = [[0.0] * 24]
+        pv = [[0.0] * 24] * 2
+        report = five_day_recovery(loads, pv, wind, event_table=rows)
+        self.assertEqual(report["dispatch_source"], "prescribed_schedule")
+        for day in report["daily_soc"]:
+            storage = day["storage"]
+            self.assertTrue(all(row["end_soc_percent"] == 50 for row in storage.values()))
+            self.assertTrue(any(row["charge_kwh"] > 0 and row["discharge_kwh"] > 0 for row in storage.values()))
+        self.assertTrue(all(row["charge_kwh"] > 0 for row in report["daily_soc"][-1]["storage"].values()))
+        for previous, current in zip(report["samples"], report["samples"][1:]):
+            for name, soc in previous["soc_end_percent"].items():
+                self.assertEqual(soc, current["soc_start_percent"][name])
+        rows.remove(["D3 19:00", "storage", "DESD3", "power_w", "-875"])
+        with self.assertRaisesRegex(ScenarioError, "D3: every installed battery"):
+            five_day_recovery(loads, pv, wind, event_table=rows)

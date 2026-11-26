@@ -5,7 +5,7 @@ import math
 from day_results import ALL_POWER_NODES, _tsv
 from project_config import ROOT
 from recovery_events import LOADS, STORY_END_HOUR, compile_event_table, default_event_table
-from scenario import COMPONENTS, STORAGE_IDS, STORAGE_MAX_WH
+from scenario import COMPONENTS, STORAGE_IDS, STORAGE_MAX_WH, ScenarioError
 
 
 OUTAGE_HOUR = 24 + 6
@@ -48,6 +48,7 @@ def _restoration(load_matrix, start_hour, end_hour, renewables, event_table=None
     full_story = start_hour == 0
     table = default_event_table() if event_table is None else event_table
     schedule = compile_event_table(table)
+    scheduled_storage = full_story and any(step["storage_power_w"] for step in schedule)
     outage_hour = next((hour for hour, step in enumerate(schedule) if not step["grid_tie_closed"]), end_hour)
     batteries = dict(BATTERIES)
     if full_story:
@@ -78,20 +79,39 @@ def _restoration(load_matrix, start_hour, end_hour, renewables, event_table=None
         }
         if full_story:
             caps["GRID"] = nodes["GRID"]["rated_w"] if grid_tie_closed else 0.0
+        remaining_w = requested_w
+        dispatch = {}
+        if scheduled_storage:
+            for name, power in step["storage_power_w"].items():
+                if power and (not energized or name not in step["connected_storage"]):
+                    raise ScenarioError(f"{clock(hour)}: {name} must be connected to an energized bus.")
+                if power:
+                    end_wh = energy_wh[name] - power
+                    capacity = CAPACITY_WH[name]
+                    if abs(power) > batteries[name] or not 0.10 * capacity <= end_wh <= 0.80 * capacity:
+                        raise ScenarioError(f"{clock(hour)}: {name} exceeds its power or SOC limit.")
+                dispatch[name] = power
+            remaining_w -= math.fsum(dispatch.values())
+            if remaining_w < -1e-6:
+                raise ScenarioError(f"{clock(hour)}: scheduled discharge exceeds connected demand and charging.")
+            remaining_w = max(0.0, remaining_w)
         gens_in_standby = (step["standby_allowed"] and grid_tie_closed
-                           and math.fsum(caps.values()) >= requested_w)
+                           and math.fsum(caps.values()) >= remaining_w)
         caps.update({name: rated if energized and step["generators"][name] and not gens_in_standby else 0.0
                      for name, rated in GENERATORS.items()})
         connected_storage = energy_wh.keys() & step["connected_storage"]
         caps.update({name: min(rated, max(0.0, energy_wh[name] - 0.10 * CAPACITY_WH[name]))
                      if energized and name in connected_storage else 0.0 for name, rated in batteries.items()})
-        dispatch = {}
-        remaining_w = requested_w
         for name, cap_w in caps.items():
-            dispatch[name] = min(remaining_w, cap_w)
-            remaining_w -= dispatch[name]
+            if scheduled_storage and name in batteries:
+                dispatch.setdefault(name, 0.0)
+            else:
+                dispatch[name] = min(remaining_w, cap_w)
+                remaining_w -= dispatch[name]
+        if scheduled_storage and remaining_w > 1e-6:
+            raise ScenarioError(f"{clock(hour)}: scheduled storage and available sources leave {remaining_w:.1f} W unmet.")
         for name in energy_wh:
-            energy_wh[name] -= dispatch[name]  # One-hour discharge at unity efficiency.
+            energy_wh[name] -= dispatch[name]  # Signed one-hour exchange at unity efficiency.
         soc_end = {name: energy / CAPACITY_WH[name] * 100 for name, energy in energy_wh.items()}
         power_w = math.fsum(dispatch.values())
         served = {}
@@ -142,7 +162,31 @@ def _restoration(load_matrix, start_hour, end_hour, renewables, event_table=None
         ])
         result["event_table"] = table
         result["restoration_summary"] = restoration_summary(samples, outage_hour)
+    if scheduled_storage:
+        result["daily_soc"] = _daily_soc_checks(samples)
+        result["dispatch_source"] = "prescribed_schedule"
+        result["assumptions"][4] = (
+            "Signed hourly storage setpoints are scheduled explicitly. The remaining power uses renewables, grid, then generators.")
     return result
+
+
+def _daily_soc_checks(samples):
+    daily = []
+    for day, start in enumerate(range(0, STORY_END_HOUR, 24), start=1):
+        window = samples[start:start + 24]
+        ending = window[-1]["soc_end_percent"]
+        if any(not math.isclose(soc, 50.0, abs_tol=1e-6) for soc in ending.values()):
+            raise ScenarioError(f"D{day}: every installed battery must finish the day at 50% SOC.")
+        storage = {}
+        for name, soc in ending.items():
+            power = [sample["source_w"][name] for sample in window]
+            storage[name] = dict(end_soc_percent=soc,
+                                 charge_kwh=math.fsum(-w for w in power if w < 0) / 1000,
+                                 discharge_kwh=math.fsum(w for w in power if w > 0) / 1000)
+        if not any(row["charge_kwh"] > 0 and row["discharge_kwh"] > 0 for row in storage.values()):
+            raise ScenarioError(f"D{day}: schedule at least one battery to both charge and discharge.")
+        daily.append(dict(day=day, storage=storage))
+    return daily
 
 
 def restoration_summary(samples, outage_hour):

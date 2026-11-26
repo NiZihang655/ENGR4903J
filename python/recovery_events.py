@@ -14,6 +14,10 @@ def default_event_table():
     return strict_json((ROOT / "config/recovery_event_table.json").read_text(encoding="utf-8"))
 
 
+def daily_soc_event_table():
+    return strict_json((ROOT / "config/recovery_daily_soc_events.json").read_text(encoding="utf-8"))
+
+
 def compile_event_table(rows):
     if not isinstance(rows, list) or not 1 <= len(rows) <= 4096:
         raise ScenarioError("Load the five-day template with load_five_day_events, then edit the event table.")
@@ -26,6 +30,7 @@ def compile_event_table(rows):
         ("generator", "standby_allowed"): ("Emergency",),
         ("storage", "connected"): STORAGE_IDS,
         ("storage", "arrival_soc"): STORAGE_IDS[1:],
+        ("storage", "power_w"): STORAGE_IDS,
         ("note", "label"): ("Scenario",),
     }
     events = {}
@@ -53,6 +58,9 @@ def compile_event_table(rows):
                 lo, hi = (0, 10) if prop == "scale" else (10, 80)
                 if type(value) not in (int, float) or not math.isfinite(value) or not lo <= value <= hi:
                     raise ScenarioError(f"Event row {number}: {prop} must be between {lo} and {hi}.")
+            elif prop == "power_w":
+                if type(value) not in (int, float) or not math.isfinite(value):
+                    raise ScenarioError(f"Event row {number}: power_w must be finite (positive discharge, negative charge).")
             elif type(value) is not bool:
                 raise ScenarioError(f"Event row {number}: expected true or false.")
         group = events.setdefault(hour, {})
@@ -71,7 +79,7 @@ def compile_event_table(rows):
     schedule = []
     for hour in range(STORY_END_HOUR):
         changes = events.get(hour, {})
-        state.update(changes)
+        state.update({key: value for key, value in changes.items() if key[2] != "power_w"})
         arrivals = {name: value for (kind, name, prop), value in changes.items() if prop == "arrival_soc"}
         if installed.intersection(arrivals):
             raise ScenarioError(f"Hour {hour}: a battery can arrive only once.")
@@ -86,6 +94,7 @@ def compile_event_table(rows):
             raise ScenarioError(f"{time}: the grid tie cannot be closed while the grid is unavailable.")
         schedule.append(dict(
             arrivals={**({"DESD1": 50} if hour == 0 else {}), **arrivals}, connected_storage=connected,
+            storage_power_w={name: value for (kind, name, prop), value in changes.items() if prop == "power_w"},
             grid_available=available, grid_tie_closed=tie_closed,
             renewable_factors={name: state["renewable", name, "scale"] for name in ("PV1", "PV2", "WT1")},
             eligible={name: state["load", name, "eligible"] for name in LOADS},

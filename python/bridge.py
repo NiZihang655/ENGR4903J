@@ -161,11 +161,11 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
                 raise ScenarioError("request requires exactly operation and scenario")
             operation = message["operation"]
             if operation == "load_five_day_events":
-                from recovery_events import default_event_table
+                from recovery_events import daily_soc_event_table
 
                 self.recovery_operation = True
                 self.send_response(dict(status="five_day_events_loaded", terminal=True,
-                                        simulation_executed=False, event_table=default_event_table()))
+                                        simulation_executed=False, event_table=daily_soc_event_table()))
                 return
             if operation == "stage_five_day":
                 from recovery_playback import stage_latest_five_day
