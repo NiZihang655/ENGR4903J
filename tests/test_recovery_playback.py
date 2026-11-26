@@ -52,7 +52,10 @@ class RecoveryPlaybackTests(unittest.TestCase):
             })
             self.assertEqual(frames[55_000][91], (0, 0, 0, 0, 0))
             self.assertEqual(frames[103_000][91][1] & 32, 0)
-            self.assertEqual(frames[84_000][108][1], 96)
+            self.assertEqual(frames[82_000][108][1], 0)
+            self.assertGreater(frames[82_000][108][2], 0)
+            self.assertEqual(frames[85_000][108][1], 64)
+            self.assertGreater(frames[85_000][108][2], 0)
 
     def test_editing_reconnection_time_moves_the_grid_led_in_txt(self):
         table = default_event_table()

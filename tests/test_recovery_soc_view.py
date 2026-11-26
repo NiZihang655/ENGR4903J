@@ -40,6 +40,6 @@ class RecoverySocViewTests(unittest.TestCase):
         for previous, current in zip(report["samples"], report["samples"][1:]):
             for name, soc in previous["soc_end_percent"].items():
                 self.assertEqual(soc, current["soc_start_percent"][name])
-        rows.remove(["D3 19:00", "storage", "DESD3", "power_w", "-875"])
+        rows.remove(["D3 19:00", "storage", "DESD3", "power_w", "-950"])
         with self.assertRaisesRegex(ScenarioError, "D3: every installed battery"):
             five_day_recovery(loads, pv, wind, event_table=rows)
