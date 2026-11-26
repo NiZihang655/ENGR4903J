@@ -60,10 +60,11 @@ class BridgeTests(unittest.TestCase):
         response, = submit({}, "storyline", self.port)
         self.assertEqual(response["status"], "storyline_preview")
         self.assertFalse(response["simulation_executed"])
-        self.assertEqual(len(response["storyline_rows"]), 16)
+        from recovery_events import daily_soc_event_table
+        event_times = [row[0] for row in daily_soc_event_table() if row[1] == "note"]
         self.assertEqual(
-            [row[0] for row in response["storyline_rows"] if row[0].startswith("D3")],
-            ["D3 07:00", "D3 08:00", "D3 09:00", "D3 18:00"],
+            [row[0].split("-")[0] for row in response["storyline_rows"]],
+            event_times,
         )
         with (
             patch("results_view.native_results", return_value={"native_results_updated": True}),

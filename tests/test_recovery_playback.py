@@ -44,13 +44,17 @@ class RecoveryPlaybackTests(unittest.TestCase):
                                   for name, lead in targets.items())
             self.assertEqual(actual, {
                 ("D3 08:00", "Gen1", 109), ("D3 08:00", "DESD3", 107),
-                ("D3 09:00", "Hospital", 109), ("D3 15:00", "CommCenter", 106),
+                ("D3 09:00", "Hospital", 109),
                 ("D4 06:00", "CommCenter", 106), ("D4 06:00", "DESD2", 108), ("D4 06:00", "Gen2", 104),
                 ("D4 10:00", "PV1", 110), ("D4 10:00", "ResArea1", 114),
                 ("D4 15:00", "DESD4", 101), ("D4 15:00", "ResArea2", 102), ("D4 15:00", "WT1", 102),
                 ("D5 09:00", "GRID", 115), ("D5 12:00", "DESD1", 112), ("D5 12:00", "PV2", 113),
             })
             self.assertEqual(frames[55_000][91], (0, 0, 0, 0, 0))
+            self.assertTrue(all(frames[16_000][device][2] == 0 for device in (111, 112)))
+            self.assertTrue(all(frames[h * 1000][device][2] == 0
+                                for h in range(30, 55) for device in range(101, 116)))
+            self.assertTrue(all(frames[h * 1000][106][2] == 0 for h in range(48, 72)))
             self.assertEqual(frames[103_000][91][1] & 32, 0)
             self.assertEqual(frames[82_000][108][1], 0)
             self.assertGreater(frames[82_000][108][2], 0)

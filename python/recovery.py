@@ -183,7 +183,8 @@ def _daily_soc_checks(samples):
             storage[name] = dict(end_soc_percent=soc,
                                  charge_kwh=math.fsum(-w for w in power if w < 0) / 1000,
                                  discharge_kwh=math.fsum(w for w in power if w > 0) / 1000)
-        if not any(row["charge_kwh"] > 0 and row["discharge_kwh"] > 0 for row in storage.values()):
+        if (any(sample["connected_storage"] for sample in window)
+                and not any(row["charge_kwh"] > 0 and row["discharge_kwh"] > 0 for row in storage.values())):
             raise ScenarioError(f"D{day}: schedule at least one battery to both charge and discharge.")
         daily.append(dict(day=day, storage=storage))
     return daily

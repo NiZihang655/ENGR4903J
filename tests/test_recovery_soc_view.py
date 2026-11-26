@@ -35,11 +35,16 @@ class RecoverySocViewTests(unittest.TestCase):
         for day in report["daily_soc"]:
             storage = day["storage"]
             self.assertTrue(all(row["end_soc_percent"] == 50 for row in storage.values()))
-            self.assertTrue(any(row["charge_kwh"] > 0 and row["discharge_kwh"] > 0 for row in storage.values()))
+            self.assertEqual(day["day"] != 2,
+                             any(row["charge_kwh"] > 0 and row["discharge_kwh"] > 0 for row in storage.values()))
         self.assertTrue(all(row["charge_kwh"] > 0 for row in report["daily_soc"][-1]["storage"].values()))
+        self.assertNotIn("DESD1", report["samples"][16]["connected_storage"])
+        self.assertTrue(all(not sample["connected_storage"] for sample in report["samples"][24:48]))
+        self.assertTrue(all(not any(sample["load_eligible"][name] for name in ("CommCenter", "ResArea1", "ResArea2"))
+                            for sample in report["samples"][48:72]))
         for previous, current in zip(report["samples"], report["samples"][1:]):
             for name, soc in previous["soc_end_percent"].items():
                 self.assertEqual(soc, current["soc_start_percent"][name])
-        rows.remove(["D3 19:00", "storage", "DESD3", "power_w", "-950"])
+        rows.remove(["D3 19:00", "storage", "DESD3", "power_w", "-400"])
         with self.assertRaisesRegex(ScenarioError, "D3: every installed battery"):
             five_day_recovery(loads, pv, wind, event_table=rows)
