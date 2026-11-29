@@ -84,6 +84,58 @@ def probe(port):
     return True
 
 
+def guide_day_panel(vi):
+    """Change only the visible stage-04 label, and only save an idle panel."""
+    reopen='Workbench opens with start.cmd. Type gui and click Submit to reopen.'
+    if vi.ExecState != 1:
+        vi._FlagAsMethod('SetControlValue')
+        vi.SetControlValue('status',reopen)
+        return
+    vi._FlagAsMethod('ExportVIStringsUTF8','ImportVIStrings','SaveInstrument')
+    with tempfile.TemporaryDirectory(dir=ROOT/'runtime') as tmp:
+        path=Path(tmp)/'panel.xml'
+        log=str(Path(tmp)/'strings.log')
+        vi.ExportVIStringsUTF8(str(path),False,log,True,True)
+        source=path.read_text(encoding='utf-8-sig')
+        guide=reopen+'<LF>Single-day actions: validate, prepare, run, results'
+        updated=re.sub(r'<STEXT>(?:SIMULINK \| md_template|多日 Simulink：)[^<]*(?:<LF>[^<]*)*</STEXT>',
+                          '<STEXT>'+guide+'</STEXT>',source,count=1)
+        updated=updated.replace('<STEXT>Event table | HH:MM or D1 HH:MM</STEXT>', '<STEXT>Events (HH:MM or D1 HH:MM)</STEXT>')
+        if updated != source:
+            path.write_text(updated,encoding='utf-8')
+            vi.ImportVIStrings(str(path),False,log)
+            path=Path(tmp)/'readback.xml'
+            vi.ExportVIStringsUTF8(str(path),False,log,True,True)
+            if not all(line in path.read_text(encoding='utf-8-sig') for line in guide.split('<LF>')):
+                raise RuntimeError('Day panel guide failed LabVIEW readback.')
+            vi.SaveInstrument()
+
+
+def install_saved_demo():
+    """Install missing bundled jobs without replacing local run records."""
+    from zipfile import ZipFile
+    runs = ROOT / 'runs'
+    names = ('6a515f98082d4201861430d7f8a2b118', 'stage03_regulated_03')
+    missing = [name for name in names if not (runs / name).exists()]
+    if not missing:
+        return
+    with tempfile.TemporaryDirectory(dir=runs) as work, ZipFile(ROOT / 'demo/five_day_native.zip') as archive:
+        staging = Path(work)
+        for item in archive.infolist():
+            relative = Path(item.filename)
+            if relative.parts[0] not in missing:
+                continue
+            target = (staging / relative).resolve()
+            target.relative_to(staging / relative.parts[0])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(archive.read(item))
+        for name in missing:
+            try:
+                (staging / name).rename(runs / name)
+            except FileExistsError:
+                pass  # Another launcher installed the same job.
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true');args=p.parse_args()
     host, port = checked_endpoint()
@@ -100,6 +152,8 @@ def main():
     matlab_root()
     (ROOT/'logs').mkdir(exist_ok=True)
     (ROOT/'runs').mkdir(exist_ok=True)
+    if not args.check:
+        install_saved_demo()
     (ROOT/'runtime').mkdir(exist_ok=True)
     if not (ROOT/'runtime/current_commands.txt').exists():
         (ROOT/'runtime/current_commands.txt').write_text('# No completed current task.\n',encoding='utf-8')
@@ -137,10 +191,20 @@ def main():
             refs[0].SetControlValue(' script Status','No current completed task. Use Day Simulation: validate -> run/results.')
             refs[1].FPWinOpen=False
         else:
-            commands = bind_current_commands(refs[0], allow_update=False)
-            print(f'Running controller playback binding: {commands}', flush=True)
-        refs[0].FPWinOpen=True
+            try:
+                commands = bind_current_commands(refs[0], allow_update=False)
+                print(f'Running controller playback binding: {commands}', flush=True)
+            except Exception as exc:
+                if '0x431' not in str(exc):
+                    raise
+                print('Controller is running; LabVIEW permits binding inspection only in edit mode. '
+                      'Opening the simulation workbench. Playback binding has not been rechecked.',flush=True)
+        if not refs[0].FPWinOpen:
+            refs[0].FPWinOpen=True
+        guide_day_panel(refs[1])
         app.BringToFront()
+        subprocess.Popen([sys.executable, '-B', str(ROOT/'python/multiday_gui.py')],
+                         cwd=ROOT, creationflags=subprocess.CREATE_NO_WINDOW)
         print('Click the Run arrow in Controller.vi. Keep playback off until the correct task is published.', flush=True)
 
 

@@ -18,8 +18,10 @@ def daily_soc_event_table():
     return strict_json((ROOT / "config/recovery_daily_soc_events.json").read_text(encoding="utf-8"))
 
 
-def compile_event_table(rows):
-    if not isinstance(rows, list) or not 1 <= len(rows) <= 4096:
+def compile_event_table(rows, *, days=5, allow_empty=False):
+    if type(days) is not int or days < 1:
+        raise ScenarioError("Scenario days must be a positive integer.")
+    if not isinstance(rows, list) or len(rows) > 4096 or (not rows and not allow_empty):
         raise ScenarioError("Load the five-day template with load_five_day_events, then edit the event table.")
     permitted = {
         ("grid", "available"): ("GRID",),
@@ -41,9 +43,9 @@ def compile_event_table(rows):
         if not any(cells):
             continue
         time, kind, name, prop, text = cells
-        match = re.fullmatch(r"D([1-5])\s+([0-2][0-9]):00", time, flags=re.I)
-        if not match or int(match[2]) >= 24:
-            raise ScenarioError(f"Event row {number}: use D1 00:00 through D5 23:00 at whole hours.")
+        match = re.fullmatch(r"D([1-9][0-9]*)\s+([0-2][0-9]):00", time, flags=re.I)
+        if not match or int(match[1]) > days or int(match[2]) >= 24:
+            raise ScenarioError(f"Event row {number}: use D1 00:00 through D{days} 23:00 at whole hours.")
         hour = (int(match[1]) - 1) * 24 + int(match[2])
         key = (kind, name, prop)
         if name not in permitted.get((kind, prop), ()):
@@ -68,7 +70,7 @@ def compile_event_table(rows):
             raise ScenarioError(f"Event row {number}: duplicate setting for {name}.{prop} at {time}.")
         group[key] = value
 
-    if not events:
+    if not events and not allow_empty:
         raise ScenarioError("The five-day event table is empty.")
 
     state = {("grid", "GRID", "available"): True, ("grid", "GRID", "tie_closed"): True,
@@ -77,7 +79,7 @@ def compile_event_table(rows):
     state.update({("load", name, "eligible"): True for name in LOADS})
     installed = {"DESD1"}
     schedule = []
-    for hour in range(STORY_END_HOUR):
+    for hour in range(days * 24):
         changes = events.get(hour, {})
         state.update({key: value for key, value in changes.items() if key[2] != "power_w"})
         arrivals = {name: value for (kind, name, prop), value in changes.items() if prop == "arrival_soc"}

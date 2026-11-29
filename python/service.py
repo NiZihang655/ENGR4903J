@@ -60,6 +60,38 @@ class LatestRunner(MatlabRunner):
         self.engine.addpath(str(source),nargout=0)
         self.engine.cd(str(source),nargout=0)
 
+    def run_multiday(self, job, progress):
+        from multiday_panel import check_reserve_feasibility
+        job = job.resolve()
+        scene = json.loads((job / "scenario.json").read_text(encoding="utf-8"))
+        check_reserve_feasibility(scene)
+        self._ensure_engine(progress)
+        output = job.parent / (job.name + "_native")
+        progress("running", {"native_directory": str(output)})
+        future = self.engine.run_stage03_template(str(job), str(output), nargout=0, background=True)
+        started = time.monotonic()
+        while not future.done():
+            time.sleep(10)
+            progress("running", {
+                "native_directory": str(output),
+                "elapsed_seconds": round(time.monotonic() - started, 1),
+            })
+        future.result()
+        run = json.loads((output/"run.json").read_text(encoding="utf-8"))
+        receipt = json.loads((job/"input_receipt.json").read_text(encoding="utf-8"))
+        if run["error"] or abs(run["end_seconds"] - receipt["hours"]*3600) > 1e-4:
+            raise RuntimeError(run["error"] or "Incomplete native simulation")
+        from multiday_panel import DRAFT
+        from results_view import show_native_multiday
+        write_json(DRAFT.parent/"result.json",dict(job_id=job.name,native_directory=str(output)))
+        try:
+            show_native_multiday(output)
+            view = dict(native_results_updated=True)
+        except Exception as exc:
+            view = dict(native_results_updated=False,native_results_error=str(exc))
+        return dict(**view, simulation_executed=True, native_directory=str(output),
+                    measured_csv=str(output/"measured.csv"))
+
     def run_recovery(self, output_dir, progress, *, operation="run_recovery", event_table=None):
         from forecast_editor import selected_digest, snapshot
         from recovery import five_day_recovery, hospital_island, island_expansion, plot_fields
@@ -163,8 +195,10 @@ class SavedResultsRunner:
 
 
 def version_response(value):
+    if value.get("backend") == "Simulink":
+        return {**value, "server_version": version(), "server_root": str(ROOT), "server_pid": os.getpid()}
     if value.get("recovery_operation"):
-        response = dict(value, result_available=False)
+        response = dict(value, result_available=False, backend="Python hourly model")
         response.setdefault("commands_available", False)
         if response.get("status") == "five_day_events_loaded":
             from results_view import load_native_event_table
