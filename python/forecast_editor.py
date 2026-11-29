@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import uuid
@@ -24,6 +25,8 @@ def selected_digest():
 
 
 def snapshot(digest):
+    if not isinstance(digest, str) or not re.fullmatch(r'[0-9a-f]{64}', digest):
+        raise ScenarioError('Invalid forecast digest.')
     path = SNAPSHOTS / (digest + '.mat')
     if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ScenarioError('Selected forecast is missing or has changed. Load the profile again.')
@@ -31,30 +34,43 @@ def snapshot(digest):
 
 
 def edit(runner, progress):
+    digest = selected_digest()
+    source = snapshot(digest) if digest else Path(
+        settings().get('model_source') or ROOT / 'simulink') / 'Output' / 'forecasted_data_1h.mat'
+    return edit_files(runner, progress, source, EDITOR, BASELINE)
+
+
+def edit_files(runner, progress, source, editor, baseline):
     runner._ensure_engine(progress)
-    FOLDER.mkdir(parents=True, exist_ok=True)
-    if not EDITOR.exists():
-        source = snapshot(selected_digest()) if selected_digest() else Path(
-            settings().get('model_source') or ROOT / 'simulink') / 'Output' / 'forecasted_data_1h.mat'
-        shutil.copyfile(source, BASELINE)
-        runner.engine.forecast_editor_data('export', str(BASELINE), str(EDITOR), '', nargout=0)
-    matlab = runner.matlab_root / 'bin' / 'matlab.exe'
-    file_arg = str(EDITOR).replace("'", "''")
+    editor.parent.mkdir(parents=True, exist_ok=True)
+    if not editor.exists():
+        shutil.copyfile(source, baseline)
+        runner.engine.forecast_editor_data('export', str(baseline), str(editor), '', nargout=0)
+    from project_config import matlab_root
+    matlab = (runner.matlab_root or matlab_root()) / 'bin' / 'matlab.exe'
+    file_arg = str(editor).replace("'", "''")
     command = "signalEditor(DataSource='" + file_arg + "');"
-    subprocess.Popen([str(matlab), '-desktop', '-r', command], cwd=FOLDER,
+    subprocess.Popen([str(matlab), '-desktop', '-r', command], cwd=editor.parent,
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return {'status': 'profile_editor_opening', 'terminal': True, 'simulation_executed': False,
-            'detail': 'Edit and save in Signal Editor, then submit load_profile.', 'editor_file': str(EDITOR)}
+            'detail': 'Edit and save in Signal Editor, then submit load_profile.', 'editor_file': str(editor)}
 
 
 def load(runner, progress):
-    if not EDITOR.is_file() or not BASELINE.is_file():
+    digest = import_files(runner, progress, EDITOR, BASELINE)
+    write_json(SELECTED, {'sha256': digest})
+    return {'status': 'profile_loaded', 'terminal': True, 'simulation_executed': False,
+            'forecast_sha256': digest, 'detail': 'The saved profile will be used for the next day simulation.'}
+
+
+def import_files(runner, progress, editor, baseline):
+    if not editor.is_file() or not baseline.is_file():
         raise ScenarioError('Open the profile editor first.')
     runner._ensure_engine(progress)
     SNAPSHOTS.mkdir(parents=True, exist_ok=True)
     temporary = SNAPSHOTS / (uuid.uuid4().hex + '.mat')
     try:
-        runner.engine.forecast_editor_data('import', str(EDITOR), str(temporary), str(BASELINE), nargout=0)
+        runner.engine.forecast_editor_data('import', str(editor), str(temporary), str(baseline), nargout=0)
         # MATLAB v5 files include a creation timestamp in the descriptive header.
         # Normalize only that text so identical inputs have a stable identity.
         with temporary.open('r+b') as stream:
@@ -69,12 +85,11 @@ def load(runner, progress):
             temporary.unlink()
         else:
             temporary.replace(destination)
-        write_json(SELECTED, {'sha256': digest})
+        snapshot(digest)
+        return digest
     finally:
         if temporary.exists():
             temporary.unlink()
-    return {'status': 'profile_loaded', 'terminal': True, 'simulation_executed': False,
-            'forecast_sha256': digest, 'detail': 'The saved profile will be used for the next day simulation.'}
 
 
 def use_default():

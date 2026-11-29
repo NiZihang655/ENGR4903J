@@ -47,7 +47,8 @@ def receive_frame(sock):
 
 
 def send_frame(sock, value):
-    encoded = json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8")
+    ascii_only = isinstance(value, dict) and value.get("backend") == "Simulink"
+    encoded = json.dumps(value, ensure_ascii=ascii_only, allow_nan=False, separators=(",", ":")).encode("utf-8")
     if not 1 <= len(encoded) <= MAX_FRAME:
         raise ScenarioError("response exceeds frame limit")
     sock.sendall(struct.pack(">I", len(encoded)) + encoded)
@@ -160,6 +161,66 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
             if not isinstance(message, dict) or set(message) != {"operation", "scenario"}:
                 raise ScenarioError("request requires exactly operation and scenario")
             operation = message["operation"]
+            from multiday_panel import canonical_action
+            operation = canonical_action(operation)
+            if operation.startswith("md_") or operation in ("gui","workbench"):
+                from multiday_panel import panel
+                acquired = self.server.run_lock.acquire(blocking=False)
+                if not acquired:
+                    self.send_response(dict(status="busy", terminal=True, backend="Simulink"))
+                    return
+                response = panel(operation, message["scenario"], self.server.runner)
+                if operation != "md_run":
+                    self.send_response(dict(**response, terminal=True, backend="Simulink"))
+                    return
+                message["scenario"] = response["scene"]
+                operation = "run_multiday"
+            if operation in ("check_multiday", "run_multiday"):
+                from multiday_inputs import freeze, validate
+                scene = message["scenario"]
+                validate(scene)
+                if operation == "check_multiday":
+                    self.send_response(dict(status="validated", terminal=True,
+                                            backend="Simulink", days=scene["days"]))
+                    return
+                acquired = acquired or self.server.run_lock.acquire(blocking=False)
+                if not acquired:
+                    self.send_response(dict(status="busy", terminal=True))
+                    return
+                job_id = uuid.uuid4().hex
+                job_dir = self.server.output_root / job_id
+                from integrated_playback import invalidate
+                invalidate("Multiday simulation pending")
+                from multiday_panel import DRAFT
+                (DRAFT.parent/"result.json").unlink(missing_ok=True)
+                freeze(scene, job_dir)
+
+                def native_progress(status, details):
+                    frame = dict(status=status, job_id=job_id, backend="Simulink",
+                                 terminal=status=="completed", **details)
+                    write_json(job_dir/"status.json", frame)
+                    try:
+                        self.send_response(frame)
+                    except OSError:
+                        pass
+
+                native_progress("frozen", {})
+                result = self.server.runner.run_multiday(job_dir, native_progress)
+                if result.get("measured_csv"):
+                    from native_playback import stage
+                    from multiday_panel import DRAFT, _pending_labels
+                    write_json(job_dir/"status.json", dict(status="completed",job_id=job_id,**result))
+                    try:
+                        current = json.loads(DRAFT.read_text(encoding="utf-8")) if DRAFT.exists() else {"scene":scene,"sessions":{}}
+                        if _pending_labels(current)[0]:
+                            raise ScenarioError("Load pending forecast first")
+                        staged = stage(job_dir,result["native_directory"],current["scene"])
+                        result.update(txt_status=staged["status"],commands_published=staged["commands_published"])
+                    except Exception as exc:
+                        invalidate(str(exc))
+                        result.update(txt_status=f"TXT unavailable: {exc}", commands_published=False)
+                native_progress("completed", result)
+                return
             if operation == "load_five_day_events":
                 from recovery_events import daily_soc_event_table
 

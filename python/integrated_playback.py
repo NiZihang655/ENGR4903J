@@ -19,7 +19,7 @@ def notify_native(text):
    path=ROOT/'labview/Controller.vi'
    if not path.is_file():return
    vi=app.GetVIReference(str(path),'',False,0);vi._FlagAsMethod('SetControlValue','GetControlValue')
-   if Path(vi.Path).resolve()==path.resolve() and vi.ExecState==2 and not vi.GetControlValue('5-Day Rainstorm-to-Flood'):
+   if Path(vi.Path).resolve()==path.resolve() and vi.ExecState in (1,2) and not vi.GetControlValue('5-Day Rainstorm-to-Flood'):
     vi.SetControlValue(' script Status',text)
   finally:pythoncom.CoUninitialize()
  except Exception:
@@ -83,13 +83,15 @@ def publish(response):
  snapshot={**manifest,'source_commands_file':str(file),'integrated_commands_file':str(ROOT/'runtime/current_commands.txt')}
  atomic(ROOT/'runtime/current_task.json',json.dumps(snapshot,ensure_ascii=False,indent=2).encode('utf-8'))
  atomic(ROOT/'runs/latest_commands.json',json.dumps(manifest,ensure_ascii=False,indent=2).encode('utf-8'))
- if manifest.get('playback_kind') == 'five_day_recovery':
-  status = f"FIVE-DAY TXT READY | {response['job_id'][:8]} | {manifest['total_wait_ms']/1000:g} s | {manifest['command_count']} commands"
+ if manifest.get('playback_kind') == 'native_multiday':
+  notify_native(f"SIMULINK TXT READY  {response['job_id']}  {manifest['total_wait_ms']//1000} s  {manifest['command_count']} commands")
+ elif manifest.get('playback_kind') == 'five_day_recovery':
+  status = f"FIVE-DAY TXT READY  {response['job_id'][:8]}  {manifest['total_wait_ms']/1000:g} s  {manifest['command_count']} commands"
   if 'event_row_count' in manifest:
-   status += f" | {manifest['event_row_count']} events"
+   status += f"  {manifest['event_row_count']} events"
   if 'storage_discharge_kwh' in manifest:
-   status += f" | {manifest['storage_discharge_kwh']:.2f} kWh storage"
+   status += f"  {manifest['storage_discharge_kwh']:.2f} kWh storage"
   notify_native(status)
  else:
-  notify_native('CURRENT JOB: '+response['job_id']+' | '+str(manifest['total_wait_ms']/1000)+' s | '+str(manifest['command_count'])+' commands. Static 5-day image is a reference only.')
+  notify_native('CURRENT JOB: '+response['job_id']+'  '+str(manifest['total_wait_ms']/1000)+' s  '+str(manifest['command_count'])+' commands. Static 5-day image is a reference only.')
  return dict(integrated_commands_file=str(ROOT/'runtime/current_commands.txt'),current_task_file=str(ROOT/'runtime/current_task.json'))

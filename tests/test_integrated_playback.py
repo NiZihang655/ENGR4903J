@@ -31,7 +31,7 @@ class IntegratedPlaybackTests(unittest.TestCase):
                 ip.publish(response)
                 self.assertEqual((root / 'runtime/current_commands.txt').read_bytes(), commands)
                 notify.assert_called_once_with(
-                    'FIVE-DAY TXT READY | publicat | 60 s | 1 commands | 122 events | 30.55 kWh storage')
+                    'FIVE-DAY TXT READY  publicat  60 s  1 commands  122 events  30.55 kWh storage')
                 ip.invalidate('validated')
                 self.assertFalse(json.loads((root / 'runtime/current_task.json').read_text())['available'])
                 before = (root / 'runtime/current_commands.txt').read_bytes()

@@ -84,7 +84,10 @@ def _hour_parameters(sample, topology):
 
 
 def _connection_notices(table):
-    schedule = compile_event_table(table)
+    return _schedule_notices(compile_event_table(table))
+
+
+def _schedule_notices(schedule):
     notices = [{} for _ in schedule]
 
     states = [

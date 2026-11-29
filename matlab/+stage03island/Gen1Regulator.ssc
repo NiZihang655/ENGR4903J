@@ -1,0 +1,28 @@
+component Gen1Regulator
+% Island mode of the 4 kW Gen1 DC interface
+nodes
+    p = foundation.electrical.electrical; % p:left
+    n = foundation.electrical.electrical; % n:right
+end
+inputs
+    enable = {0,'1'}; % enable:right
+end
+variables
+    i = {0,'A'};
+    source = {0,'A'};
+    v = {0,'V'};
+end
+branches
+    i : n.i -> p.i;
+end
+equations
+    v == p.v-n.v;
+    i == source - {5,'F'}*v.der;
+    if enable > 0.5
+        source == min({8,'A'},max({0,'A'},({500,'V'}-(p.v-n.v))/{0.25,'Ohm'}));
+    else
+        source == {0,'A'};
+    end
+end
+end
+

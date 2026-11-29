@@ -8,6 +8,45 @@
 
 ## 中文使用说明
 
+### 可视化多日场景工作台
+
+[最终验收与现场演示手册](docs/06_最终验收与演示手册.md) 含五天正式结果的快速装载步骤、医院单变量对照、六天跨午夜测量及现场硬件核对表。
+
+新检出安装 Python 3.11 依赖后，首次启动会从 `demo/five_day_native.zip` 装入缺少的正式五天任务，保留已有任务目录。多日仿真的参考模型随源码位于 `matlab/multiday_reference/`。其他历史任务的完整 MAT 与 CSV 保存在实验电脑。
+
+双击 `start.cmd`，等待 READY 和 LabVIEW Controller 窗口，再在「多日场景工作台」用鼠标选择模板、日期、设备和事件。工作台连接同一 TCP 桥接服务，使用 `runtime/multiday/panel.json`；服务已启动时可用 `py -3.11 python/multiday_gui.py` 单独打开。无窗口读取当前两条曲线可用 `--inspect`。
+
+左图的 Shared 虚线为共用预测，当日实线为已加载预测。点 Edit Forecast 编辑，保存后点 Load；Reset 恢复继承。用 Add、Edit、Delete 修改事件。先点 Check，再点 Run N Days。5-Day Demo 读取匹配模板的正式结果，All 与各日期按钮切换 Results。改播放秒数后点 Stage TXT 可复用同一结果。
+
+Day Simulation 的 Action 支持 `gui` 重开工作台、`template` 载入模板、`demo` 查看正式结果、`new 2` 新建两天、`day 3` 或 `d3` 切换日期、`check` 检查场景。已在运行的旧桥接服务需正常关闭后重新启动，才能使用新版指令。
+
+#### 原生 Day Simulation 文本操作（兼容入口）
+
+启动控制台（双击 `start.cmd` 或运行 `py -3.11 tools/launch.py`）并运行 `Controller.vi` 后，在 **Day Simulation** 页面的 **Action** 框可直接编辑多日场景并调用原生 MATLAB/Simulink 多日模型：
+
+| 操作命令 | 功能说明 |
+|---|---|
+| `md_template` / `md_new N` | 加载五天暴雨恢复默认模板（`120s` 回放，日末目标 `50%`），或新建 `N` 天空白场景 |
+| `md_plus` / `md_minus` | 增加 / 缩短 1 天（若被移除日期含专属预测或事件，首次 `md_minus` 给出丢失提示，再次提交确认；也支持 `md_preview N` 与 `md_resize N`） |
+| `md_seconds S` | 设置沙盘总回放秒数（如 `md_seconds 60`、`md_seconds 120`） |
+| `md_day D1` … `md_day DN` | 切换当前日期，同步刷新右侧当日事件表、左侧 24 小时共用/当日双曲线对比表与底部实时时间线 |
+| `md_device Hospital` | 切换左侧预测对比设备（`Hospital`, `CommCenter`, `ResArea1`, `ResArea2`, `PV1`, `PV2`, `WT1`） |
+| `md_edit` / `md_load` / `md_inherit` | 在 MATLAB Signal Editor 打开当日预测（传 `shared` 则编辑共用预测）；保存未加载时自动显示 **`待加载`** 并拦截误运行；`md_load` 加载为当日专属曲线，`md_inherit` 恢复继承共用预测 |
+| `md_add HH:00 \| 类型 \| 对象 \| 属性 \| 值` / `md_del 行号` | 增删或直接在事件表编辑当天整点事件，实时校验因果约束 |
+| `md_check` / `md_run` | 执行多日因果与储能可行性预检；冻结场景并启动原生 Simulink 多日连续仿真，实时心跳汇报进度与 `job_id` |
+| `md_results all` / `md_results D1`…`DN` | 在 **Results** 页面切换全程或按日视图（含医院基础需求/有效输入/实测供电三曲线、实测开关反馈、四路 DESD SOC 与里程碑汇总表；旧 Python 试算均显式标注来源） |
+
+命令行工具 `tools/multiday.py` 仍保留用于离线批处理：
+
+```powershell
+$scene = 'runtime/multiday/demo.json'
+py -3.11 tools/multiday.py $scene new 5 --template
+py -3.11 tools/multiday.py $scene edit D3
+# 在原生 Signal Editor 保存，然后用上一条命令返回的 session 路径加载
+py -3.11 tools/multiday.py $scene load '<session 路径>'
+py -3.11 tools/multiday.py $scene freeze
+```
+
 ### 五天恢复剧本预览
 
 在 **Day Simulation** 的 **Action** 输入 `storyline` 并提交。状态出现 `storyline_preview` 后，切到 **Results**，滚动 **Scenario timeline / storage summary** 表查看五天的计划时点。第三天分开显示设备到场、母线就绪和医院复电，第四天才恢复通信站。[当前五天剧本详情](docs/五天灾后恢复剧本_20261126.md) · [本周交接与回放证据](docs/项目交接_20261126.md)
