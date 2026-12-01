@@ -193,7 +193,7 @@ class ScenarioHandler(socketserver.BaseRequestHandler):
                 invalidate("Multiday simulation pending")
                 from multiday_panel import DRAFT
                 (DRAFT.parent/"result.json").unlink(missing_ok=True)
-                freeze(scene, job_dir)
+                freeze(scene, job_dir, daily_consensus=True)
 
                 def native_progress(status, details):
                     frame = dict(status=status, job_id=job_id, backend="Simulink",

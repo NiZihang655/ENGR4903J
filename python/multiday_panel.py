@@ -418,7 +418,7 @@ def panel(action, request, runner):
             pending, _ = _pending_labels(state)
             if cmd == "md_run" and pending:
                 raise ScenarioError("Pending forecast: " + ", ".join(pending) + ". Click Load or Reset")
-            check_reserve_feasibility(scene)
+            inputs.validate(scene)
         else:
             raise ScenarioError(f"Unknown action: {cmd}")
 

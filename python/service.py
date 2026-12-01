@@ -61,14 +61,14 @@ class LatestRunner(MatlabRunner):
         self.engine.cd(str(source),nargout=0)
 
     def run_multiday(self, job, progress):
-        from multiday_panel import check_reserve_feasibility
+        from multiday_inputs import validate
         job = job.resolve()
         scene = json.loads((job / "scenario.json").read_text(encoding="utf-8"))
-        check_reserve_feasibility(scene)
+        validate(scene)
         self._ensure_engine(progress)
         output = job.parent / (job.name + "_native")
         progress("running", {"native_directory": str(output)})
-        future = self.engine.run_stage03_template(str(job), str(output), nargout=0, background=True)
+        future = self.engine.run_daily_consensus(str(job), str(output), nargout=0, background=True)
         started = time.monotonic()
         while not future.done():
             time.sleep(10)

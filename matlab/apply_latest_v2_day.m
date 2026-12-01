@@ -6,8 +6,14 @@ inputs=prepare_day_inputs(job.compiled_file,job.forecast_file);
 cfg=inputs.configuration;
 socReceipt=apply_initial_soc(cfg,mdl);
 assignin('base','data',inputs.data);
+if ~isfield(cfg,'consensus_active')
 assignin('base','W',cfg.W);
 assignin('base','A',cfg.A(:,:,1));
+else
+    cfg.A=repmat(evalin('base','A'),1,1,24);
+    cfg.W=repmat(evalin('base','W'),1,1,24);
+    cfg.A_flat=cfg.A(:); cfg.W_flat=cfg.W(:);
+end
 for k=1:numel(cfg.components)
     p=cfg.components(k);
     % Dispatch already includes power_scale. This separate binary gate makes

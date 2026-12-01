@@ -15,6 +15,11 @@ def default_event_table():
 
 
 def daily_soc_event_table():
+    """Hourly scripted dispatch for the legacy LabVIEW five-day action."""
+    return strict_json((ROOT / "config/recovery_hourly_soc_events.json").read_text(encoding="utf-8"))
+
+
+def daily_consensus_event_table():
     return strict_json((ROOT / "config/recovery_daily_soc_events.json").read_text(encoding="utf-8"))
 
 

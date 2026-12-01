@@ -9,7 +9,7 @@ from pathlib import Path
 
 import forecast_editor as forecasts
 from project_config import ROOT, settings
-from recovery_events import compile_event_table, daily_soc_event_table
+from recovery_events import compile_event_table, daily_consensus_event_table
 from scenario import ScenarioError, write_json
 
 
@@ -18,7 +18,7 @@ def new_scene(days, template=False):
         raise ScenarioError("Load the recovery template at five days, then resize it.")
     scene = dict(days=days, playback_ms=settings()["demo_duration_ms"],
                  shared=forecasts.selected_digest(), overrides={},
-                 events=daily_soc_event_table() if template else [],
+                 events=daily_consensus_event_table() if template else [],
                  terminal_soc_percent=50 if template else None)
     validate(scene)
     return scene
@@ -90,9 +90,18 @@ def set_profile(scene, scope, digest):
     return result
 
 
-def freeze(scene, job):
+def freeze(scene, job, *, daily_consensus=False):
     scene = deepcopy(scene)
     schedule = validate(scene)
+    if daily_consensus:
+        # Connection changes persist in the compiled schedule. Keep forecast
+        # multipliers hourly; only electrical access is fixed at midnight.
+        for start in range(0,len(schedule),24):
+            end = schedule[start+23]
+            for hour in schedule[start:start+24]:
+                for key in ("eligible","generators","connected_storage","grid_available","grid_tie_closed","standby_allowed"):
+                    hour[key] = deepcopy(end[key])
+                hour["renewable_connected"] = {k:v>0 for k,v in end["renewable_factors"].items()}
     job = Path(job).resolve()
     job.parent.mkdir(parents=True, exist_ok=True)
     if job.exists():

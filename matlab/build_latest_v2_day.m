@@ -35,7 +35,9 @@ config=[mdl '/Microgrid_Configuration'];
 activeNames=get_param(config,'MaskNames');
 for k=1:13
     % Scenario defaults all agents on; change the job copy only.
-    set_param(config,activeNames{k},'on');
+    state='on';
+    if isfield(cfg,'consensus_active') && ~cfg.consensus_active(k), state='off'; end
+    set_param(config,activeNames{k},state);
 end
 set_param(config,'AdjacencyConfig',mat2str(cfg.A(:,:,1)));
 set_param(mdl,'InitFcn',sprintf('initAgents_f; apply_latest_v2_day(''%s'');',mdl), ...
@@ -45,6 +47,7 @@ manifest=struct('model',target,'source',fullfile(source,[mdl '.slx']), ...
     'communication_adapters',0,'controlled_existing_switches',0,'native_update_passed',false);
 
 sf=sfroot;
+if ~isfield(cfg,'consensus_active')
 for k=1:13
     adapter=[mdl '/' cfg.agent_order{k} '/Intelligence/Read_block/CommAdapter'];
     chart=sf.find('-isa','Stateflow.EMChart','Path',adapter);
@@ -74,6 +77,7 @@ for k=1:13
     end
 end
 
+end % Native daily consensus keeps the original CommAdapter charts.
 % The original clock is enabled by actual scheduling readiness, not wall time.
 add_block([mdl '/PVAgent1/Physics/Enabled Clock'],[mdl '/DayClock'], ...
     'Position',[40 40 100 85]);
@@ -158,7 +162,7 @@ if strcmp(cfg.storage_initialization.contract,'rated_soc_floor10_v3')
         addStoragePowerGuard(mdl,k);
     end
 end
-if any(strcmp(cfg.storage_initialization.contract,{'rated_soc_floor10_v3','rated_soc_terminal50_v2'}))
+if any(strcmp(cfg.storage_initialization.contract,{'rated_soc_floor10_v3','rated_soc_terminal50_v2','multiday_arrival_soc'}))
     % Observe the deployed optimizer without changing its update equations.
     for k=1:4
         parent=[mdl '/DESDAgent' num2str(k) '/Intelligence'];
