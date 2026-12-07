@@ -9,6 +9,20 @@ import multiday_inputs as inputs
 
 
 class MultidayInputsTests(unittest.TestCase):
+    def test_consensus_template_keeps_hourly_recovery_in_frozen_input(self):
+        scene = inputs.new_scene(5, template=True)
+        with tempfile.TemporaryDirectory() as folder:
+            job = Path(folder) / "five_days"
+            inputs.freeze(scene, job)
+            hours = json.loads((job / "hours.json").read_text(encoding="utf-8"))
+        day3, day4, day5 = hours[48:72], hours[72:96], hours[96:120]
+        self.assertEqual([h["generators"]["Gen1"] for h in day3], [False]*8 + [True]*16)
+        self.assertEqual([h["eligible"]["Hospital"] for h in day3], [False]*9 + [True]*15)
+        for load, start in (("CommCenter", 6), ("ResArea1", 10), ("ResArea2", 15)):
+            self.assertEqual([h["eligible"][load] for h in day4], [False]*start + [True]*(24-start))
+        self.assertEqual([h["grid_available"] for h in day5], [False]*7 + [True]*17)
+        self.assertEqual([h["grid_tie_closed"] for h in day5], [False]*9 + [True]*15)
+
     def test_days_and_event_persistence(self):
         for n in (1, 2, 5, 6):
             scene = inputs.new_scene(n)
