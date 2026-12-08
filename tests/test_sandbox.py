@@ -51,7 +51,7 @@ class SandboxTests(unittest.TestCase):
         self.assertEqual(len({r[0] for r in rows}),21)
         elapsed=0;off_times=[]
         for row in rows:
-            if row[0]==91 and not row[1] & (1<<4):off_times.append(elapsed)
+            if row[0]==91 and not row[2] & 1:off_times.append(elapsed)
             elapsed+=row[-1]
         self.assertIn(20000,off_times)  # 08:00 / 24 hours * 60 seconds
         self.assertEqual(manifest['mapping_profile'],'report16_v1')

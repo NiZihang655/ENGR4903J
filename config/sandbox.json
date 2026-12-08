@@ -6,7 +6,7 @@
     "PV1": {
       "agent_name": "PVAgent1",
       "type": "PV",
-      "io_bit": 4,
+      "io_bit": 8,
       "power_signal": "Power_PV1",
       "current_signal": "IScopeFrom_PV1",
       "rated_w": 2300
@@ -14,7 +14,7 @@
     "PV2": {
       "agent_name": "PVAgent2",
       "type": "PV",
-      "io_bit": 5,
+      "io_bit": 9,
       "power_signal": "Power_PV2",
       "current_signal": "IScopeFrom_PV2",
       "rated_w": 3000
@@ -22,7 +22,7 @@
     "WT1": {
       "agent_name": "WTAgent1",
       "type": "WT",
-      "io_bit": 12,
+      "io_bit": 10,
       "device_id": "81",
       "rated_wind_speed_ms": 12,
       "motor_pwm_min": 255,
@@ -51,7 +51,7 @@
     "DESD1": {
       "agent_name": "DESDAgent1",
       "type": "DESD",
-      "io_bit": 8,
+      "io_bit": 0,
       "device_id": "SCREEN51",
       "power_signal": "Power_DESD1",
       "soc_signal": "SOCMonitorDESD1",
@@ -63,7 +63,7 @@
     "DESD2": {
       "agent_name": "DESDAgent2",
       "type": "DESD",
-      "io_bit": 9,
+      "io_bit": 1,
       "device_id": "SCREEN52",
       "power_signal": "Power_DESD2",
       "soc_signal": "SOCMonitorDESD2",
@@ -75,7 +75,7 @@
     "DESD3": {
       "agent_name": "DESDAgent3",
       "type": "DESD",
-      "io_bit": 10,
+      "io_bit": 2,
       "device_id": "SCREEN53",
       "power_signal": "Power_DESD3",
       "soc_signal": "SOCMonitorDESD3",
@@ -87,7 +87,7 @@
     "DESD4": {
       "agent_name": "DESDAgent4",
       "type": "DESD",
-      "io_bit": 11,
+      "io_bit": 3,
       "device_id": "SCREEN54",
       "power_signal": "Power_DESD4",
       "soc_signal": "SOCMonitorDESD4",
@@ -100,7 +100,7 @@
       "agent_name": "LoadAgent2",
       "type": "Load",
       "priority": "P1",
-      "io_bit": 0,
+      "io_bit": 11,
       "power_signal": "Power_Load2",
       "current_signal": "IScopeFrom_Load2",
       "rated_w": 525
@@ -109,7 +109,7 @@
       "agent_name": "LoadAgent4",
       "type": "Load",
       "priority": "P2",
-      "io_bit": 1,
+      "io_bit": 13,
       "feeder_junction": "CommCenterJunction",
       "power_signal": "Power_Load4",
       "current_signal": "IScopeFrom_Load4",
@@ -119,7 +119,7 @@
       "agent_name": "LoadAgent1",
       "type": "Load",
       "priority": "P3",
-      "io_bit": 2,
+      "io_bit": 4,
       "power_signal": "Power_Load1",
       "current_signal": "IScopeFrom_Load1",
       "rated_w": 180
@@ -128,7 +128,7 @@
       "agent_name": "LoadAgent3",
       "type": "Load",
       "priority": "P4",
-      "io_bit": 3,
+      "io_bit": 5,
       "power_signal": "Power_Load3",
       "current_signal": "IScopeFrom_Load3",
       "rated_w": 1300
@@ -136,7 +136,7 @@
     "GRID": {
       "agent_name": null,
       "type": "Grid",
-      "io_bit": 13,
+      "io_bit": 12,
       "rated_w": 20000
     }
   },

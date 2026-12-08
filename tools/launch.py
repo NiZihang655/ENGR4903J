@@ -113,13 +113,21 @@ def guide_day_panel(vi):
 
 def install_saved_demo():
     """Install missing bundled jobs without replacing local run records."""
-    from zipfile import ZipFile
     runs = ROOT / 'runs'
     names = ('6a515f98082d4201861430d7f8a2b118', 'stage03_regulated_03')
+    install_demo_archive(ROOT / 'demo/five_day_native.zip', runs, names)
+    job = '91a78d425c1f4acf9a9f818246c2b907'
+    install_demo_archive(ROOT / 'demo/native_hourly_recovery/results.zip', runs,
+                         (job, job + '_native'), portable_job=job)
+
+
+def install_demo_archive(archive_path, runs, names, portable_job=None):
+    from zipfile import ZipFile
+    runs.mkdir(parents=True, exist_ok=True)
     missing = [name for name in names if not (runs / name).exists()]
     if not missing:
         return
-    with tempfile.TemporaryDirectory(dir=runs) as work, ZipFile(ROOT / 'demo/five_day_native.zip') as archive:
+    with tempfile.TemporaryDirectory(dir=runs) as work, ZipFile(archive_path) as archive:
         staging = Path(work)
         for item in archive.infolist():
             relative = Path(item.filename)
@@ -129,6 +137,20 @@ def install_saved_demo():
             target.relative_to(staging / relative.parts[0])
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(archive.read(item))
+        if portable_job:
+            job = runs / portable_job
+            native = runs / (portable_job + '_native')
+            paths = {
+                native.name + '/run.json': dict(job=str(job)),
+                job.name + '/status.json': dict(native_directory=str(native), measured_csv=str(native/'measured.csv')),
+                job.name + '/commands_manifest.json': dict(commands_file=str(job/'commands.txt'), measured_csv=str(native/'measured.csv')),
+            }
+            for name, values in paths.items():
+                target = staging / name
+                if target.is_file():
+                    record = json.loads(target.read_text(encoding='utf-8'))
+                    record.update(values)
+                    target.write_text(json.dumps(record, indent=2), encoding='utf-8')
         for name in missing:
             try:
                 (staging / name).rename(runs / name)

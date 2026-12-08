@@ -65,11 +65,11 @@ Copy-Item config/environment.example.json config/environment.json
 
 #### 回路一：10 秒快速演示回路（免等 MATLAB，直接展示五天灾后恢复与沙盘装载）
 
-适用于现场答辩或快速联调，直接读取已验证的五天原生 Simulink 结果（`stage03_regulated_03`，覆盖断网全黑 → 医院孤岛 → 分区扩供 → 主网重联共 7,201 个分钟测点）：
+适用于现场答辩或快速联调，直接读取已验证的五天原生 Simulink 结果（当前任务 `91a78d425c1f4acf9a9f818246c2b907`，覆盖断网全黑 → 医院孤岛 → 分区扩供 → 主网重联共 7,201 个分钟测点）：
 
-1. 本节仅适用于与历史演示包完全匹配的场景。当前默认模板使用下方回路二；点击历史演示会触发场景一致性检查。
+1. 启动 `start.cmd`，在工作台加载默认五日恢复模板并保留其原始事件和预测。启动器会从仓库安装配套量测和冻结输入。
 2. 点击底部 **`5-Day Demo`**，再点击旁边的 **`Stage TXT`**。
-3. 核对工作台底部状态栏显示 `TXT Ready  120 s  2520 cmds`，同时 `Controller.vi` 左上角 `script Status` 变为 **`SIMULINK TXT READY | stage03_regulated_03 | 120 s | 2520 commands`**。
+3. 核对工作台底部状态栏显示 `TXT Ready  120 s  2520 cmds`，同时 `Controller.vi` 左上角 `script Status` 变为 当前任务的就绪状态。也可直接下载[已生成的 120 秒 commands.txt](demo/native_hourly_recovery/commands.txt)。
 4. 点击工作台底部 `Results` 行的 **`All`** 或 **`D1` … `D5`**，再切换到 `Controller.vi` 顶部的 **`Results`** 页面，即可查看全程或单日的四路储能 SOC、里程碑汇总表、13 节点功率、医院三曲线（基础需求 / 有效输入 / 实测供电）与开关状态。
 5. **免重算切换回放速度**：若想改为 60 秒快放，只需将顶栏 `Playback (s)` 改为 **`60`** 后再点一次 **`Stage TXT`**，不到 1 秒即可从同一份测量结果重新生成并装载 `60 s` 指令，无需重跑 MATLAB。
 6. 现场沙盘网络与设备核对无误后，打开 `Controller.vi` 右上角 **`Current Task Playback (TXT)`** 开始硬件回放，结束后关闭开关。
@@ -181,6 +181,6 @@ py -3.11 tools/run_checks.py
 
 1. **Prerequisites**: 64-bit Python 3.11, LabVIEW 2026, and licensed MATLAB R2026a/R2026b (Simulink, Stateflow, Simscape, Simscape Electrical, MATLAB Engine for Python) on Windows. Run `py -3.11 -m pip install -r requirements.txt`, copy `config/environment.example.json` to `config/environment.json`, set `matlab_root` and `labview_exe` (`127.0.0.3:18022`), and verify with `py -3.11 tools/cli.py doctor`.
 2. **Launch**: Double-click `start.cmd` (keep the console open). Both LabVIEW `Controller.vi` and **`Simulink Workbench`** open automatically, and the bundled 5-day formal dataset (`demo/five_day_native.zip`) is unpacked on first launch if missing. Click the LabVIEW Run arrow and keep **Current Task Playback (TXT)** off during software runs. If the workbench is closed, enter `gui` in LabVIEW **Day Simulation → Action** and click **Submit**.
-3. **Current five-day run**: Load the recovery template, click Check, then Run 5 Days. Use All or D1–D5 to view the results. Stage TXT re-exports the measurements at the selected playback duration. The bundled 5-Day Demo requires its historical scenario.
+3. **Current five-day run**: Load the recovery template, click Check, then Run 5 Days. Use All or D1–D5 to view the results. Stage TXT re-exports the measurements at the selected playback duration. For the bundled five-day run, load the default five-day recovery template, select 5-Day Demo, then Stage TXT. The launcher installs its measurements and frozen inputs locally.
 4. **Custom Multi-Day Simulink Run**: Set `Scenario` to `Custom` or adjust `Days` (`-` / `+`). Select a day tab (`D1`–`DN`) and `Device`, click **`Edit Forecast`** to adjust and save curves in MATLAB Signal Editor, then click **`Load`** when the tab highlights `(Pending)`. Use **`Add` / `Edit` / `Delete`** to manage hourly events, click **`Check`**, and click **`Run N Days`**. Upon completion, native Simulink measurements automatically update LabVIEW **Results** and stage `runtime/current_commands.txt` (when playback is off).
 5. **Tests**: Run `py -3.11 tools/run_checks.py` to execute the 116 offline unit and contract checks.
