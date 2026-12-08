@@ -110,7 +110,7 @@
       "type": "Load",
       "priority": "P2",
       "io_bit": 1,
-      "colocated_with_feeder_node": "Gen2",
+      "feeder_junction": "CommCenterJunction",
       "power_signal": "Power_Load4",
       "current_signal": "IScopeFrom_Load4",
       "rated_w": 8000
@@ -140,17 +140,33 @@
       "rated_w": 20000
     }
   },
+  "notice_feeders": {
+    "GRID": 115,
+    "Gen1": 109,
+    "Gen2": 104,
+    "Hospital": 109,
+    "ResArea1": 102,
+    "ResArea2": 113,
+    "PV1": 110,
+    "PV2": 105,
+    "WT1": 103,
+    "DESD1": 101,
+    "DESD2": 108,
+    "DESD3": 107,
+    "DESD4": 112
+  },
+  "junctions": ["CommCenterJunction", "Transformer", "LowVoltageBranches"],
   "feeders": {
     "101": {
       "device_id": "101",
-      "from": "DESD4",
-      "to": "ResArea2",
+      "from": "DESD1",
+      "to": "ResArea1",
       "led_length_max": 100,
       "rated_w": 8000
     },
     "102": {
       "device_id": "102",
-      "from": "ResArea2",
+      "from": "ResArea1",
       "to": "WT1",
       "led_length_max": 100,
       "rated_w": 8000
@@ -158,28 +174,28 @@
     "103": {
       "device_id": "103",
       "from": "WT1",
-      "to": "DESD3",
+      "to": "CommCenterJunction",
       "led_length_max": 100,
       "rated_w": 4000
     },
     "104": {
       "device_id": "104",
       "from": "Gen2",
-      "to": "Gen1",
+      "to": "CommCenterJunction",
       "led_length_max": 100,
       "rated_w": 6000
     },
     "105": {
       "device_id": "105",
       "from": "PV2",
-      "to": "Gen2",
+      "to": "CommCenterJunction",
       "led_length_max": 100,
       "rated_w": 6000
     },
     "106": {
       "device_id": "106",
       "from": "DESD3",
-      "to": "Gen2",
+      "to": "CommCenterJunction",
       "led_length_max": 100,
       "rated_w": 6000
     },
@@ -193,7 +209,7 @@
     "108": {
       "device_id": "108",
       "from": "DESD2",
-      "to": "Gen1",
+      "to": "Hospital",
       "led_length_max": 100,
       "rated_w": 4000
     },
@@ -214,36 +230,37 @@
     "111": {
       "device_id": "111",
       "from": "PV1",
-      "to": "DESD1",
+      "to": "DESD4",
       "led_length_max": 100,
       "rated_w": 3000
     },
     "112": {
       "device_id": "112",
-      "from": "DESD1",
-      "to": "ResArea1",
+      "from": "DESD4",
+      "to": "ResArea2",
       "led_length_max": 100,
       "rated_w": 8000
     },
     "113": {
       "device_id": "113",
-      "from": "ResArea1",
+      "from": "ResArea2",
       "to": "PV2",
       "led_length_max": 100,
       "rated_w": 8000
     },
     "114": {
       "device_id": "114",
-      "from": "ResArea1",
-      "to": "Hospital",
+      "from": "Transformer",
+      "to": "LowVoltageBranches",
       "led_length_max": 150,
       "role": "backbone",
+      "series_with": "115",
       "rated_w": 15000
     },
     "115": {
       "device_id": "115",
       "from": "GRID",
-      "to": "ResArea1",
+      "to": "Transformer",
       "led_length_max": 150,
       "role": "main_grid_tie",
       "rated_w": 20000

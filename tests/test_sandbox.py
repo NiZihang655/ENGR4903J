@@ -95,6 +95,31 @@ class SandboxTests(unittest.TestCase):
         records['Hospital']['P']=records['Gen1']['P']=0
         self.assertEqual(_parameters(records,topology)[109][2],0)
 
+    def test_transformer_feeders_share_signed_exchange(self):
+        topology = json.loads((ROOT/'config/sandbox.json').read_text(encoding='utf-8'))
+        records = {name: dict(P=100, status='NORMAL', soc_pct=50, voltage_v=380)
+                   for name in topology['nodes']}
+        deadband = topology['feeder_display']['deadband_w']
+        for power in (0, deadband, -deadband, 1500, -1500, 7500, -7500):
+            with self.subTest(power=power):
+                records['GRID']['P'] = power
+                commands = _parameters(records, topology)
+                if abs(power) <= deadband:
+                    self.assertEqual(commands[114][2:], (0, 0, 0))
+                    self.assertEqual(commands[115][2], 0)
+                else:
+                    self.assertEqual(commands[114][0], int(power < 0))
+                    self.assertEqual(commands[114][0], commands[115][0])
+                    # The same watts load the 15 kW feeder more than the 20 kW tie.
+                    self.assertGreater(commands[114][2], commands[115][2])
+                    self.assertLess(commands[114][4], commands[115][4])
+        records['GRID']['status'] = 'ISOLATED'
+        commands = _parameters(records, topology, branch_flows={'115': 9000})
+        self.assertEqual(commands[114][2:], (0, 0, 0))
+        self.assertEqual(commands[115][2], 0)
+        self.assertGreater(commands[109][2], 0)
+        self.assertGreater(commands[107][2], 0)
+
     def test_wind_motor_reasserts_unchanged_running_state_every_hour(self):
         export_commands(self.folder,demo_ms=86400000)
         elapsed=0;hours=set()
@@ -110,7 +135,7 @@ class SandboxTests(unittest.TestCase):
         records={n:dict(P=100,status='NORMAL',soc_pct=50,voltage_v=380) for n in topology['nodes']}
         records['PV1']['P']=1000
         for soc,hue in ((50,96),(30.01,96),(30,64),(20,64),(19.99,0)):
-            records['DESD1']['soc_pct']=soc
+            records['DESD4']['soc_pct']=soc
             for scale in (0,0.5,1):
                 records['PV1']['power_scale']=scale
                 command=_parameters(records,topology)[111]

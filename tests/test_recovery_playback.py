@@ -6,7 +6,8 @@ from pathlib import Path
 
 from recovery import five_day_recovery
 from recovery_events import daily_soc_event_table, default_event_table
-from recovery_playback import export_five_day_commands
+from project_config import ROOT
+from recovery_playback import _hour_parameters, export_five_day_commands
 from sandbox import DEVICE_IDS, read_commands, sha
 from scenario import write_json
 
@@ -45,16 +46,17 @@ class RecoveryPlaybackTests(unittest.TestCase):
             self.assertEqual(actual, {
                 ("D3 08:00", "Gen1", 109), ("D3 08:00", "DESD3", 107),
                 ("D3 09:00", "Hospital", 109),
-                ("D4 06:00", "CommCenter", 106), ("D4 06:00", "DESD2", 108), ("D4 06:00", "Gen2", 104),
-                ("D4 10:00", "PV1", 110), ("D4 10:00", "ResArea1", 114),
-                ("D4 15:00", "DESD4", 101), ("D4 15:00", "ResArea2", 102), ("D4 15:00", "WT1", 102),
-                ("D5 09:00", "GRID", 115), ("D5 12:00", "DESD1", 112), ("D5 12:00", "PV2", 113),
+                ("D4 06:00", "DESD2", 108), ("D4 06:00", "Gen2", 104),
+                ("D4 10:00", "PV1", 110), ("D4 10:00", "ResArea1", 102),
+                ("D4 15:00", "DESD4", 112), ("D4 15:00", "ResArea2", 113), ("D4 15:00", "WT1", 103),
+                ("D5 09:00", "GRID", 115), ("D5 12:00", "DESD1", 101), ("D5 12:00", "PV2", 105),
             })
             self.assertEqual(frames[55_000][91], (0, 0, 0, 0, 0))
             self.assertTrue(all(frames[16_000][device][2] == 0 for device in (111, 112)))
             self.assertTrue(all(frames[h * 1000][device][2] == 0
                                 for h in range(30, 55) for device in range(101, 116)))
-            self.assertTrue(all(frames[h * 1000][106][2] == 0 for h in range(48, 72)))
+            self.assertTrue(all("CommCenter" not in targets for row in timeline
+                                for targets in row["connection_notice_targets"].values()))
             self.assertEqual(frames[103_000][91][1] & 32, 0)
             self.assertEqual(frames[82_000][108][1], 0)
             self.assertGreater(frames[82_000][108][2], 0)
@@ -79,6 +81,9 @@ class RecoveryPlaybackTests(unittest.TestCase):
             frames = timed_frames(read_commands(folder / "commands.txt"))
             self.assertTrue(all(frames[h * 1000][115][2] == 0 for h in range(30, 104)))
             self.assertEqual([frames[h * 1000][115][1] for h in (104, 105)], [160, 160])
+            for h in (104, 105):
+                self.assertEqual(frames[h * 1000][114][2:], (0, 0, 0))
+            self.assertGreater(frames[106_000][114][2], 0)
             self.assertGreater(frames[106_000][115][2], 0)
 
     def test_five_day_frames_follow_served_load_and_grid_power(self):
@@ -113,6 +118,11 @@ class RecoveryPlaybackTests(unittest.TestCase):
             self.assertEqual(hours[82][91][0] & 15, 7)
             self.assertEqual(hours[87][91][0] & 15, 15)
             self.assertTrue(all(hours[hour][115][2] == 0 for hour in range(30, 103)))
+            for hour, sample in enumerate(report["samples"]):
+                if not sample["grid_tie_closed"]:
+                    self.assertEqual(hours[hour][114][2:], (0, 0, 0))
+            self.assertEqual(hours[105][114][0], hours[105][115][0])
+            self.assertGreater(hours[105][114][2], 0)
             for hour in (103, 104):
                 self.assertEqual(hours[hour][115], (0, 160, 80, 12, 45))
                 self.assertFalse(report["samples"][hour]["grid_tie_closed"])
@@ -126,6 +136,18 @@ class RecoveryPlaybackTests(unittest.TestCase):
             self.assertEqual(frames[30_000][115][2], 0)
             self.assertEqual(hours[108][91][0] & 192, 0)
             self.assertEqual(hours[108][51][:3], (50, 0, 0))
+
+    def test_transformer_shows_reverse_exchange_in_balanced_recovery_sample(self):
+        report = five_day_recovery([[1000.0] * 24] * 4, [[400.0] * 24] * 2, [[300.0] * 24])
+        sample = report["samples"][105]
+        topology = json.loads((ROOT / "config/sandbox.json").read_text(encoding="utf-8"))
+        # Keep local consumption unchanged, increase local supply and export 1 kW.
+        sample["source_w"]["Gen1"] += sample["grid_exchange_w"] + 1000
+        sample["grid_exchange_w"] = sample["source_w"]["GRID"] = -1000
+        commands = _hour_parameters(sample, topology)
+        for device in (114, 115):
+            self.assertEqual(commands[device][0], 1)
+            self.assertGreater(commands[device][2], 0)
 
     def test_charging_battery_uses_soc_hue_and_incoming_direction(self):
         report = five_day_recovery([[1000.0] * 24] * 4, [[0.0] * 24] * 2, [[0.0] * 24])

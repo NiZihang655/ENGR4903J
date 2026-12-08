@@ -92,7 +92,7 @@ def export(job, native, scene):
     config = ROOT/"config/sandbox.json"
     topology = read(config)
     deadband = topology["feeder_display"]["deadband_w"]
-    notices = _schedule_notices(hours)
+    notices = _schedule_notices(hours, topology["notice_feeders"])
     lines = [f"# Native Simulink | {job.name} | measured_sha256={model_hash}"]
     timeline = []
     means = frame.iloc[:-1].groupby(np.arange(len(frame)-1)//60).mean()
@@ -117,7 +117,7 @@ def export(job, native, scene):
             records[name]=rec
         if records["GRID"]["status"] != "NORMAL" and frame.GridCurrent.iloc[hour*60+1:(hour+1)*60].abs().max() >= 0.02:
             raise ValueError(f"Open grid tie has measured current at hour {hour}")
-        flows={"115":records["GRID"]["P"]}
+        flows={}  # Storage overrides only; the transformer feeders use GRID.P.
         for edge, cfg in topology["feeders"].items():
             for end,sign in (("from",1),("to",-1)):
                 name=cfg[end]
@@ -158,7 +158,8 @@ def export(job, native, scene):
                       deadband_w=deadband,mapping_config_sha256=sha(config),mapping_profile=topology["mapping_profile"],
                       sampling="Signed W and A: arithmetic mean of 60 minute samples [hour,next hour). OLED: hour start SOC % and V. Relay 91: measured switch at +1 min, stable through +59. Grid bit: frozen tie command.",
                       direction="Positive from configured from to to; positive storage W discharges. Blue is planned connection only.",
-                      feeder_sources={e:dict(endpoints=[v["from"],v["to"]],method="measured GridCurrent A x nominal 500 V" if e=="115" else "endpoint injection difference; charging storage overrides direction" ,direct_branch_wattmeter=False) for e,v in topology["feeders"].items()},
+                      feeder_sources={e:dict(endpoints=[v["from"],v["to"]],method=("signed mean GridCurrent A x nominal 500 V" if v.get("series_with", e) == "115"
+                              else "endpoint injection difference; charging storage overrides direction"), direct_branch_wattmeter=False) for e,v in topology["feeders"].items()},
                       physical_check_exceptions=verification.get("failed_physical_checks",[]))
         player.atomic(job/"commands.txt",txt.read_bytes())
         player.atomic(job/"playback_timeline.json",json.dumps(timeline,indent=2).encode())

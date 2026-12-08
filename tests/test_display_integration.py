@@ -54,6 +54,7 @@ class DisplayIntegrationTests(unittest.TestCase):
    self.assertEqual([shown(107,m) for m in range(614,622)],[96,64,64,0,None,0,64,96])
    self.assertEqual([shown(106,m) for m in (615,616,617,620)],[64,64,None,None])
    self.assertEqual(shown(112,617),96)
-   self.assertEqual(shown(114,617),None)
+   self.assertEqual(shown(115,617),96)  # The single-day fixture has nonzero grid exchange.
+   self.assertEqual(shown(114,617),shown(115,617))
    self.assertEqual(shown(109,617),96)  # Ordinary line stays green despite low SOC elsewhere.
 

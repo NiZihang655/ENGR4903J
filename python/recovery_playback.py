@@ -15,13 +15,6 @@ PLAYBACK_KIND = "five_day_recovery"
 NOTICE_HOURS = 2
 NOTICE_LENGTH = 12
 FADE_STEPS_MS = (200, 500)
-# Feeder cues follow the sand table geometry. CommCenter shares the Gen2 site.
-NOTICE_FEEDERS = {
-    "GRID": 115, "Gen1": 109, "Gen2": 104,
-    "Hospital": 109, "CommCenter": 106, "ResArea1": 114, "ResArea2": 102,
-    "PV1": 110, "PV2": 113, "WT1": 102,
-    "DESD1": 112, "DESD2": 108, "DESD3": 107, "DESD4": 101,
-}
 
 
 def _hour_parameters(sample, topology):
@@ -30,8 +23,8 @@ def _hour_parameters(sample, topology):
     caps = sample["source_capacity_w"]
     soc = sample["soc_start_percent"]
     grid_w = sample["grid_exchange_w"]
-    values = [*(power for name, power in sources.items() if name not in STORAGE_IDS),
-              *served.values(), *sample["demand_w"].values(), grid_w]
+    values = [*(power for name, power in sources.items() if name not in STORAGE_IDS and name != "GRID"),
+              *served.values(), *sample["demand_w"].values()]
     if any(not math.isfinite(value) or value < 0 for value in values):
         raise ValueError("Recovery power must be finite and nonnegative.")
     for name in STORAGE_IDS:
@@ -41,7 +34,8 @@ def _hour_parameters(sample, topology):
     if (not math.isclose(math.fsum(sources.values()), math.fsum(served.values()), abs_tol=1e-6)
             or any(served[name] > sample["demand_w"][name] + 1e-6 for name in LOADS)
             or not math.isclose(sources["GRID"], grid_w, abs_tol=1e-6)
-            or (not sample["grid_tie_closed"] and grid_w > 0)):
+            or not math.isfinite(grid_w)
+            or (not sample["grid_tie_closed"] and grid_w != 0)):
         raise ValueError(f"Invalid power balance at {sample['time']}.")
     deadband = topology["feeder_display"]["deadband_w"]
     records, lights = {}, {}
@@ -68,9 +62,9 @@ def _hour_parameters(sample, topology):
         records[name] = {"P": power, "status": "NORMAL" if connected else "ISOLATED", **state}
         lights[name] = {"status": "NORMAL" if lit else "ISOLATED"}
 
-    # F115 depicts the model grid import. During the hospital-only stage F109
+    # Both transformer feeders use the signed GRID record. In the hospital-only stage F109
     # depicts Gen1 supply to the hospital. Other lines use existing proxies.
-    flows = {"115": grid_w}
+    flows = {}
     if not sample["grid_tie_closed"] and not any(sample["load_eligible"][name] for name in LOADS[1:]):
         flows["109"] = sources["Gen1"]
     # During charging, use the battery's signed power for the direction cue.
@@ -83,11 +77,7 @@ def _hour_parameters(sample, topology):
     return _parameters(records, topology, branch_flows=flows, building_records=lights)
 
 
-def _connection_notices(table):
-    return _schedule_notices(compile_event_table(table))
-
-
-def _schedule_notices(schedule):
+def _schedule_notices(schedule, notice_feeders):
     notices = [{} for _ in schedule]
 
     states = [
@@ -98,7 +88,7 @@ def _schedule_notices(schedule):
     ]
     for hour, (before, upcoming) in enumerate(zip(states, states[1:]), start=1):
         forming_island = upcoming["Gen1"] and not (before["Gen1"] or before["GRID"])
-        for name, feeder in NOTICE_FEEDERS.items():
+        for name, feeder in notice_feeders.items():
             if not upcoming[name] or before[name]:
                 continue
             for lead in range(1, min(NOTICE_HOURS, hour) + 1):
@@ -154,7 +144,7 @@ def export_five_day_commands(result_file, *, duration_ms=None):
         raise ValueError("Playback requires at least one millisecond per event hour.")
     config_file = ROOT / "config/sandbox.json"
     topology = strict_json(config_file.read_text(encoding="utf-8"))
-    notices = _connection_notices(report["event_table"])
+    notices = _schedule_notices(compile_event_table(report["event_table"]), topology["notice_feeders"])
     report_hash = sha(result_file)
     lines = [f"# Five-day recovery display | job={folder.name} | report_sha256={report_hash}",
              "# Hourly ideal-bus trial. Feeder flows are display proxies. OLED voltage bytes are zero (unavailable).",
