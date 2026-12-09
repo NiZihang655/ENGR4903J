@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.colors import ListedColormap
 from matplotlib.patches import Patch
+from matplotlib.ticker import FormatStrFormatter
 import numpy as np
 import pandas as pd
 from scipy.io import loadmat
@@ -67,6 +68,10 @@ def main():
     planned = plans[[4, 12, 1, 8]].T.reshape(5, 24, 4).sum(axis=1) / 1000
     receipts = [read(job / d / "consensus.json") for d in DAYS]
     end_soc = np.array([r["measured_end_soc_percent"] for r in receipts])
+    connected = f[["DaySwitch_" + n for n in BATTERIES]].to_numpy() == 1
+    connected_by_day = connected.reshape(5, 1440, len(BATTERIES)).any(axis=1)
+    soc_errors = np.where(connected_by_day, abs(end_soc - 50), 0).max(axis=1)
+    soc_errors[~connected_by_day.any(axis=1)] = np.nan
     v = f[["DayVoltageV_" + n for n in LOADS]].to_numpy()
     mask = (f[["DaySwitch_" + n for n in LOADS]].to_numpy() == 1) & ((np.arange(7200)%60 >= 5)[:, None])
     stable_voltage = np.where(mask, v, np.nan)
@@ -80,29 +85,37 @@ def main():
                "renewables_kWh": samples[["DayPowerW_" + n for n in ("PV1", "PV2", "WT1")]].sum().sum()/60000,
                "min_online_voltage_V": np.nanmin(vv) if np.isfinite(vv).any() else np.nan,
                "max_online_voltage_V": np.nanmax(vv) if np.isfinite(vv).any() else np.nan,
-               "max_soc_error_pp": max(abs(end_soc[i]-50)),
+               "active_storage_count": int(connected_by_day[i].sum()),
+               "max_soc_error_pp": soc_errors[i],
                "max_plan_residual_W": receipts[i]["max_plan_imbalance_W"]}
         row.update({n + "_kWh": daily[i, j] for j, n in enumerate(LOADS)})
         row.update({n + "_end_soc_pct": end_soc[i, j] for j, n in enumerate(BATTERIES)})
         rows.append(row)
     pd.DataFrame(rows).to_csv(out / "five_day_statistics.csv", index=False)
 
-    fig1, ax = new_figure("Five-day service restoration", "Native Simulink  |  120 simulated hours  |  1-minute measurements", (2, 2))
+    fig1, ax = new_figure("Five-day service restoration",
+                          "Native Simulink  |  Minute data  |  A and C omit the midnight initialization samples", (2, 2))
+    show_power = f.seconds % 86400 != 0
     for j, name in enumerate(LABELS):
-        ax[0, 0].plot(t, loads[:, j]/1000, lw=1.3, label=name, color=COLORS[j])
-        ax[0, 1].bar(DAYS, daily[:, j], bottom=daily[:, :j].sum(axis=1), color=COLORS[j])
+        ax[0, 0].plot(t, np.where(show_power, loads[:, j]/1000, np.nan), lw=1.3, label=name, color=COLORS[j])
+        ax[0, 1].bar(DAYS, daily[:, j], bottom=daily[:, :j].sum(axis=1), color=COLORS[j], label=name)
     ax[0, 0].legend(ncol=2, frameon=False, fontsize=8)
     panel(ax[0, 0], "A", "Load power", "Power (kW)")
     panel(ax[0, 1], "B", "Daily delivered energy", "Energy (kWh)")
-    ax[0, 1].plot(DAYS, planned.sum(axis=1), color=RED, ls="--", marker="o", label="Scheduled energy")
-    ax[0, 1].legend(frameon=False)
+    ax[0, 1].scatter(DAYS, planned.sum(axis=1), color=RED, marker="_", s=160,
+                     linewidths=2, label="Scheduled energy", zorder=4)
+    ax[0, 1].legend(ncol=2, frameon=False, fontsize=8, loc="upper center",
+                    bbox_to_anchor=(.5, -.075))
     for j, name in enumerate(("Gen1", "Gen2")):
-        ax[1, 0].plot(t, f["DayPowerW_" + name]/1000, color=COLORS[j], label=name)
-    ax[1, 0].plot(t, f[["DayPowerW_" + n for n in ("PV1", "PV2", "WT1")]].sum(axis=1)/1000,
+        ax[1, 0].plot(t, f["DayPowerW_" + name].where(show_power)/1000, color=COLORS[j], label=name)
+    ax[1, 0].plot(t, f[["DayPowerW_" + n for n in ("PV1", "PV2", "WT1")]].sum(axis=1).where(show_power)/1000,
                   color=COLORS[2], label="Wind and solar")
     ax[1, 0].legend(frameon=False, fontsize=8)
     panel(ax[1, 0], "C", "Generator and renewable power", "Power (kW)")
-    ax[1, 1].barh(np.arange(len(EVENTS)), [h for h, _ in EVENTS], color=TEAL)
+    ax[1, 1].scatter([hour for hour, _ in EVENTS], np.arange(len(EVENTS)), color=TEAL, s=28)
+    for i, (hour, _) in enumerate(EVENTS):
+        ax[1, 1].annotate(f"D{hour//24+1} {hour%24:02d}:00", (hour, i), xytext=(-7, 0),
+                          textcoords="offset points", ha="right", va="center", fontsize=8)
     ax[1, 1].set_yticks(np.arange(len(EVENTS)), [name for _, name in EVENTS])
     ax[1, 1].invert_yaxis()
     panel(ax[1, 1], "D", "Restoration milestones")
@@ -120,8 +133,14 @@ def main():
     panel(ax[0, 0], "A", "Storage SOC while connected", "SOC (%)")
     ax[0, 0].axhline(50, ls="--", lw=.9, color="#899AA4")
     ax[0, 0].legend(ncol=2, frameon=False, fontsize=8)
-    ax[0, 1].bar(DAYS, np.max(abs(end_soc-50), axis=1)*1000, color=TEAL)
-    panel(ax[0, 1], "B", "Maximum midnight deviation from 50%", "Deviation (0.001 percentage points)")
+    ax[0, 1].bar(DAYS, soc_errors, color=TEAL)
+    ax[0, 1].set_ylim(0, np.nanmax(soc_errors)*1.28)
+    ax[0, 1].yaxis.set_major_formatter(FormatStrFormatter("%.5f"))
+    for i, error in enumerate(soc_errors):
+        text = f"{error:.6f} pp" if np.isfinite(error) else "No active\nstorage"
+        ax[0, 1].annotate(text, (i, error if np.isfinite(error) else 0),
+                          xytext=(0, 4), textcoords="offset points", ha="center", fontsize=8)
+    panel(ax[0, 1], "B", "Midnight SOC error for batteries used that day", "Maximum deviation (percentage points)")
     for j, name in enumerate(LABELS):
         ax[1, 0].plot(t, stable_voltage[:, j], color=COLORS[j], label=name, lw=.8)
     for bound in (450, 550):

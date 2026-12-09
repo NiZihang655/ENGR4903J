@@ -47,7 +47,7 @@ Copy-Item config/environment.example.json config/environment.json
 ### 2. 启动系统与界面导览
 
 1. 在项目根目录双击 **`start.cmd`**，**保留弹出的黑色服务窗口不要关闭**。
-2. 等待黑框输出 `READY` 后，系统会自动打开 **LabVIEW `Controller.vi`** 与独立的 **`Simulink Workbench`** 窗口（首次启动会自动从 `demo/five_day_native.zip` 解压预置的五天正式结果）。
+2. 等待黑框输出 `READY` 后，系统会打开 **LabVIEW `Controller.vi`** 与 **`Simulink Workbench`**。首次启动时，启动器从 `demo/five_day_event_dispatch/native_results.zip` 安装终版测量数据和冻结输入。
 3. 在 `Controller.vi` 左上角点击**白色向右运行箭头**，确认右上角 **`Current Task Playback (TXT)` 开关处于关闭状态**（软件仿真期间保持关闭，连接实体沙盘准备发送 UDP 时再打开）。
 
 ![Simulink Workbench 五天默认恢复模板界面](docs/images/workbench-5day.png)
@@ -73,11 +73,11 @@ Copy-Item config/environment.example.json config/environment.json
 
 #### 回路一：10 秒快速演示回路（免等 MATLAB，直接展示五天灾后恢复与沙盘装载）
 
-适用于现场答辩或快速联调，直接读取已验证的五天原生 Simulink 结果（当前任务 `91a78d425c1f4acf9a9f818246c2b907`，覆盖断网全黑 → 医院孤岛 → 分区扩供 → 主网重联共 7,201 个分钟测点）：
+现场演示读取终版原生 Simulink 任务 `d5_island_feedback_20261209_final`，包含全黑停电、医院孤岛、分区复电和主网合闸的 7,201 个分钟测点。
 
 1. 启动 `start.cmd`，在工作台加载默认五日恢复模板并保留其原始事件和预测。启动器会从仓库安装配套量测和冻结输入。
 2. 点击底部 **`5-Day Demo`**，再点击旁边的 **`Stage TXT`**。
-3. 核对工作台底部状态栏显示 `TXT Ready  120 s  2520 cmds`，同时 `Controller.vi` 左上角 `script Status` 变为 当前任务的就绪状态。也可直接下载[已生成的 120 秒 commands.txt](demo/native_hourly_recovery/commands.txt)。
+3. 工作台应显示 `TXT Ready  120 s  2520 cmds`，控制面板的 `script Status` 应显示终版任务就绪。[终版 120 秒 TXT](demo/five_day_event_dispatch/commands.txt)
 4. 点击工作台底部 `Results` 行的 **`All`** 或 **`D1` … `D5`**，再切换到 `Controller.vi` 顶部的 **`Results`** 页面，即可查看全程或单日的四路储能 SOC、里程碑汇总表、13 节点功率、医院三曲线（基础需求 / 有效输入 / 实测供电）与开关状态。
 5. **免重算切换回放速度**：若想改为 60 秒快放，只需将顶栏 `Playback (s)` 改为 **`60`** 后再点一次 **`Stage TXT`**，不到 1 秒即可从同一份测量结果重新生成并装载 `60 s` 指令，无需重跑 MATLAB。
 6. 现场沙盘网络与设备核对无误后，打开 `Controller.vi` 右上角 **`Current Task Playback (TXT)`** 开始硬件回放，结束后关闭开关。
@@ -142,7 +142,7 @@ Copy-Item config/environment.example.json config/environment.json
 | `start.cmd` / `tools/launch.py` | 唯一推荐启动入口：校验端口与播放绑定、启动桥接服务、同启 LabVIEW 与 `Simulink Workbench` |
 | `python/multiday_gui.py` | 纯英文可视化多日工作台源码 |
 | `matlab/multiday_reference/` | 随仓库分发的只读单日参考模型副本与测量探针构建脚本 |
-| `demo/five_day_native.zip` | 预置五天正式原生结果包（首次启动自动解压至 `runs/stage03_regulated_03`） |
+| `demo/five_day_event_dispatch/native_results.zip` | 终版原生结果与冻结输入，首次启动安装到 `runs/` |
 | `runs/<job_id>/` | 每次多日任务的冻结输入（`scenario.json`、`hours.json`、`profiles/*.mat`）及永久归档的 `commands.txt`、`commands_manifest.json`、`playback_timeline.json` |
 | `runs/<job_id>_native/` | 同一任务的原生 Simulink 输出（`simulation_output.mat`、`measured.csv`、`applied_hours.mat`、`run.json`） |
 | `runtime/current_commands.txt` | **LabVIEW 播放器唯一激活读取文件**（安全装载时由当前任务的 `commands.txt` 原子覆盖） |
@@ -163,7 +163,7 @@ Copy-Item config/environment.example.json config/environment.json
 #### 多日物理模型说明与已知边界
 
 - **孤岛构网假设**：区域停电孤岛运行期间，模型副本在 `Gen1` 端口启用 `500 V` 下垂调压（`0.25 Ω`）、`0–8 A` 限流与 `5 F` 直流母线缓冲。每日储能功率由 Simulink 原生共识求解。
-- **已知数据特征**：工程原始 `CommCenter` 负荷预测较高，五天模板在 `D2` 断网前并网期有 27 个小时端电压处于 `435.40–450 V`（已透明记录于 `commands_manifest.json` 的 `physical_check_exceptions`，不影响运行与沙盘回放）。
+- 五天终版按每小时第 05–59 分钟统计在线负荷端电压，范围为 **460.47–516.34 V**，D2 全黑停电时没有在线负荷。D5 通信中心在启动第 1–4 分钟低于 475 V，第 5 分钟升至 476.20 V。09:00 合闸后，通信中心端电压约为 **460.37–470.10 V**（全部分钟采样）。[终版英文图与逐日统计](demo/five_day_event_dispatch/README.md)
 
 ---
 
@@ -177,7 +177,7 @@ Copy-Item config/environment.example.json config/environment.json
 | 刚打开软件时 `Controller.vi` 显示无当前任务 | 正常安全保护机制：每次新会话默认清空 `current_commands.txt` 防误播；运行当前模板后装载同源 TXT |
 | 迁移到另一台电脑后播放路径不匹配 | 在新电脑直接双击该目录的 `start.cmd`；当 `Controller.vi` 处于空闲未运行态时，启动器会自动校验并重绑定本地 `runtime/current_commands.txt` |
 
-在项目根目录执行以下命令可运行离线自动化回归测试套件（当前共 **116 项测试**）：
+在项目根目录运行离线自动化回归测试。
 
 ```powershell
 py -3.11 tools/run_checks.py
@@ -188,7 +188,7 @@ py -3.11 tools/run_checks.py
 ## English Quick Start
 
 1. **Prerequisites**: 64-bit Python 3.11, LabVIEW 2026, and licensed MATLAB R2026a/R2026b (Simulink, Stateflow, Simscape, Simscape Electrical, MATLAB Engine for Python) on Windows. Run `py -3.11 -m pip install -r requirements.txt`, copy `config/environment.example.json` to `config/environment.json`, set `matlab_root` and `labview_exe` (`127.0.0.3:18022`), and verify with `py -3.11 tools/cli.py doctor`.
-2. **Launch**: Double-click `start.cmd` (keep the console open). Both LabVIEW `Controller.vi` and **`Simulink Workbench`** open automatically, and the bundled 5-day formal dataset (`demo/five_day_native.zip`) is unpacked on first launch if missing. Click the LabVIEW Run arrow and keep **Current Task Playback (TXT)** off during software runs. If the workbench is closed, enter `gui` in LabVIEW **Day Simulation → Action** and click **Submit**.
+2. **Launch**. Double-click `start.cmd` and keep the console open. The launcher opens LabVIEW `Controller.vi` and **Simulink Workbench**. It installs missing final five-day data and frozen inputs from `demo/five_day_event_dispatch/native_results.zip`. Click the LabVIEW Run arrow and keep **Current Task Playback (TXT)** off during software runs. To reopen the workbench, enter `gui` in **Day Simulation → Action** and click **Submit**.
 3. **Current five-day run**: Load the recovery template, click Check, then Run 5 Days. Use All or D1–D5 to view the results. Stage TXT re-exports the measurements at the selected playback duration. For the bundled five-day run, load the default five-day recovery template, select 5-Day Demo, then Stage TXT. The launcher installs its measurements and frozen inputs locally.
 4. **Custom Multi-Day Simulink Run**: Set `Scenario` to `Custom` or adjust `Days` (`-` / `+`). Select a day tab (`D1`–`DN`) and `Device`, click **`Edit Forecast`** to adjust and save curves in MATLAB Signal Editor, then click **`Load`** when the tab highlights `(Pending)`. Use **`Add` / `Edit` / `Delete`** to manage hourly events, click **`Check`**, and click **`Run N Days`**. Upon completion, native Simulink measurements automatically update LabVIEW **Results** and stage `runtime/current_commands.txt` (when playback is off).
-5. **Tests**: Run `py -3.11 tools/run_checks.py` to execute the 116 offline unit and contract checks.
+5. **Tests**. Run `py -3.11 tools/run_checks.py` for the offline unit and contract checks.

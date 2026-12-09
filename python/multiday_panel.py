@@ -9,7 +9,7 @@ import numpy as np
 from scipy.io import loadmat, savemat
 
 import multiday_inputs as inputs
-from project_config import ROOT
+from project_config import BUNDLED_EVENT_JOB, ROOT
 from scenario import ScenarioError, write_json
 from results_view import TABLE_LABEL, EVENT_TABLE_LABEL
 
@@ -266,10 +266,13 @@ def panel(action, request, runner):
         if state["scene"]["days"] != 5:
             raise ScenarioError("Choose a five-day scene for 5-Day Demo")
         runs = ROOT / "runs"
-        # Reuse a completed open-loop run only after checking the frozen
-        # scenario and forecasts with the same validator used for TXT export.
-        candidates = sorted(runs.glob("*_native/run.json"),
-                            key=lambda path: path.stat().st_mtime, reverse=True)
+        # Prefer the published event demo. Validate all candidates against the
+        # current scene and forecasts using the same checks as TXT export.
+        candidates = [runs / BUNDLED_EVENT_JOB / "run.json"]
+        candidates += sorted(runs.glob("*_native/run.json"),
+                             key=lambda path: path.stat().st_mtime, reverse=True)
+        expected = [{**step, "connected_storage": sorted(step["connected_storage"])}
+                    for step in inputs.validate(state["scene"])]
         for result in candidates:
             folder = result.parent
             job = folder.with_name(folder.name.removesuffix("_native"))
@@ -281,9 +284,7 @@ def panel(action, request, runner):
                 frozen, _, _ = sources(job, folder, state["scene"])
             except (FileNotFoundError, ValueError):
                 continue
-            expected = inputs.validate(state["scene"])
-            if any(saved != {**step, "connected_storage": sorted(step["connected_storage"])}
-                   for saved, step in zip(frozen, expected)):
+            if frozen != expected:
                 continue
             break
         else:

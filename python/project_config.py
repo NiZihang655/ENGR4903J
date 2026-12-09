@@ -5,6 +5,8 @@ from pathlib import Path
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
+BUNDLED_EVENT_JOB = "d5_island_feedback_20261209_final"
+BUNDLED_EVENT_INPUT = "native_hourly_9da582bd99"
 
 
 def version():

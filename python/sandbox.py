@@ -208,7 +208,7 @@ def export_commands(folder, *, demo_ms=None, step_seconds=3600, config_path=None
                   power_unit='W',energy_unit='Wh',soc_unit='percent',
                   limitations=['Feeder flows and main-grid balance are visual estimates, not branch measurements.',
                     'Offline OLED is explicitly set to zero; no documented hardware blanking opcode.',
-                    'Wind speed is a power-based visual estimate.', 'Physical hardware response requires鐜板満楠屾敹.'])
+                    'Wind speed is a power-based visual estimate.', 'Physical hardware response requires on-site acceptance.'])
     manifest['display_event_count']=len(display_events)
     manifest['feeder_display']=topology['feeder_display']
     manifest['display_events_are_physical']=False
