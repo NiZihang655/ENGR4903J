@@ -9,6 +9,20 @@ import multiday_inputs as inputs
 
 
 class MultidayInputsTests(unittest.TestCase):
+    def test_first_connection_is_fifty_and_reconnection_has_no_new_arrival(self):
+        scene = inputs.new_scene(1)
+        scene["events"] = [["D1 08:00", "storage", "DESD2", "arrival_soc", "42"],
+                           ["D1 08:00", "storage", "DESD2", "connected", "true"],
+                           ["D1 15:00", "storage", "DESD2", "connected", "false"],
+                           ["D1 18:00", "storage", "DESD2", "connected", "true"]]
+        with self.assertRaisesRegex(ValueError, "50%"):
+            inputs.validate(scene)
+        scene["events"][0][-1] = "50"
+        hours = inputs.validate(scene)
+        self.assertEqual(hours[0]["arrivals"], {"DESD1": 50})
+        self.assertEqual(hours[8]["arrivals"], {"DESD2": 50})
+        self.assertEqual(hours[18]["arrivals"], {})
+
     def test_consensus_template_keeps_hourly_recovery_in_frozen_input(self):
         scene = inputs.new_scene(5, template=True)
         with tempfile.TemporaryDirectory() as folder:

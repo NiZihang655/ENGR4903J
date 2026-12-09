@@ -168,6 +168,7 @@
       "device_id": "102",
       "from": "ResArea1",
       "to": "WT1",
+      "load_terminal": "ResArea1",
       "led_length_max": 100,
       "rated_w": 8000
     },
@@ -245,6 +246,7 @@
       "device_id": "113",
       "from": "ResArea2",
       "to": "PV2",
+      "load_terminal": "ResArea2",
       "led_length_max": 100,
       "rated_w": 8000
     },

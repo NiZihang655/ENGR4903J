@@ -1,0 +1,16 @@
+device,from,to,off_frames,notice_frames,green_frames,yellow_frames,red_frames
+101,DESD1,ResArea1,82,2,36,0,0
+102,ResArea1,WT1,56,2,62,0,0
+103,WT1,CommCenterJunction,61,2,57,0,0
+104,Gen2,CommCenterJunction,52,2,66,0,0
+105,PV2,CommCenterJunction,109,2,9,0,0
+106,DESD3,CommCenterJunction,56,0,60,4,0
+107,Hospital,DESD3,56,1,59,4,0
+108,DESD2,Hospital,76,2,38,4,0
+109,Gen1,Hospital,32,1,87,0,0
+110,DESD2,PV1,80,2,34,4,0
+111,PV1,DESD4,87,0,29,4,0
+112,DESD4,ResArea2,85,2,29,4,0
+113,ResArea2,PV2,61,2,57,0,0
+114,Transformer,LowVoltageBranches,81,0,39,0,0
+115,GRID,Transformer,79,2,39,0,0

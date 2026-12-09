@@ -33,17 +33,29 @@ def read_commands(path):
 
 def _parameters(records,topology, *, branch_flows=None, building_records=None):
     commands={}
-    endpoints = {name: (records[name], node['type']) for name, node in topology['nodes'].items()}
-    for name in topology.get('junctions', []):
-        endpoints[name] = ({'status': 'NORMAL', 'P': 0}, 'Junction')
+    endpoints = {name: (records[name], cfg['type']) for name, cfg in topology['nodes'].items()}
+    # A passive junction contributes no device injection or switch condition.
+    for junction in topology.get('junctions', ()):
+        endpoints[junction] = ({'P': 0, 'status': 'NORMAL'}, 'Junction')
     flows = dict(branch_flows or {})
-    # No injection at the transformer: both series feeders carry the signed grid exchange.
+    # The transformer has no injection between the two series feeders.
     grid = records['GRID']
     flows['115'] = flows.get('115', grid['P']) if grid['status'] == 'NORMAL' else 0.0
     for edge,cfg in topology['feeders'].items():
         f,t=cfg['from'],cfg['to']
-        p=mapping.map_feeder(cfg, *endpoints[f], *endpoints[t],
-                             branch_flow_w=flows.get(cfg.get('series_with', edge)),display=topology['feeder_display'])
+        from_node, to_node = endpoints[f], endpoints[t]
+        flow = flows.get(cfg.get('series_with', edge))
+        load = cfg.get('load_terminal')
+        if load is not None:
+            # The supply-side device taps the bus. Its isolation switch
+            # does not isolate the load terminal displayed on this strip.
+            bus = ({'P': 0, 'status': 'NORMAL'}, 'Junction')
+            demand = max(0, records[load]['P'])
+            if load == f:
+                to_node, flow = bus, -demand
+            else:
+                from_node, flow = bus, demand
+        p=mapping.map_feeder(cfg, *from_node, *to_node, branch_flow_w=flow, display=topology['feeder_display'])
         # Legacy mapping used 1=forward; the manual specifies 0=forward.
         direction=topology['direction_forward'] if p.direction==1 else 1-topology['direction_forward']
         commands[int(cfg['device_id'].removeprefix('LED'))]=(direction,p.color,p.brightness,p.length,p.speed)

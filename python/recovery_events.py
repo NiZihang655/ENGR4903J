@@ -8,6 +8,7 @@ from scenario import STORAGE_IDS, ScenarioError, strict_json
 
 LOADS = ("Hospital", "CommCenter", "ResArea1", "ResArea2")
 STORY_END_HOUR = 120
+FIRST_SOC_PERCENT = 50
 
 
 def default_event_table():
@@ -61,10 +62,12 @@ def compile_event_table(rows, *, days=5, allow_empty=False):
             value = text
         else:
             value = strict_json(text)
-            if prop in ("scale", "arrival_soc"):
-                lo, hi = (0, 10) if prop == "scale" else (10, 80)
-                if type(value) not in (int, float) or not math.isfinite(value) or not lo <= value <= hi:
-                    raise ScenarioError(f"Event row {number}: {prop} must be between {lo} and {hi}.")
+            if prop == "arrival_soc":
+                if type(value) not in (int, float) or value != FIRST_SOC_PERCENT:
+                    raise ScenarioError(f"Event row {number}: first battery connection requires {FIRST_SOC_PERCENT}% SOC.")
+            elif prop == "scale":
+                if type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value <= 10:
+                    raise ScenarioError(f"Event row {number}: scale must be between 0 and 10.")
             elif prop == "power_w":
                 if type(value) not in (int, float) or not math.isfinite(value):
                     raise ScenarioError(f"Event row {number}: power_w must be finite (positive discharge, negative charge).")
@@ -100,7 +103,7 @@ def compile_event_table(rows, *, days=5, allow_empty=False):
         if tie_closed and not available:
             raise ScenarioError(f"{time}: the grid tie cannot be closed while the grid is unavailable.")
         schedule.append(dict(
-            arrivals={**({"DESD1": 50} if hour == 0 else {}), **arrivals}, connected_storage=connected,
+            arrivals={**({"DESD1": FIRST_SOC_PERCENT} if hour == 0 else {}), **arrivals}, connected_storage=connected,
             storage_power_w={name: value for (kind, name, prop), value in changes.items() if prop == "power_w"},
             grid_available=available, grid_tie_closed=tie_closed,
             renewable_factors={name: state["renewable", name, "scale"] for name in ("PV1", "PV2", "WT1")},

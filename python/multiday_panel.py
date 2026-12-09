@@ -274,7 +274,9 @@ def panel(action, request, runner):
             folder = result.parent
             job = folder.with_name(folder.name.removesuffix("_native"))
             try:
-                if json.loads(result.read_text(encoding="utf-8")).get("dispatch") != "Native daily CoDEMS":
+                if json.loads(result.read_text(encoding="utf-8")).get("dispatch") not in (
+                    "Event-triggered CoDEMS", "Native daily CoDEMS"
+                ):
                     continue
                 frozen, _, _ = sources(job, folder, state["scene"])
             except (FileNotFoundError, ValueError):

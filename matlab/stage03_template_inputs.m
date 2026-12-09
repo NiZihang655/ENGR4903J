@@ -40,7 +40,7 @@ for day=1:numel(receipt.days)
             end
             if isfield(s.arrivals,id)
                 pct=s.arrivals.(id);
-                assert(isscalar(pct) && isfinite(pct) && pct>=10 && pct<=80);
+                assert(isequal(pct,50),'First connection of %s requires 50%% SOC.',id);
                 initialWh(k)=cfg.storage_initialization.E_capacity_Wh(k)*pct/100;
             end
         end

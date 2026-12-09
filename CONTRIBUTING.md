@@ -10,6 +10,11 @@ Read the [repository guide](README.md) and the relevant operating or acceptance 
 
 Run `py -3.11 tools/run_checks.py`, or use the interpreter from your virtual environment. For model and LabVIEW changes, record the product release and the native operation exercised. State whether the evidence came from an offline fixture, loopback, a physical-model run or a hardware test. Keep the accepted results and document known limits.
 
+## Project figures
+
+1. Follow the existing SIL report figure style for simulation results. Use a white background, a light grid, aligned time axes and consistent scales for like quantities. In before/after comparisons, draw the baseline in dashed red and the revised run in solid teal. Group related measurements into panels, label units and mark relevant events, reference limits and offline periods. Use the SIL figures as a visual reference. Use the requested experiment's own data.
+2. Write all figure text in English, including titles, panel labels, axes, units, legends, annotations and figure captions. The surrounding report or discussion may use the audience's language.
+
 ## Submit for review
 
 1. Fetch again and check for new edits to the same shared files before committing or pushing.

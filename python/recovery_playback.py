@@ -91,6 +91,10 @@ def _schedule_notices(schedule, notice_feeders):
         for name, feeder in notice_feeders.items():
             if not upcoming[name] or before[name]:
                 continue
+            # If the hospital is still isolated at Gen1 startup, reserve F109
+            # for the hospital pickup notice.
+            if name == "Gen1" and not upcoming["Hospital"]:
+                continue
             for lead in range(1, min(NOTICE_HOURS, hour) + 1):
                 index = hour - lead
                 step = schedule[index]

@@ -289,7 +289,11 @@ class Workbench:
             _,prop,ids=FIELDS[kind.get()];obj.config(values=ids);obj.set(row[2] if initial else ids[0])
             boolean=prop in {"eligible","available","tie_closed","standby_allowed","connected"}
             vals=["On","Off"] if boolean else {"scale":["1","0.5","0"],"arrival_soc":["50"],"power_w":["0","400","-400"],"label":["Restore","Isolate"]}[prop]
-            value.config(values=vals,state="readonly" if boolean else "normal");value.set(({"true":"On","false":"Off"}.get(row[4],row[4]) if boolean else row[4]) if initial else vals[0])
+            value.config(values=vals,state="readonly" if boolean or prop=="arrival_soc" else "normal")
+            selected=vals[0]
+            if initial and prop!="arrival_soc":
+                selected={"true":"On","false":"Off"}.get(row[4],row[4]) if boolean else row[4]
+            value.set(selected)
         options(True);kind.bind("<<ComboboxSelected>>",lambda _:options())
         def save():
             t,p,_=FIELDS[kind.get()]

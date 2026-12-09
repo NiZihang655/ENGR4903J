@@ -117,7 +117,7 @@ def export(job, native, scene):
             records[name]=rec
         if records["GRID"]["status"] != "NORMAL" and frame.GridCurrent.iloc[hour*60+1:(hour+1)*60].abs().max() >= 0.02:
             raise ValueError(f"Open grid tie has measured current at hour {hour}")
-        flows={}  # Storage overrides only; the transformer feeders use GRID.P.
+        flows={}
         for edge, cfg in topology["feeders"].items():
             for end,sign in (("from",1),("to",-1)):
                 name=cfg[end]
@@ -150,6 +150,18 @@ def export(job, native, scene):
             raise ValueError("Invalid playback timing")
         identity=dict(scene=sha(native/"frozen_input/scenario.json"),hours=sha(native/"frozen_input/hours.json"),
                       profiles=[d["sha256"] for d in receipt["days"]])
+        feeder_sources = {}
+        for edge, feeder in topology["feeders"].items():
+            endpoints = [feeder["from"], feeder["to"]]
+            if feeder.get("series_with", edge) == "115":
+                method = "signed mean GridCurrent A x nominal 500 V; zero when tie is open"
+            elif "load_terminal" in feeder:
+                method = "online load terminal demand: " + feeder["load_terminal"]
+            elif feeder["to"] in topology.get("junctions", ()):
+                method = "device signed power at the common junction"
+            else:
+                method = "endpoint injection difference; charging storage overrides direction"
+            feeder_sources[edge] = dict(endpoints=endpoints, method=method, direct_branch_wattmeter=False)
         manifest=dict(schema="sandbox_commands_v1",playback_kind="native_multiday",available=True,
                       job_id=job.name,input_job_id=receipt["job_id"],scenario_sha256=digest(json.dumps(identity,sort_keys=True).encode()),
                       inputs=identity,physical_simulation_executed=True,measured_csv=str(native/"measured.csv"),
@@ -158,8 +170,7 @@ def export(job, native, scene):
                       deadband_w=deadband,mapping_config_sha256=sha(config),mapping_profile=topology["mapping_profile"],
                       sampling="Signed W and A: arithmetic mean of 60 minute samples [hour,next hour). OLED: hour start SOC % and V. Relay 91: measured switch at +1 min, stable through +59. Grid bit: frozen tie command.",
                       direction="Positive from configured from to to; positive storage W discharges. Blue is planned connection only.",
-                      feeder_sources={e:dict(endpoints=[v["from"],v["to"]],method=("signed mean GridCurrent A x nominal 500 V" if v.get("series_with", e) == "115"
-                              else "endpoint injection difference; charging storage overrides direction"), direct_branch_wattmeter=False) for e,v in topology["feeders"].items()},
+                      feeder_sources=feeder_sources,
                       physical_check_exceptions=verification.get("failed_physical_checks",[]))
         player.atomic(job/"commands.txt",txt.read_bytes())
         player.atomic(job/"playback_timeline.json",json.dumps(timeline,indent=2).encode())

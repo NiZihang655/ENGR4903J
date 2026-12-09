@@ -1,0 +1,158 @@
+{
+  "schema": "sandbox_commands_v1",
+  "playback_kind": "native_multiday",
+  "available": true,
+  "job_id": "d5_island_feedback_20261209_final",
+  "input_job_id": "native_hourly_9da582bd99",
+  "scenario_sha256": "74544a394264e388cfae5ea34c888dd0c9d3a31de34eb380ed80f0383e2c2607",
+  "inputs": {
+    "scene": "ae3ceb3360f26d6f73bc61e9f8b763a4c9174e46e14588c470cb6ad59c007534",
+    "hours": "3e1f0fdb9947296535df655acad628cf4e238966ac683f1980d610fe9f24bdbc",
+    "profiles": [
+      "a7008ccf98815193e0c773e6aade3f55849553aa58e2cc6ff4aa2530969f7bc1",
+      "a7008ccf98815193e0c773e6aade3f55849553aa58e2cc6ff4aa2530969f7bc1",
+      "a7008ccf98815193e0c773e6aade3f55849553aa58e2cc6ff4aa2530969f7bc1",
+      "a7008ccf98815193e0c773e6aade3f55849553aa58e2cc6ff4aa2530969f7bc1",
+      "a7008ccf98815193e0c773e6aade3f55849553aa58e2cc6ff4aa2530969f7bc1"
+    ]
+  },
+  "physical_simulation_executed": true,
+  "measured_csv": "native_results.zip!/d5_island_feedback_20261209_final/measured.csv",
+  "simulation_output_sha256": "01cd58c4a32bb887864ae87d6fb7acfbe7f62dbc94d0883f890fd3f5799ea390",
+  "measured_sha256": "5b58e5620bc605e262ff8c7c42ca12cb23d9f019061962f9b9fe7ef147b0f98a",
+  "command_sha256": "24468733cfc3e9a57be8a5e37cfdca0cec7129929210f3caa6a6ffa3b8de0584",
+  "commands_file": "commands.txt",
+  "frame_count": 120,
+  "command_count": 2520,
+  "total_wait_ms": 120000,
+  "deadband_w": 1.0,
+  "mapping_config_sha256": "af701ea5ba70d4aa44a9b654ee6172679f5e3231b4bd2d0d8f85c591a81979e8",
+  "mapping_profile": "report16_v1",
+  "sampling": "Signed W and A: arithmetic mean of 60 minute samples [hour,next hour). OLED: hour start SOC % and V. Relay 91: measured switch at +1 min, stable through +59. Grid bit: frozen tie command.",
+  "direction": "Positive from configured from to to; positive storage W discharges. Blue is planned connection only.",
+  "feeder_sources": {
+    "101": {
+      "endpoints": [
+        "DESD1",
+        "ResArea1"
+      ],
+      "method": "endpoint injection difference; charging storage overrides direction",
+      "direct_branch_wattmeter": false
+    },
+    "102": {
+      "endpoints": [
+        "ResArea1",
+        "WT1"
+      ],
+      "method": "online load terminal demand: ResArea1",
+      "direct_branch_wattmeter": false
+    },
+    "103": {
+      "endpoints": [
+        "WT1",
+        "CommCenterJunction"
+      ],
+      "method": "device signed power at the common junction",
+      "direct_branch_wattmeter": false
+    },
+    "104": {
+      "endpoints": [
+        "Gen2",
+        "CommCenterJunction"
+      ],
+      "method": "device signed power at the common junction",
+      "direct_branch_wattmeter": false
+    },
+    "105": {
+      "endpoints": [
+        "PV2",
+        "CommCenterJunction"
+      ],
+      "method": "device signed power at the common junction",
+      "direct_branch_wattmeter": false
+    },
+    "106": {
+      "endpoints": [
+        "DESD3",
+        "CommCenterJunction"
+      ],
+      "method": "device signed power at the common junction",
+      "direct_branch_wattmeter": false
+    },
+    "107": {
+      "endpoints": [
+        "Hospital",
+        "DESD3"
+      ],
+      "method": "endpoint injection difference; charging storage overrides direction",
+      "direct_branch_wattmeter": false
+    },
+    "108": {
+      "endpoints": [
+        "DESD2",
+        "Hospital"
+      ],
+      "method": "endpoint injection difference; charging storage overrides direction",
+      "direct_branch_wattmeter": false
+    },
+    "109": {
+      "endpoints": [
+        "Gen1",
+        "Hospital"
+      ],
+      "method": "endpoint injection difference; charging storage overrides direction",
+      "direct_branch_wattmeter": false
+    },
+    "110": {
+      "endpoints": [
+        "DESD2",
+        "PV1"
+      ],
+      "method": "endpoint injection difference; charging storage overrides direction",
+      "direct_branch_wattmeter": false
+    },
+    "111": {
+      "endpoints": [
+        "PV1",
+        "DESD4"
+      ],
+      "method": "endpoint injection difference; charging storage overrides direction",
+      "direct_branch_wattmeter": false
+    },
+    "112": {
+      "endpoints": [
+        "DESD4",
+        "ResArea2"
+      ],
+      "method": "endpoint injection difference; charging storage overrides direction",
+      "direct_branch_wattmeter": false
+    },
+    "113": {
+      "endpoints": [
+        "ResArea2",
+        "PV2"
+      ],
+      "method": "online load terminal demand: ResArea2",
+      "direct_branch_wattmeter": false
+    },
+    "114": {
+      "endpoints": [
+        "Transformer",
+        "LowVoltageBranches"
+      ],
+      "method": "signed mean GridCurrent A x nominal 500 V; zero when tie is open",
+      "direct_branch_wattmeter": false
+    },
+    "115": {
+      "endpoints": [
+        "GRID",
+        "Transformer"
+      ],
+      "method": "signed mean GridCurrent A x nominal 500 V; zero when tie is open",
+      "direct_branch_wattmeter": false
+    }
+  },
+  "physical_check_exceptions": [
+    "D5 communication center below 475 V during startup and after reconnection"
+  ]
+}
