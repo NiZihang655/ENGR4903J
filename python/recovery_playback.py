@@ -77,7 +77,7 @@ def _hour_parameters(sample, topology):
     return _parameters(records, topology, branch_flows=flows, building_records=lights)
 
 
-def _schedule_notices(schedule, notice_feeders):
+def _schedule_notices(schedule, notice_feeders, *, hospital_pickup_cue=False):
     notices = [{} for _ in schedule]
 
     states = [
@@ -93,7 +93,7 @@ def _schedule_notices(schedule, notice_feeders):
                 continue
             # If the hospital is still isolated at Gen1 startup, reserve F109
             # for the hospital pickup notice.
-            if name == "Gen1" and not upcoming["Hospital"]:
+            if hospital_pickup_cue and name == "Gen1" and not upcoming["Hospital"]:
                 continue
             for lead in range(1, min(NOTICE_HOURS, hour) + 1):
                 index = hour - lead

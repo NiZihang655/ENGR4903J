@@ -92,7 +92,7 @@ def export(job, native, scene):
     config = ROOT/"config/sandbox.json"
     topology = read(config)
     deadband = topology["feeder_display"]["deadband_w"]
-    notices = _schedule_notices(hours, topology["notice_feeders"])
+    notices = _schedule_notices(hours, topology["notice_feeders"], hospital_pickup_cue=True)
     lines = [f"# Native Simulink | {job.name} | measured_sha256={model_hash}"]
     timeline = []
     means = frame.iloc[:-1].groupby(np.arange(len(frame)-1)//60).mean()
