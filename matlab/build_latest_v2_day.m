@@ -39,7 +39,12 @@ for k=1:13
     if isfield(cfg,'consensus_active') && ~cfg.consensus_active(k), state='off'; end
     set_param(config,activeNames{k},state);
 end
-set_param(config,'AdjacencyConfig',mat2str(cfg.A(:,:,1)));
+if isfield(cfg,'hourly_active')
+    % Registration only. Even a blackout needs a valid initialization graph.
+    set_param(config,'AdjacencyConfig',mat2str(ones(13)-eye(13)));
+else
+    set_param(config,'AdjacencyConfig',mat2str(cfg.A(:,:,1)));
+end
 set_param(mdl,'InitFcn',sprintf('initAgents_f; apply_latest_v2_day(''%s'');',mdl), ...
     'StopTime','inf','ReturnWorkspaceOutputs','on','FastRestart','off');
 evalin('base',sprintf('initAgents_f; apply_latest_v2_day(''%s'');',mdl));
@@ -47,7 +52,7 @@ manifest=struct('model',target,'source',fullfile(source,[mdl '.slx']), ...
     'communication_adapters',0,'controlled_existing_switches',0,'native_update_passed',false);
 
 sf=sfroot;
-if ~isfield(cfg,'consensus_active')
+if ~isfield(cfg,'consensus_active') || isfield(cfg,'hourly_active')
 for k=1:13
     adapter=[mdl '/' cfg.agent_order{k} '/Intelligence/Read_block/CommAdapter'];
     chart=sf.find('-isa','Stateflow.EMChart','Path',adapter);
@@ -77,7 +82,7 @@ for k=1:13
     end
 end
 
-end % Native daily consensus keeps the original CommAdapter charts.
+end % Legacy daily jobs without hourly_active retain their original adapters.
 % The original clock is enabled by actual scheduling readiness, not wall time.
 add_block([mdl '/PVAgent1/Physics/Enabled Clock'],[mdl '/DayClock'], ...
     'Position',[40 40 100 85]);

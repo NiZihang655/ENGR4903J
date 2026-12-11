@@ -8,13 +8,24 @@ assert(numel(cfg.A_flat) == 13*13*24 && numel(cfg.W_flat) == 13*13*24, ...
     'Day:MatrixSize', 'Expected 24 matrices of size 13 by 13.');
 cfg.A = reshape(double(cfg.A_flat), 13, 13, 24);
 cfg.W = reshape(double(cfg.W_flat), 13, 13, 24);
+hourly=isfield(cfg,'hourly_active');
+if hourly
+    assert(islogical(cfg.hourly_active) && isequal(size(cfg.hourly_active),[13 24]),'Day:Mask','Invalid hourly mask.');
+    registered=any(cfg.hourly_active,2);
+    assert(~any(registered) || isequal(registered,cfg.consensus_active(:)),'Day:Registry','Registration mismatch.');
+end
 for h = 1:24
     a = cfg.A(:,:,h); w = cfg.W(:,:,h);
     assert(all(isfinite(a(:))) && all(a(:)==0 | a(:)==1) && isequal(a,a.') && all(diag(a)==0), ...
         'Day:Adjacency', 'Invalid adjacency at hour %d.', h-1);
-    assert(max(conncomp(graph(a))) == 1, 'Day:Disconnected', 'Disconnected graph at hour %d.', h-1);
+    online=true(13,1);
+    if hourly, online=cfg.hourly_active(:,h); end
+    assert(~any(any(a(~online,:))),'Day:OfflineEdge','Offline edge at hour %d.',h-1);
+    if nnz(online)>1
+        assert(max(conncomp(graph(a(online,online)))) == 1, 'Day:Disconnected', 'Disconnected graph at hour %d.', h-1);
+    end
     degree = sum(a,2);
-    expected = eye(13) - (diag(degree)-a)/(max(degree)+1);
+    expected = diag(double(online)) - (diag(degree)-a)/(max(degree)+1);
     assert(all(isfinite(w(:))) && max(abs(w(:)-expected(:))) < 1e-12, ...
         'Day:Weights', 'Weights disagree with adjacency at hour %d.', h-1);
 end

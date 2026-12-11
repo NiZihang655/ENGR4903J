@@ -6,7 +6,10 @@ inputs=prepare_day_inputs(job.compiled_file,job.forecast_file);
 cfg=inputs.configuration;
 socReceipt=apply_initial_soc(cfg,mdl);
 assignin('base','data',inputs.data);
-if ~isfield(cfg,'consensus_active')
+if isfield(cfg,'hourly_active')
+    % Keep the static registration graph separate from the message weights.
+    assignin('base','W',cfg.W);
+elseif ~isfield(cfg,'consensus_active')
 assignin('base','W',cfg.W);
 assignin('base','A',cfg.A(:,:,1));
 else

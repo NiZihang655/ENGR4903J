@@ -44,9 +44,17 @@ for d=1:numel(receipt.days)
     active=any(enabled,2).';
     if ~any(active), active([1 2 4 5 9 11 13])=true; end
     cfg.consensus_active=active;
-    % Complete communication graph on the active set; initAgents_f masks it.
-    adj=ones(13)-eye(13); cfg.A_flat=repmat(adj(:),24,1);
-    cfg.W_flat=ones(13*13*24,1)/13;
+    % The daily mask only registers Stateflow ports. Each horizon column
+    % uses initAgents_f's complete-graph weights on its own online subset.
+    cfg.hourly_active=enabled;
+    A=zeros(13,13,24); W=A;
+    for j=1:24
+        ids=find(enabled(:,j)); n=numel(ids);
+        if n==0, continue; end
+        A(ids,ids,j)=ones(n)-eye(n);
+        W(ids,ids,j)=ones(n)/n;
+    end
+    cfg.A_flat=A(:);cfg.W_flat=W(:);
     for k=1:numel(cfg.components)
         p=cfg.components(k);
         p.closed=double(enabled(strcmp(names,p.id),:)).';p.enabled=p.closed;
@@ -85,6 +93,18 @@ for d=1:numel(receipt.days)
         block=[agent '/MeasuredSwitch'];add_block([mdl '/GridCurrent_Log'],block,'VariableName',['DaySwitch_' names{i}]);
         tap=get_param(block,'PortHandles');add_line(agent,port.Outport(1),tap.Inport(1),'autorouting','on');
     end
+    % Observe the final 24-value schedule on each native chart's third port.
+    for i=1:13
+        if startsWith(names{i},'DESD'), continue; end % already instrumented
+        parent=[mdl '/' cfg.agent_order{i} '/Intelligence'];
+        ports=get_param([parent '/Chart'],'PortHandles');
+        key=['DayDispatch_' names{i}];
+        tap=add_block('simulink/Sinks/To Workspace',[parent '/' key '_Log'], ...
+            'VariableName',key,'SaveFormat','Timeseries','SampleTime','60', ...
+            'MaxDataPoints','1','Position',[1500 900 1700 940]);
+        dest=get_param(tap,'PortHandles');
+        add_line(parent,ports.Outport(3),dest.Inport(1),'autorouting','on');
+    end
     save_system(mdl);
     % Finite simulation-time ceiling also terminates a nonconverging optimizer.
     out=sim(Simulink.SimulationInput(mdl).setModelParameter('StopTime','3e6','CaptureErrors','on'));
@@ -114,6 +134,18 @@ for d=1:numel(receipt.days)
     for k=1:numel(cfg.components)
         p=cfg.components(k);plan(strcmp(names,p.id),:)=actual.(p.forecast_field)(p.forecast_row,:);
     end
+    % Keep applied_hours.mat as the original forecast contract for playback.
+    dispatch=zeros(13,24);
+    for i=1:13
+        signal=out.get(['DayDispatch_' names{i}]);
+        dispatch(i,:)=reshape(signal.Data,1,24);
+    end
+    signConvention=ones(1,13);signConvention([2 5 9 13])=-1;
+    residual=signConvention*dispatch;
+    assert(all(isfinite(dispatch(:))),'Nonfinite native schedule.');
+    write(fullfile(day,'schedule_audit.json'),struct('nodes',{names}, ...
+        'dispatch_W',dispatch,'balance_W',residual,'end_soc_pct',soc, ...
+        'enabled',enabled,'max_abs_balance_W',max(abs(residual))));
     plans=[plans plan];close_system(mdl,0);
     if bdIsLoaded('stage03island_lib'),close_system('stage03island_lib',0);end
 end
@@ -121,7 +153,7 @@ T=vertcat(frames{:});writetable(T,fullfile(folder,'measured.csv'));
 out=cell(size(outputs));for k=1:numel(out),saved=load(outputs{k},'out');out{k}=saved.out;end
 save(fullfile(folder,'simulation_output.mat'),'out','-v7.3');
 save(fullfile(folder,'applied_hours.mat'),'plans');copyfile(compiled,fullfile(folder,'compiled.json'));
-write(fullfile(folder,'run.json'),struct('job',job,'error','','end_seconds',T.seconds(end),'dispatch','Native daily CoDEMS'));
+write(fullfile(folder,'run.json'),struct('job',job,'error','','end_seconds',T.seconds(end),'dispatch','Native daily CoDEMS','communication','hourly_stateflow'));
 catch ex
 write(fullfile(folder,'run.json'),struct('job',job,'error',getReport(ex),'end_seconds',numel(frames)*86400));rethrow(ex)
 end
