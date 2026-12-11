@@ -8,3 +8,4 @@
 
 # Preserve the exact command bytes recorded in the replay manifest on Windows.
 demo/native_hourly_recovery/commands.txt text eol=lf
+demo/hourly_stateflow/commands.txt text eol=lf

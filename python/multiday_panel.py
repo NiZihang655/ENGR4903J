@@ -9,7 +9,7 @@ import numpy as np
 from scipy.io import loadmat, savemat
 
 import multiday_inputs as inputs
-from project_config import ROOT
+from project_config import ROOT, FINAL_STATEFLOW_JOB
 from scenario import ScenarioError, write_json
 from results_view import TABLE_LABEL, EVENT_TABLE_LABEL
 
@@ -266,28 +266,24 @@ def panel(action, request, runner):
         if state["scene"]["days"] != 5:
             raise ScenarioError("Choose a five-day scene for 5-Day Demo")
         runs = ROOT / "runs"
-        # Reuse a completed open-loop run only after checking the frozen
-        # scenario and forecasts with the same validator used for TXT export.
-        candidates = sorted(runs.glob("*_native/run.json"),
-                            key=lambda path: path.stat().st_mtime, reverse=True)
-        for result in candidates:
-            folder = result.parent
-            job = folder.with_name(folder.name.removesuffix("_native"))
-            try:
-                if json.loads(result.read_text(encoding="utf-8")).get("dispatch") != "Native daily CoDEMS":
-                    continue
-                frozen, _, _ = sources(job, folder, state["scene"])
-            except (FileNotFoundError, ValueError):
-                continue
-            expected = inputs.validate(state["scene"])
-            if any(saved != {**step, "connected_storage": sorted(step["connected_storage"])}
-                   for saved, step in zip(frozen, expected)):
-                continue
-            break
-        else:
-            folder = job = runs / "stage03_regulated_03"
-            sources(job, folder, state["scene"])
-        measured_frame(folder, state["scene"]["days"])
+        # Pin the demo to the released run. Never select by mtime.
+        job = runs / FINAL_STATEFLOW_JOB
+        folder = runs / (FINAL_STATEFLOW_JOB + "_native")
+        if not (folder / "run.json").is_file() or not (job / "status.json").is_file():
+            raise ScenarioError("Start with start.cmd to install the hourly Stateflow demo.")
+        run = json.loads((folder / "run.json").read_text(encoding="utf-8"))
+        if run.get("communication") != "hourly_stateflow" or run.get("dispatch") != "Native daily CoDEMS":
+            raise ScenarioError("Unexpected demo dispatch. Check the released archive.")
+        frozen, _, _ = sources(job, folder, state["scene"])
+        expected = inputs.validate(state["scene"])
+        if len(frozen) != len(expected) or any(
+            saved != {**step, "connected_storage": sorted(step["connected_storage"])}
+            for saved, step in zip(frozen, expected)
+        ):
+            raise ScenarioError("Choose the default 5-Day Recovery template or run the edited scene.")
+        _, measurement = measured_frame(folder, state["scene"]["days"])
+        if measurement[:32] != FINAL_STATEFLOW_JOB:
+            raise ScenarioError("Demo measurements differ from the released Stateflow run.")
         show_native_multiday(folder)
         write_json(DRAFT.parent/"result.json",dict(job_id=job.name,native_directory=str(folder)))
         return dict(status="5-Day Demo ready",job_id=job.name)

@@ -12,7 +12,7 @@ from xml.sax.saxutils import escape
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'python'))
-from project_config import settings,labview_exe,matlab_root,version
+from project_config import FINAL_STATEFLOW_JOB, settings,labview_exe,matlab_root,version
 from bridge import send_frame,receive_frame
 from scenario import load_scenario
 
@@ -114,10 +114,8 @@ def guide_day_panel(vi):
 def install_saved_demo():
     """Install missing bundled jobs without replacing local run records."""
     runs = ROOT / 'runs'
-    names = ('6a515f98082d4201861430d7f8a2b118', 'stage03_regulated_03')
-    install_demo_archive(ROOT / 'demo/five_day_native.zip', runs, names)
-    job = '91a78d425c1f4acf9a9f818246c2b907'
-    install_demo_archive(ROOT / 'demo/native_hourly_recovery/results.zip', runs,
+    job = FINAL_STATEFLOW_JOB
+    install_demo_archive(ROOT / 'demo/hourly_stateflow/results.zip', runs,
                          (job, job + '_native'), portable_job=job)
 
 
