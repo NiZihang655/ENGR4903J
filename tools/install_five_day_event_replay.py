@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "python")]
 from integrated_playback import atomic, publish
-from launch import install_event_demo
+from launch import install_demo_archive
 from native_playback import export
 
 
@@ -16,7 +16,9 @@ def main():
     parser.add_argument("--stage", action="store_true", help="Stage the 120-second TXT in the idle controller")
     args = parser.parse_args()
     demo = ROOT / "demo/five_day_event_dispatch"
-    job = install_event_demo()
+    from project_config import BUNDLED_EVENT_INPUT, BUNDLED_EVENT_JOB
+    job = ROOT / 'runs' / BUNDLED_EVENT_JOB
+    install_demo_archive(demo / 'native_results.zip', job.parent, (BUNDLED_EVENT_INPUT, BUNDLED_EVENT_JOB))
     scene = json.loads((job / "frozen_input/scenario.json").read_text(encoding="utf-8"))
     manifest = export(job, job, scene)
     if (job / "commands.txt").read_bytes() != (demo / "commands.txt").read_bytes():

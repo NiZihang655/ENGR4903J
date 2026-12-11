@@ -1,5 +1,5 @@
 function run_daily_consensus(job,folder)
-% One continuous electrical simulation per day, with online event dispatch.
+% Independent native solves with measured battery energy as the boundary condition.
 root=fileparts(fileparts(mfilename('fullpath')));
 addpath(fullfile(root,'matlab','common'));
 previous=pwd;
@@ -16,10 +16,6 @@ for d=1:numel(receipt.days)
     day=fullfile(folder,sprintf('D%d',d)); mkdir(day);
     cfg=base; cfg.storage_initialization.contract='multiday_arrival_soc';
     cfg.storage_initialization.source='measured_day_boundary';
-    if ~isempty(receipt.daily_target_percent)
-        cfg.event_target_percent=receipt.daily_target_percent;
-        cfg.storage_initialization.E_target_Wh=cfg.storage_initialization.E_capacity_Wh*cfg.event_target_percent/100;
-    end
     % A first arrival is isolated up to its scheduled connection, so its
     % measured initial energy can be set before this day's solve.
     for k=1:4
@@ -27,7 +23,7 @@ for d=1:numel(receipt.days)
         arrived=find(arrayfun(@(s)isfield(s.arrivals,id),h));
         if ~isempty(arrived)
             assert(isscalar(arrived),'Duplicate arrival for %s',id);
-            assert(isequal(h(arrived).arrivals.(id),50),'Event:ArrivalSOC','First connection of %s requires 50%% SOC.',id);
+            assert(isequal(h(arrived).arrivals.(id),50),'SOC:Arrival','First connection of %s requires 50%% SOC.',id);
             soc(k)=h(arrived).arrivals.(id);
         end
     end
@@ -48,8 +44,7 @@ for d=1:numel(receipt.days)
     active=any(enabled,2).';
     if ~any(active), active([1 2 4 5 9 11 13])=true; end
     cfg.consensus_active=active;
-    % The original hardware initialization requires a daily device registry.
-    % The event controller builds its live graph from the current column.
+    % Complete communication graph on the active set; initAgents_f masks it.
     adj=ones(13)-eye(13); cfg.A_flat=repmat(adj(:),24,1);
     cfg.W_flat=ones(13*13*24,1)/13;
     for k=1:numel(cfg.components)
@@ -64,12 +59,12 @@ for d=1:numel(receipt.days)
     data.WT_profile=data.WT_profile.*reshape(arrayfun(@(x)x.renewable_factors.WT1,h),size(data.WT_profile));
     save(fullfile(day,'forecast_input.mat'),'-struct','data');
     compiled=fullfile(day,'compiled.json');write(compiled,cfg);
-    [mdl,manifest]=build_latest_v2_day(compiled,day,true);
+    [mdl,~]=build_latest_v2_day(compiled,day);
     tie=reshape([h.grid_available] & [h.grid_tie_closed],1,24);
     edges='0:3600:82800';
     add_stage03_tie(mdl,tie,edges);
     island=~tie & enabled(3,:);
-    if any(island),add_stage03_regulator(mdl,root,island,edges,enabled(13,:));end
+    if any(island),add_stage03_regulator(mdl,root,island,edges);end
     set_param([mdl '/GridCurrent_Log'],'SampleTime','60');
     for i=[3 4 6 7 8 10 12]
         agent=[mdl '/' cfg.agent_order{i}]; port=get_param([agent '/Agent_Access_Enable'],'PortHandles');
@@ -84,79 +79,41 @@ for d=1:numel(receipt.days)
         add_line(agent,'HourlyAccess/1','EffectiveAccess/2');
         port=get_param([agent '/EffectiveAccess'],'PortHandles');
         for dst=reshape(dest,1,[]),add_line(agent,port.Outport(1),dst);end
+        if i~=4 && any(enabled(i,:)) && ~all(enabled(i,:))
+            apply_hourly_bounds(mdl,agent,names{i},enabled(i,:));
+        end
         block=[agent '/MeasuredSwitch'];add_block([mdl '/GridCurrent_Log'],block,'VariableName',['DaySwitch_' names{i}]);
         tap=get_param(block,'PortHandles');add_line(agent,port.Outport(1),tap.Inport(1),'autorouting','on');
     end
-    events=configure_event_dispatch(mdl,cfg.agent_order,enabled,tie,day);
     save_system(mdl);
-    % Each event solve has its own convergence limit.
+    % Finite simulation-time ceiling also terminates a nonconverging optimizer.
     out=sim(Simulink.SimulationInput(mdl).setModelParameter('StopTime','3e6','CaptureErrors','on'));
     outputs{d}=fullfile(day,'simulation_output.mat');save(outputs{d},'out','-v7.3');
     assert(isempty(out.ErrorMessage),'%s',out.ErrorMessage);
-    manifest.native_update_passed=true;
-    manifest.algorithm_profile='event_triggered_consensus';
-    write(fullfile(day,'model_build.json'),manifest);
     status=out.DayScheduleStatus.Data(end);
+    write(fullfile(day,'consensus.json'),struct('status',status,'end_seconds',out.DayTime.Data(end),'active',active));
     assert(status==1 && abs(out.DayTime.Data(end)-86400)<1e-4,'Day %d native schedule status %g, effective seconds %g',d,status,out.DayTime.Data(end));
-    offset=out.DayTime.Time(end)-out.DayTime.Data(end);
-    assert(abs(offset)<1e-3,'Event:Clock','Physical clock did not start at midnight (offset %g s).',offset);
-    T=table((0:60:86400)','VariableNames',{'seconds'});
+    offset=out.DayTime.Time(end)-out.DayTime.Data(end);T=table((0:60:86400)','VariableNames',{'seconds'});
     for key=reshape(string(out.who),1,[])
         if startsWith(key,["DayPowerW_" "DayVoltageV_" "DayCurrentA_" "DaySOCPercent_" "DaySwitch_"]) || key=="GridCurrent"
-            signal=out.get(char(key));[delta,idx]=ismembertol(T.seconds,signal.Time,1e-4,'DataScale',1);
+            signal=out.get(char(key));[delta,idx]=ismembertol(offset+T.seconds,signal.Time,1e-4,'DataScale',1);
             assert(all(delta),'Missing measured minutes: %s',key);T.(key)=signal.Data(idx);
         end
     end
-    % Ignore the duplicate pre/post-update interpretation at the exact edge.
+    % The TXT exporter samples the settled switch at one minute past the hour.
     for i=1:numel(names)
         actualSwitch=T.(['DaySwitch_' names{i}]);
-        stable=reshape(actualSwitch(1:end-1),60,24);
-        assert(all(stable(2:end,:)==enabled(i,:),'all'), ...
-            'Event:SwitchMismatch','D%d %s measured switch disagrees with the event table.',d,names{i});
+        assert(isequal(double(actualSwitch(2:60:end)),double(enabled(i,:).')), ...
+            'OpenLoop:SwitchMismatch','D%d %s measured switch disagrees with the event table.',d,names{i});
     end
     for k=1:4,soc(k)=T.(sprintf('DaySOCPercent_DESD%d',k))(end);end
-    trim=out.DayTerminalTrimW;
-    [found,idx]=ismembertol(T.seconds,trim.Time,1e-4,'DataScale',1);
-    assert(all(found),'Incomplete terminal tracking log.');
-    if trim.IsTimeFirst, delta=reshape(trim.Data,[],6);
-    else, delta=reshape(trim.Data,6,[]).'; end
-    delta=delta(idx,:);
-    assert(max(abs(sum(delta,2)))<1e-6,'Event:TrimBalance','Terminal tracking changed net power.');
-    adjustable=[3 8 6 7 10 12];
-    for j=1:6, T.(['DayTrimW_' names{adjustable(j)}])=delta(:,j); end
-    for hour=find(events)-1
-        event=jsondecode(fileread(fullfile(day,sprintf('event_%02d.json',hour))));
-        assert(isequal(logical(event.online(:)),enabled(:,hour+1)) && ...
-            logical(event.grid_tie)==tie(hour+1),'Event:Topology','Wrong event topology.');
-    end
     T.seconds=T.seconds+(d-1)*86400;
     if d<numel(receipt.days),T=T(1:end-1,:);end
     frames{d}=T;
     actual=evalin('base','data');plan=zeros(13,24);
     for k=1:numel(cfg.components)
         p=cfg.components(k);plan(strcmp(names,p.id),:)=actual.(p.forecast_field)(p.forecast_row,:);
-        profile=out.get(['DayTargetPower_' p.id]);
-        assert(profile.Time(1)==0 && abs(profile.Data(1)-actual.(p.forecast_field)(p.forecast_row,1))<1e-6, ...
-            'Event:StartupProfile','D%d %s starts with a different physical power target than the event plan.',d,p.id);
     end
-    plan(4,:)=actual.WT_profile(1,:);
-    for i=[3 8 6 7 10 12]
-        signal=out.get(['DayDispatch_' names{i}]);
-        plan(i,:)=reshape(signal.Data,1,24);
-    end
-    imbalance=sum(plan([1 3 4 6 7 8 10 11 12],:),1)-sum(plan([2 5 9 13],:),1);
-    assert(all(abs(imbalance)<=0.1*sum(enabled,1)+1e-7),'Event:AppliedBalance', ...
-        'Applied control plans exceed the consensus residual tolerance on D%d.',d);
-    settings=load(fullfile(day,'event_config.mat'),'cfg'); c=settings.cfg;
-    slot=min(24,1+floor((0:1440)/60));
-    command=plan(adjustable,slot)+delta.';
-    assert(all(command >= [c.genMin;c.batMin].*enabled(adjustable,slot)-1e-6,'all') && ...
-        all(command <= [c.genMax;c.batMax].*enabled(adjustable,slot)+1e-6,'all'), ...
-        'Event:TrimLimit','Terminal tracking exceeded device availability or output bounds.');
-    write(fullfile(day,'consensus.json'),struct('status',status,'end_seconds',out.DayTime.Data(end), ...
-        'hardware_registry',active,'event_hours',find(events)-1,'measured_end_soc_percent',soc, ...
-        'target_soc_percent',100*c.target./c.capacity,'max_plan_imbalance_W',max(abs(imbalance)), ...
-        'max_trim_net_W',max(abs(sum(delta,2)))));
     plans=[plans plan];close_system(mdl,0);
     if bdIsLoaded('stage03island_lib'),close_system('stage03island_lib',0);end
 end
@@ -164,10 +121,32 @@ T=vertcat(frames{:});writetable(T,fullfile(folder,'measured.csv'));
 out=cell(size(outputs));for k=1:numel(out),saved=load(outputs{k},'out');out{k}=saved.out;end
 save(fullfile(folder,'simulation_output.mat'),'out','-v7.3');
 save(fullfile(folder,'applied_hours.mat'),'plans');copyfile(compiled,fullfile(folder,'compiled.json'));
-write(fullfile(folder,'run.json'),struct('job',job,'error','','end_seconds',T.seconds(end),'dispatch','Event-triggered CoDEMS'));
+write(fullfile(folder,'run.json'),struct('job',job,'error','','end_seconds',T.seconds(end),'dispatch','Native daily CoDEMS'));
 catch ex
 write(fullfile(folder,'run.json'),struct('job',job,'error',getReport(ex),'end_seconds',numel(frames)*86400));rethrow(ex)
 end
+end
+function apply_hourly_bounds(mdl,agent,id,enabled)
+% Only the two limits of the existing per-hour projection are scaled.
+% All consensus messages, gradients, SOC multipliers and stop tests stay native.
+sf=sfroot;
+chart=sf.find('-isa','Stateflow.Chart','Path',[agent '/Intelligence/Chart']);
+assert(isscalar(chart),'Missing scheduling chart in %s',agent);
+fn=chart.find('-isa','Stateflow.EMFunction','Name','schedule');
+assert(isscalar(fn),'Missing scheduling function in %s',agent);
+mask=['Available_' id];
+ws=get_param(mdl,'ModelWorkspace');
+assignin(ws,mask,double(enabled));
+param=Stateflow.Data(chart);param.Name=mask;param.Scope='Parameter';
+param.Props.Array.Size='[1 24]';
+kind=regexprep(id,'\d+$','');
+script=fn.Script;
+for bound={'max','min'}
+    token=sprintf('P_%s_%s(ID)',kind,bound{1});
+    assert(count(script,token)==1,'Unexpected %s bound in %s',bound{1},agent);
+    script=strrep(script,token,[token ' * ' mask '(j)']);
+end
+fn.Script=script;
 end
 function write(path,value)
 f=fopen(path,'w');c=onCleanup(@()fclose(f));fprintf(f,'%s',jsonencode(value));

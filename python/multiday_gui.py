@@ -162,8 +162,7 @@ class Workbench:
         button(bottom,"Check",lambda:self.send("md_check"))
         self.run=button(bottom,"Run",lambda:self.send("md_run"))
         button(bottom,"Stage TXT",lambda:self.send("md_export"))
-        if any((panel.ROOT/"runs"/job/"verification.json").is_file()
-               for job in (panel.BUNDLED_EVENT_JOB, "stage03_regulated_03")):
+        if (panel.ROOT/"runs/stage03_regulated_03/verification.json").is_file():
             button(bottom,"5-Day Demo",lambda:self.send("md_formal_results"))
         self.views=date_strip(footer)
         self.status=tk.StringVar(value="Ready")

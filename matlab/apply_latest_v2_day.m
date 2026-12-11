@@ -4,9 +4,6 @@ workspace=get_param(mdl,'ModelWorkspace');
 job=getVariable(workspace,'DayJobConfiguration');
 inputs=prepare_day_inputs(job.compiled_file,job.forecast_file);
 cfg=inputs.configuration;
-if isfield(cfg,'event_target_percent')
-    assignin('base','E_target',evalin('base','E_capacity')*cfg.event_target_percent/100);
-end
 socReceipt=apply_initial_soc(cfg,mdl);
 assignin('base','data',inputs.data);
 if ~isfield(cfg,'consensus_active')

@@ -2,7 +2,7 @@
 
 This release uses the final MATLAB R2026a Simulink run and its original frozen inputs. It contains 7,201 measurements, including the final boundary, for 120 simulated hours. The sand-table TXT contains 120 hourly frames and 2,520 commands over 120 seconds.
 
-Open `start.cmd`, keep the default five-day recovery template, then click **5-Day Demo** and **Stage TXT** in Simulink Workbench. The launcher installs missing measurements and frozen inputs. You can also run `py -3.11 tools/install_five_day_event_replay.py --stage` to verify and stage the TXT on an idle controller. Start playback from the controller.
+Historical comparison only. These data used a centralized quadprog boundary planner, MATLAB consensus iterations, terminal power trimming and remote voltage feedback. The default Stateflow simulation and demo use the earlier native dispatch path.
 
 - [English results figures](five_day_results.pdf)
 - [Daily statistics](five_day_statistics.csv)

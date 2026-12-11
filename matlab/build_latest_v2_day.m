@@ -1,6 +1,5 @@
-function [mdl,manifest] = build_latest_v2_day(compiledFile,outputDir,deferCompile)
+function [mdl,manifest] = build_latest_v2_day(compiledFile,outputDir)
 % Modify only a job-local copy of the latest v2 model, using native APIs.
-if nargin<3, deferCompile=false; end
 check_day_requirements(true);
 root=fileparts(fileparts(mfilename('fullpath')));
 source=getenv('ENGR4903_MODEL_SOURCE');
@@ -177,7 +176,6 @@ if any(strcmp(cfg.storage_initialization.contract,{'rated_soc_floor10_v3','rated
     set_param([parent '/DayScheduleStatus_Log'],'MaxDataPoints','1');
     manifest.algorithm_profile=cfg.storage_initialization.contract;
 end
-if deferCompile, return; end % The caller adds its controller before compiling the plant.
 write(fullfile(outputDir,'build_progress.json'),struct('stage','native_compile'));
 set_param(mdl,'SimulationCommand','update');
 manifest.native_update_passed=true;

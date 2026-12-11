@@ -6,7 +6,6 @@ nodes
 end
 inputs
     enable = {0,'1'}; % enable:right
-    boost = {0,'V'}; % boost:right
 end
 variables
     i = {0,'A'};
@@ -20,7 +19,7 @@ equations
     v == p.v-n.v;
     i == source - {5,'F'}*v.der;
     if enable > 0.5
-        source == min({8,'A'},max({0,'A'},({500,'V'}+boost-v)/{0.25,'Ohm'}));
+        source == min({8,'A'},max({0,'A'},({500,'V'}-(p.v-n.v))/{0.25,'Ohm'}));
     else
         source == {0,'A'};
     end
