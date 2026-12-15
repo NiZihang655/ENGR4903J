@@ -1,7 +1,0 @@
-{
-  "command": "python -X utf8 -B tools/run_checks.py",
-  "tests": 92,
-  "failures": 0,
-  "errors": 0,
-  "date": "2026-11-16"
-}

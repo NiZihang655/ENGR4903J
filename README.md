@@ -1,190 +1,75 @@
-# ENGR4903J 微电网多日仿真与实体沙盘控制系统
+# ENGR4903J · 灾后微电网仿真与沙盘回放
 
-**2026-12-11 结题版** · [五天结果与 Further Discussion](demo/hourly_stateflow/README.md) · [英文图集](demo/hourly_stateflow/five_day_results.pdf) · [通信对照](demo/hourly_stateflow/comparison.pdf) · [LabVIEW 工程](labview/SandboxControl.lvproj)
+SJTU Global College · ADAC Lab
 
-本版按小时设置有效通信权重，每天联合求解一次。D4 10:00 的 Gen1 端口功率有一次分钟采样超过 4 kW，详见结题说明。
+*Intelligent Hardware-in-Loop Energy Management System for Disaster Relief*
 
-[中文使用指南](#中文使用指南) · [English Quick Start](#english-quick-start) · [历史阶段验收手册](docs/06_最终验收与演示手册.md)
+五日场景从暴雨和区域停电开始。主网断开后，Gen1 和储能 DESD3 先为医院供电。通信中心和居民区随后接入，第五天恢复并网。
 
-本项目构建了一套从**多日场景可视化编辑**、**MATLAB/Simulink (Simscape Electrical) 连续多日物理仿真**，到 **LabVIEW 多维曲线展示**与**实体沙盘灯光硬件回放（`commands.txt`）**的完整闭环系统：
+在 Python **Simulink Workbench** 中编辑预测和接入时间，原生 Stateflow CoDEMS 每天求解一次 24 小时调度。Simulink 在独立的日模型中计算电气响应，次日沿用前一天实测的储能荷电状态（SOC）。LabVIEW 显示结果，并可将同一次仿真导出的指令回放到实体沙盘。沙盘不参与调度反馈。
 
-1. **纯英文极简可视化工作台（`Simulink Workbench`）**：支持 `1..N` 天动态增减、暴雨灾后恢复模板或自定义场景、按日独立修改负荷/风光预测（`Shared` 虚线 vs 当日实线对比，自动检测未加载的 `Pending` 修改），以及免背字段名的整点物理事件增删改。
-2. **逐日原生分布式调度**。MATLAB 每天运行一次 24 小时 CoDEMS 模型。负荷、机组和储能按剧本指定的小时接入；当日可调设备的出力上下限随接入状态变化。下一天使用前一天实测末态 SOC 初始化，储能首次接入 SOC 固定为 50%。MATLAB 拼接分钟测量，Python 据此刷新 Results 和导出 TXT。[逐小时通信实现](docs/hourly-stateflow-communication.md)
-3. **同源结果展示与沙盘 TXT 装载**：`LabVIEW Results` 图表（支持 `All` 全程与 `D1..DN` 单日切换）与实体沙盘 `commands.txt` 严格消费同一份已验证的 Simulink 分钟级测量结果；支持 `60 / 120 / 240 / 600` 秒回放时长**免重算秒级重导出**与播放防误覆盖保护。
-4. **五天结题演示**。启动时安装逐小时通信版结果。用默认模板选择 5-Day Demo，修改场景后使用 Run 5 Days。
+[五日结果与数据](demo/hourly_stateflow/README.md) · [逐时通信](docs/hourly-stateflow-communication.md) · [沙盘操作](docs/现场手册.md) · [English quick start](#english-quick-start)
 
----
+![五日恢复场景的预测曲线、事件表与时间线](docs/images/workbench-5day.png)
 
-## 中文使用指南
+## 查看五日演示
 
-### 1. 环境准备与首次配置
+只看结果可直接打开[恢复曲线](demo/hourly_stateflow/five_day_results.pdf)和[通信方案对照](demo/hourly_stateflow/comparison.pdf)，无需安装软件。默认回放把 120 小时压缩为 120 秒。
 
-系统运行需要 **Windows**、**64 位 Python 3.11**、**LabVIEW 2026**，以及已激活许可证的 **MATLAB R2026a / R2026b**（需包含 Simulink、Stateflow、Simscape、Simscape Electrical 与 MATLAB Engine for Python）。
+| 仿真时刻 | 回放位置 | 观察内容 |
+|---|---:|---|
+| D2 00:00 | 24 s | 主网退出，四类负荷全部停电 |
+| D3 09:00 | 57 s | 医院由 Gen1 和 DESD3 供电，主网联络线仍断开 |
+| D4 06:00、10:00、15:00 | 78、82、87 s | 通信中心、居民一区、居民二区依次接入 |
+| D5 09:00 | 105 s | 主网联络线合闸 |
 
-首次在新电脑部署时，在项目根目录打开 PowerShell 执行：
+## 安装与启动
+
+完整工作台使用 Windows 本地磁盘、64 位 Python 3.11、LabVIEW 2026 和 MATLAB R2026a。MATLAB 需要 Simulink、Stateflow、Simscape、Simscape Electrical 及随安装提供的 MATLAB Engine for Python。
+
+在仓库根目录打开 PowerShell。
 
 ```powershell
 py -3.11 -m pip install -r requirements.txt
-Copy-Item config/environment.example.json config/environment.json
+if (-not (Test-Path config/environment.json)) {
+    Copy-Item config/environment.example.json config/environment.json
+}
+py -3.11 tools/cli.py doctor
 ```
 
-若 `config/environment.json` 已存在，请保留现有文件并核对以下本机路径配置：
+若自检找不到程序，在 [配置模板](config/environment.example.json) 的本机副本 `config/environment.json` 中填写 `matlab_root` 和 `labview_exe`。本机 TCP 地址须与 VI 一致，使用 `127.0.0.3:18022`。
 
-| 配置字段 | 说明与示例 |
+1. 双击 [start.cmd](start.cmd)。启动器会安装缺失的五日演示数据，打开 Workbench 和 [Controller.vi](labview/Controller.vi)。
+2. 在 Controller 中单击运行箭头，保持 **Current Task Playback (TXT)** 关闭。
+3. 在 Workbench 选择 **5-Day Recovery**。保留默认预测和事件，点击 **5-Day Demo** 读取已有结果。若界面没有该按钮，在 LabVIEW 的 **Day Simulation → Action** 输入 `demo`，点击 **Submit**。
+4. 用 **All** 或 **D1–D5** 切换查看范围，在 **Results** 查看负荷功率、开关状态和四路 SOC。只看曲线可以在此结束。
+
+## 修改场景
+
+- **预测**　选择日期和设备，点击 **Edit Forecast**。在 Signal Editor 中保存后回到工作台点击 **Load**。勾选 **Edit Shared** 会修改共用预测，单日覆盖只影响所选日期。七路输入包括四类负荷、两路光伏和一路风电。
+- **事件**　用 **Add / Edit / Delete** 调整整点事件。比如将[默认事件表](config/recovery_daily_soc_events.json)中居民一区的接入时间从 D4 10:00 改到 11:00，再观察医院与居民区的功率曲线。
+- **计算**　点击 **Check**，通过后选择 **Run N Days**。修改预测或事件后需要重新仿真。仅调整 **Playback (s)** 时，选择 60、120、240 或 600 秒，再点 **Stage TXT** 即可重新导出。
+
+[单日预测覆盖示例](docs/images/workbench-d3-custom.png) · [Signal Editor](docs/images/signal-editor.jpg) · [LabVIEW 界面](docs/LabVIEW文件结构.md)
+
+## 回放到实体沙盘
+
+按[现场手册](docs/现场手册.md)确认 21 台设备在线。选中结果后点击 **Stage TXT**，核对任务编号与 **TXT Ready**，再打开回放开关。默认文件每帧 21 条指令，共 120 帧、2,520 条。发布成功只表示文件已就绪，现场动作需另行确认。
+
+## 代码与数据
+
+| 入口 | 用途 |
 |---|---|
-| `matlab_root` | MATLAB 安装根目录，例如 `D:/Matlab/R2026a`（留空时自动从系统 `PATH` 查找） |
-| `labview_exe` | `LabVIEW.exe` 完整路径，例如 `C:/Program Files/National Instruments/LabVIEW 2026/LabVIEW.exe` |
-| `tcp_host` / `tcp_port` | 与 LabVIEW VI 保持一致，固定为 `127.0.0.3` 与 `18022` |
+| [场景输入](python/multiday_inputs.py) | 校验事件、保存预测快照，生成逐小时输入 |
+| [多日仿真](matlab/run_daily_consensus.m) | 从[单日模型](simulink/README.md)生成每日副本，设置开关、通信权重和跨日 SOC |
+| [回放导出](python/native_playback.py) | 按[设备映射](config/sandbox.json)将分钟量测写成 TXT、时间线和校验清单 |
+| [演示数据](demo/hourly_stateflow/) | 固定的五日输入、结果、图表与指令 |
+| [本机任务](runs/README.md) | 每次运行的输入和输出，按任务编号分目录保存 |
 
-运行 `py -3.11 tools/cli.py doctor` 可一键自检 Python、MATLAB 与 LabVIEW 路径。首次使用 MATLAB 前请先单独打开一次完成登录激活。
+离线测试运行 `py -3.11 tools/run_checks.py`，详细结果见 `logs/regression_final.log`。启动失败时先检查 `logs/bridge.log`。
 
----
+## English quick start
 
-### 2. 启动系统与界面导览
+Open the [five-day plots](demo/hourly_stateflow/five_day_results.pdf) to review the simulation offline. For an interactive session, install the Windows dependencies above, check the local paths with `py -3.11 tools/cli.py doctor`, then run `start.cmd`.
 
-1. 在项目根目录双击 **`start.cmd`**，**保留弹出的黑色服务窗口不要关闭**。
-2. 等待黑框输出 `READY` 后，系统会自动打开 **LabVIEW `Controller.vi`** 与独立的 **`Simulink Workbench`** 窗口（首次启动会自动从 `demo/hourly_stateflow/results.zip` 解压预置的五天正式结果）。
-3. 在 `Controller.vi` 左上角点击**白色向右运行箭头**，确认右上角 **`Current Task Playback (TXT)` 开关处于关闭状态**（软件仿真期间保持关闭，连接实体沙盘准备发送 UDP 时再打开）。
-
-![Simulink Workbench 五天默认恢复模板界面](docs/images/workbench-5day.png)
-
-**`Simulink Workbench` 各区域功能一览：**
-
-- **顶栏（场景与全局参数）**：
-  - `Scenario`：切换 `5-Day Recovery`（五天暴雨灾后恢复默认模板）或 `Custom`（新建空白自定义多日场景）。
-  - `Days` `[-]` / `[+]`：动态增减模拟天数（缩短天数若会移除某日专属预测或事件，会先弹窗列出明细供确认）。
-  - `Playback (s)`：选择沙盘总回放秒数（`60`、`120`、`240`、`600` 秒，默认 `120` 秒）。
-- **日期页签栏（`D1` … `DN`）**：点击切换当前日期，左右两栏同步刷新；已加载专属预测的日期显示 `D3 (Custom)`，在编辑器中保存但尚未加载时橙色高亮显示 `D3 (Pending)`。
-- **左栏（`<Day> Forecast` 预测对比与编辑）**：切换 `Device`（`Hospital`、`CommCenter`、`ResArea1`、`ResArea2`、`PV1`、`PV2`、`WT1`），橙色虚线 `Shared` 表示共用基础预测，青色实线表示当日已加载预测；勾选 `Edit Shared` 可编辑共用预测。
-- **右栏（`<Day> Events` 当日整点物理事件）**：按时间顺序列出当天事件（含极简英文摘要与底层五元组），通过 `Add`、`Edit`、`Delete` 弹窗点选修改，无需手写字段名。
-- **底部栏（`Timeline`、执行与结果切换）**：自动汇总跨日事件时间线；提供 `Check`、`Run N Days`、`Stage TXT`、`5-Day Demo` 四个主操作按钮，以及 `Results` 下的 `All` / `D1` … `DN` 视图切换按钮。
-
-> **防误关重开工作台**：若不小心关掉了 `Simulink Workbench` 窗口，无需关闭 LabVIEW——直接在 `Controller.vi → Day Simulation` 页面的 **`Action`** 输入框输入 **`gui`** 并勾选 **`Submit`**（或再次双击 `start.cmd`），工作台会立即重新弹出。
-
-![LabVIEW Day Simulation 面板引导与快捷指令入口](docs/images/day-control-panel-en.png)
-
----
-
-### 3. 两种完整实操回路
-
-#### 回路一：10 秒快速演示回路（免等 MATLAB，直接展示五天灾后恢复与沙盘装载）
-
-适用于现场答辩或快速联调，直接读取已验证的五天原生 Simulink 结果（当前任务 `b5771b1e0bc6e0e0e1bb1c3c2cd8f507`，覆盖断网全黑 → 医院孤岛 → 分区扩供 → 主网重联共 7,201 个分钟测点）：
-
-1. 启动 `start.cmd`，在工作台加载默认五日恢复模板并保留其原始事件和预测。启动器会从仓库安装配套量测和冻结输入。
-2. 点击底部 **`5-Day Demo`**，再点击旁边的 **`Stage TXT`**。
-3. 核对工作台底部状态栏显示 `TXT Ready  120 s  2520 cmds`，同时 `Controller.vi` 左上角 `script Status` 变为 当前任务的就绪状态。也可直接下载[已生成的 120 秒 commands.txt](demo/hourly_stateflow/commands.txt)。
-4. 点击工作台底部 `Results` 行的 **`All`** 或 **`D1` … `D5`**，再切换到 `Controller.vi` 顶部的 **`Results`** 页面，即可查看全程或单日的四路储能 SOC、里程碑汇总表、13 节点功率、医院三曲线（基础需求 / 有效输入 / 实测供电）与开关状态。
-5. **免重算切换回放速度**：若想改为 60 秒快放，只需将顶栏 `Playback (s)` 改为 **`60`** 后再点一次 **`Stage TXT`**，即可从同一份测量结果重新生成并装载 `60 s` 指令，无需重跑 MATLAB。
-6. 现场沙盘网络与设备核对无误后，打开 `Controller.vi` 右上角 **`Current Task Playback (TXT)`** 开始硬件回放，结束后关闭开关。
-
-![LabVIEW Results 页面展示五天原生 Simulink 四路储能 SOC 与汇总表](docs/images/results-5day-simulink.png)
-
----
-
-#### 回路二：自定义多日预测与事件并运行原生 Simulink 闭环
-
-> **耗时参考**：首次仿真含模型副本构建与智能体调度收敛开销；实测 **2 天约 2.7～3.5 分钟**，**5 天约 8.4 分钟**，**6 天约 11.7 分钟**。现场交互演示自定义重跑建议优先选用 **2 天场景**。
-
-1. **创建或调整天数**：在 `Scenario` 选择 **`Custom`**（默认新建 2 天空白场景），或在现有场景点 `+` / `-` 调整天数（例如扩至 6 天测试 `D6`）。
-2. **用鼠标编辑某天（如 `D3`）的预测曲线**：
-   - 点击日期页签 **`D3`**，左栏 `Device` 选择目标设备（如 **`Hospital`**）。
-   - 点击 **`Edit Forecast`**，等待 MATLAB **Signal Editor** 弹出。
-   - 在 Signal Editor 左侧展开 `scenario`，双击目标设备右侧的**眼睛图标**显示曲线，选用上方 **Select** 工具上下拖动整点数据点（或在右侧数值表修改，保持覆盖 `00:00–23:00` 的非负有限值），按 **`Ctrl+S`（Save）** 保存。
-
-   ![在 MATLAB Signal Editor 中展开设备并拖动修改预测曲线](docs/images/signal-editor.jpg)
-
-   - 切回 `Simulink Workbench`，页签会自动变为橙色 **`D3 (Pending)`**（此时若误点运行会被自动拦截提醒）；点击左栏 **`Load`** 加载修改，即可在左图直观对比橙色虚线 `Shared` 与青色实线 `D3` 的差异，页签更新为 **`D3 (Custom)`**（点 `Reset` 可随时恢复继承共用预测）。
-
-   ![Simulink Workbench 加载 D3 专属预测后的虚实双曲线对比与当日事件列表](docs/images/workbench-d3-custom.png)
-
-3. **增删改当日整点物理事件**：
-   - 在右栏点击 **`Add`**（或选中已有行点 **`Edit`** / **`Delete`**）。
-   - 在弹窗中依次选择 `Time`（`00:00`–`23:00`）、`Type`（如 `Load Access`、`Grid Available`、`Grid Tie`、`Renewable Scale`、`Gen Available`、`Battery Connect`、`Arrival SOC (%)`、`Battery Power (W)`、`Note`）、`Device` 与 `Value`（`On` / `Off` 或具体数值），点击 **`Save`**。下方 `Timeline` 会实时更新。
-4. **预检并启动原生 Simulink 计算**：
-   - 点击 **Check** 校验场景字段、事件与预测引用。实际收敛状态由运行中的原生共识模型给出。
-   - 检查通过后点击 **`Run N Days`**：状态栏实时显示运行秒数与 `Job ID`。
-5. **查看实测响应与播放 TXT**：
-   - 仿真完成瞬间，系统会自动刷新 `LabVIEW Results` 并将新生成的 `commands.txt` 安全装载到 `runtime/current_commands.txt`（播放开关关闭时）。
-   - 点击工作台底部 `All` 或任意 `Dk` 按钮并在 `Controller.vi → Results` 查看实测响应曲线，核对无误后即可用于沙盘播放。
-
----
-
-### 4. LabVIEW `Action` 快捷指令与旧入口兼容
-
-除使用 `Simulink Workbench` 鼠标点选外，`Controller.vi → Day Simulation` 中的 **`Action`** 输入框支持以下无符号纯单词指令及向后兼容入口：
-
-| 类别 | `Action` 指令 | 作用说明 |
-|---|---|---|
-| **多日工作台快捷指令** | `gui` | 打开或将 `Simulink Workbench` 切至前台 |
-| | `template` / `new 2` | 加载五天恢复模板 / 新建 2 天自定义场景 |
-| | `d3` 或 `day 3` | 切换到第 3 天（支持 `d1`…`dn`） |
-| | `check` | 检查当前多日场景可行性 |
-| | `demo` | 选中五天正式原生结果并推送至 `Results` |
-| **原有单日原生流程** | `validate` / `prepare` / `run` / `results` | 单日（24h）事件表校验、模型参数检查、单日原生仿真、重读已完成单日结果 |
-| | `edit_profile` / `load_profile` / `default_profile` | 单日全局预测的 Signal Editor 打开、加载与恢复默认 |
-| **旧版 Python 试算（非电气模型）** | `storyline` / `load_five_day_events` / `run_five_days` / `stage_five_day` / `run_recovery` / `run_expansion` | 旧版逐小时理想母线能量平衡试算（保留用于历史对比，在 `Results` 表首行显式标注 `Python Hourly Estimate`，与原生 Simulink 严格区分） |
-
-离线批处理命令行工具同样保留：`py -3.11 tools/multiday.py <draft.json> new|edit|load|inherit|resize|freeze`。
-
----
-
-### 5. 目录结构、沙盘映射规则与物理模型说明
-
-#### 核心目录与产物位置
-
-| 路径 | 内容说明 |
-|---|---|
-| `start.cmd` / `tools/launch.py` | 唯一推荐启动入口：校验端口与播放绑定、启动桥接服务、同启 LabVIEW 与 `Simulink Workbench` |
-| `python/multiday_gui.py` | 纯英文可视化多日工作台源码 |
-| `matlab/multiday_reference/` | 随仓库分发的只读单日参考模型副本与测量探针构建脚本 |
-| `demo/hourly_stateflow/results.zip` | 预置五天正式原生结果包（首次启动自动解压至 `runs/b5771b1e0bc6e0e0e1bb1c3c2cd8f507_native`） |
-| `runs/<job_id>/` | 每次多日任务的冻结输入（`scenario.json`、`hours.json`、`profiles/*.mat`）及永久归档的 `commands.txt`、`commands_manifest.json`、`playback_timeline.json` |
-| `runs/<job_id>_native/` | 同一任务的原生 Simulink 输出（`simulation_output.mat`、`measured.csv`、`applied_hours.mat`、`run.json`） |
-| `runtime/current_commands.txt` | **LabVIEW 播放器唯一激活读取文件**（安全装载时由当前任务的 `commands.txt` 原子覆盖） |
-| `logs/bridge.log` | 后台 TCP 桥接服务与 MATLAB 引擎调用日志 |
-
-#### 沙盘 21 台硬件设备映射口径
-
-每次导出将 `1440×N + 1` 个分钟级 Simulink 样本按整点 `[h:00, h+1:00)` 聚合为 `24×N` 个小时帧，每帧输出 21 条设备指令：
-
-- **15 条馈线灯带（设备 `101..115`）**：
-  - 连接储能（`DESD`）的灯带在有功传输超过 `1 W` 死区时按本地电池实测 SOC 变色：**`> 30%` 绿色**、**`20%–30%` 黄色**、**`< 20%` 红色**；
-  - 不直接连接电池的普通线路在有效传输时显示**绿色**（主网 `115` 号灯带按 `实测联络电流 GridCurrent × 500 V` 映射，其余支路无独立支路功率表，采用端点注入代理并在 `commands_manifest.json` 中逐条注明）；
-  - 未来 1～2 小时内计划恢复接入且当前熄灭的区段，显示**低亮度慢速蓝色短灯段预告**（仅视觉预告，实际底座仍保持断开）；断开或功率 `≤ 1 W` 时熄灭。
-- **4 块储能 OLED 屏（设备 `51..54`）**：显示整点起始实测 `SOC (%)` 与真实端电压 `V`（隔离断开时写 `0` 熄屏）。
-- **1 台风机电机（设备 `81`）**：`WT1` 实测出力 `> 1 W` 时发送 `PWM 255`，否则发送 `0`。
-- **1 台继电器底座控制器（设备 `91`）**：取整点后 `+1 min` 至 `+59 min` 稳定实测开关 `DaySwitch_*` 与主网联络状态编码位掩码，控制医院、通信站、住宅区及储能底座指示灯。
-
-#### 多日物理模型说明与已知边界
-
-- **孤岛构网假设**：区域停电孤岛运行期间，模型副本在 `Gen1` 端口启用 `500 V` 下垂调压（`0.25 Ω`）、`0–8 A` 限流与 `5 F` 直流母线缓冲。每日储能功率由 Simulink 原生共识求解。
-- 本分支使用原始 Stateflow agent 进行逐日共识调度。设备电气开关和功率上下限按小时变化，通信通道按日登记，在线节点按小时参与有效共识。历史 five_day_event_dispatch 数据使用了额外的二次规划、分钟功率修正和孤岛电压反馈，不能作为本分支的验证结果。
-
----
-
-### 6. 常见问题与离线回归测试
-
-| 现象 | 排查与解决方法 |
-|---|---|
-| 双击 `start.cmd` 未出现 `READY` | 运行 `py -3.11 tools/cli.py doctor` 核对路径，查看 `logs/bridge.log`；若旧版桥接占用端口，运行 `py -3.11 tools/stop_bridge.py` 后重开 |
-| 误关了 `Simulink Workbench` | 在 LabVIEW `Day Simulation` 的 `Action` 输入 `gui` 点 `Submit`，或重新双击 `start.cmd` |
-| 点 `Run N Days` 提示 `Pending forecast` | Signal Editor 保存修改后尚未加载；点击左栏 `Load`（放弃修改则点 `Reset`）后再运行 |
-| 刚打开软件时 `Controller.vi` 显示无当前任务 | 正常安全保护机制：每次新会话默认清空 `current_commands.txt` 防误播；运行当前模板后装载同源 TXT |
-| 迁移到另一台电脑后播放路径不匹配 | 在新电脑直接双击该目录的 `start.cmd`；当 `Controller.vi` 处于空闲未运行态时，启动器会自动校验并重绑定本地 `runtime/current_commands.txt` |
-
-在项目根目录执行以下命令可运行离线自动化回归测试套件：
-
-```powershell
-py -3.11 tools/run_checks.py
-```
-
----
-
-## English Quick Start
-
-1. **Prerequisites**: 64-bit Python 3.11, LabVIEW 2026, and licensed MATLAB R2026a/R2026b (Simulink, Stateflow, Simscape, Simscape Electrical, MATLAB Engine for Python) on Windows. Run `py -3.11 -m pip install -r requirements.txt`, copy `config/environment.example.json` to `config/environment.json`, set `matlab_root` and `labview_exe` (`127.0.0.3:18022`), and verify with `py -3.11 tools/cli.py doctor`.
-2. **Launch**: Double-click `start.cmd` (keep the console open). Both LabVIEW `Controller.vi` and **`Simulink Workbench`** open automatically, and the bundled 5-day formal dataset (`demo/hourly_stateflow/results.zip`) is unpacked on first launch if missing. Click the LabVIEW Run arrow and keep **Current Task Playback (TXT)** off during software runs. If the workbench is closed, enter `gui` in LabVIEW **Day Simulation → Action** and click **Submit**.
-3. **Current five-day run**: Load the recovery template, click Check, then Run 5 Days. Use All or D1–D5 to view the results. Stage TXT re-exports the measurements at the selected playback duration. For the bundled five-day run, load the default five-day recovery template, select 5-Day Demo, then Stage TXT. The launcher installs its measurements and frozen inputs locally.
-4. **Custom Multi-Day Simulink Run**: Set `Scenario` to `Custom` or adjust `Days` (`-` / `+`). Select a day tab (`D1`–`DN`) and `Device`, click **`Edit Forecast`** to adjust and save curves in MATLAB Signal Editor, then click **`Load`** when the tab highlights `(Pending)`. Use **`Add` / `Edit` / `Delete`** to manage hourly events, click **`Check`**, and click **`Run N Days`**. Upon completion, native Simulink measurements automatically update LabVIEW **Results** and stage `runtime/current_commands.txt` (when playback is off).
-5. **Tests**: Run `py -3.11 tools/run_checks.py` to execute the offline unit and contract checks.
+Run **Controller.vi** with playback off. Choose **5-Day Recovery** and **5-Day Demo** in the Workbench. If the button is absent, submit `demo` in the LabVIEW **Action** field. Select **All** or a day to inspect the results. For an edited scenario, use **Check** and **Run N Days**. Use **Stage TXT** to prepare the selected result for hardware playback.

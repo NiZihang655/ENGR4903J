@@ -1,6 +1,0 @@
-{
-  "status": "failed",
-  "simulation_completed": false,
-  "error_id": "MATLAB:UndefinedFunction",
-  "error": "未定义与 'char' 类型的输入参数相对应的函数 'read_day_configuration'。\n\n出错 run_latest_v2_day (第 5 行)\n    cfg=read_day_configuration(compiledFile);\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
-}

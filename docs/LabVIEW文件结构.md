@@ -1,15 +1,34 @@
-# LabVIEW 文件结构
+# LabVIEW 界面与文件
 
-日常从根目录 start.cmd 启动，主文件固定为 labview/Controller.vi。版本标志只保留在外层目录与 version.json，VI 文件名不再包含 V5_。
+[启动器](../start.cmd) 打开 [Controller.vi](../labview/Controller.vi) 和独立的 Python 工作台。查看工程依赖可打开 [SandboxControl.lvproj](../labview/SandboxControl.lvproj)。
 
-- Controller.vi：主终端。
-- Day_Control_Panel.vi：SOC、事件输入和结果图表。
-- monitoring_center.vi、raspberry_pi_control_panel.vi、system_config.vi、timeline_config.vi、topology_config.vi、translation_control_panel.vi：主窗口内嵌页面。
-- SandboxControl.lvproj：统一项目入口。
-- TCP_Read_Frame.vi、TCP_Write_Frame.vi、Day_Build_Request.vi、SendUDP.vi 等：保留通信与请求组件。
-- .ctl、.xctl、图片、config 和其他设备 VI：暂保留原位置，避免破坏静态依赖与设备界面；没有把“未手动打开”视为“未使用”。
-- unused/：历史 SOC_、V5_ 命名副本、旧 ControllerUI_New 系列以及重复 Day_ControlCenter.lvproj，均移动保留而非删除。
+| 窗口 | 用途 |
+|---|---|
+| [Simulink Workbench](../python/multiday_gui.py) | 编辑多日场景、预测与整点事件，提交仿真，选择结果并装载 TXT |
+| [Day Simulation](../labview/Day_Control_Panel.vi) | 在 Controller 中提交文本命令，也保留单日场景操作 |
+| [Results](../labview/Results_Viewer.vi) | 显示所选时段的节点功率、负荷、开关状态和四路 SOC |
+| [Controller](../labview/Controller.vi) | 从 `runtime/current_commands.txt` 读取当前回放，调用 [SendUDP.vi](../labview/SendUDP.vi) 发包 |
 
-动态页面引用、Python 状态通知、启动工具、验证工具、独立播放绑定工具和当前操作说明已同步到新名称。历史验收记录保留当时名称，整理映射见 structure_cleanup/changes.json。整理前快照见 evidence/structure_before_20261101。
+## 工作台与结果选择
 
-runtime/current_commands.txt 的位置不变，重命名不改变仿真计算或播放协议。
+在 **Day Simulation** 的 **Action** 栏输入一条指令后点击 **Submit**。
+
+| 指令 | 操作 |
+|---|---|
+| `gui` | 重新打开工作台 |
+| `template` | 用五日恢复模板替换当前草稿 |
+| `demo` | 读取与默认场景匹配的五日结果 |
+| `check` | 校验当前多日场景 |
+| `d3` | 切到 D3 |
+
+**5-Day Demo** 按钮的显示仍取决于本机是否存在 `runs/stage03_regulated_03/verification.json`。新克隆的仓库可直接提交 `demo`。两种入口都由 [multiday_panel.py](../python/multiday_panel.py) 选取[同一个演示任务](../demo/hourly_stateflow/README.md)，并检查输入和量测摘要。
+
+[Day Simulation 面板示例](images/day-control-panel-en.png) · [单日馈线展示事件](分钟馈线展示事件操作说明.md)
+
+## 回放文件
+
+启动器在控制器空闲时校验 TXT 路径并清空上一次发布。选择已保存的演示只切换结果，点击 **Stage TXT** 才装载指令。新仿真完成后会自动尝试装载。如果播放正在进行，关闭开关后再点 **Stage TXT**。
+
+下图用于说明 **All** 与单日视图。图中曲线取自界面测试任务，五日数据见[统计表](../demo/hourly_stateflow/daily.csv)的 `Hourly` 行。
+
+![LabVIEW Results 中的四路 SOC 和结果汇总](images/results-5day-simulink.png)

@@ -1,1 +1,3 @@
-历史控制器与旧命名副本归档。本目录不属于当前主流程，请从上级 Controller.vi 或项目 SandboxControl.lvproj 启动。不要将这里的旧 VI 与当前主终端同时运行。完整整理前快照在 evidence/structure_before_20261101。
+# 旧版 LabVIEW 面板
+
+这里保留旧命名的 VI，供检查历史工程依赖。当前工程使用 [SandboxControl.lvproj](../SandboxControl.lvproj) 和 [Controller.vi](../Controller.vi)。同名 VI 不能在同一个 LabVIEW 应用实例中混用。

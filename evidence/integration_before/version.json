@@ -1,7 +1,0 @@
-{
-  "version": "v4_soc_input",
-  "date": "2026-10-25",
-  "mapping_profile": "report16_v1",
-  "stage": "initial_soc_native_verified_hardware_not_tested",
-  "parent": "week03"
-}

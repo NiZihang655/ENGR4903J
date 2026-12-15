@@ -1,11 +1,21 @@
-# Hourly Stateflow communication for multi-day runs
+# Hourly availability in Stateflow CoDEMS
 
-The multi-day runner still solves a 24-hour schedule once per day. The existing Stateflow channels are registered for the daily union of devices. For each hour the existing CommAdapter kernel applies the complete-graph consensus weights only inside the available subset. Offline rows and columns are zero. An empty hour has zero weights even when the model needs registered channels to initialize. A single participant has weight one. The main grid tie is an electrical switch, outside the 13-agent graph.
+The [multi-day runner](../matlab/run_daily_consensus.m) solves one 24-hour schedule at the start of each day. Each column of the schedule uses the devices available in that hour. The [event table](../config/recovery_daily_soc_events.json) must be known before the solve. An unexpected outage during execution does not trigger a new negotiation.
 
-The agent schedule functions, including the pre-existing hourly power bounds, are unchanged from e375c55. The model uses the same physical switches and island regulator. This implements planned availability only. Unexpected events do not trigger another negotiation during execution.
+## From a scheduled event to the electrical model
 
-Each D*/schedule_audit.json records the 13 chart outputs in W, the availability mask, signed residual and measured end SOC. The residual sums generator, renewable and signed battery dispatch and subtracts loads. It measures the planned balance, without a physical loss model. The original applied_hours.mat forecast contract is preserved. Use run.json communication = hourly_stateflow to distinguish new runs from older replay archives.
+For example, residential area 2 returns at 15:00 on day 4. The model excludes its demand from the first 15 hourly slots. At 15:00 its switch closes, its forecast contributes to the load, and its agent starts contributing to the corresponding components of the consensus messages.
 
-For comparison use a fixed-graph reference with the same read-only chart taps. Run python tools/compare_hourly_consensus.py REFERENCE NEW OUTPUT. It checks the two saved model copies, scheduling function equality, all hourly graphs, offline dispatch, settled switch states, island grid current and SOC limits. For five-day MATLAB probe validation add matlab to the path and call check_hourly_probe(NEW,REPORT_CSV). The probe samples the weighted Lambda contribution from agent 2 to agent 1. It does not observe every link.
+The runner builds a 13 × 24 availability matrix for each daily model copy. The day-wide mask registers Stateflow channels. The hourly mask determines the following quantities.
 
-On the five-day recovery scenario both runs completed. Maximum absolute scheduled residual was 0.023739 W with fixed daily weights and 0.049968 W with hourly weights. The new D4 10:00 Gen1 reading was 4312.32 W against a 4000 W rating. One-minute sampling cannot establish excursion duration. The hourly run also had two online voltage samples outside 450–550 V.
+- **Power.** The runner scales renewable forecasts, masks offline loads and sets the power bounds of unavailable generators and batteries to zero. The next day starts from measured battery SOC. A battery arriving for the first time starts at 50%.
+- **Switches.** Electrical branches follow the same availability matrix. The grid tie closes only when the grid is available and the tie command is closed. The grid is outside the 13-agent graph.
+- **Messages.** For hour `h` with `n` online agents, the weight between each pair of online agents, including self, is `1/n`. All other entries are zero. A single participant has weight one. With no participants the entire matrix is zero. The CommAdapter applies these weights to the hourly components of Lambda and DeltaP.
+
+## Reading the outputs
+
+Each `D*/schedule_audit.json` contains the availability matrix, dispatch in watts, planned balance and measured end-of-day SOC. The balance is generation plus renewable output and net battery discharge minus scheduled load. It omits grid exchange, losses and transient energy storage in the circuit.
+
+The [comparison data](../demo/hourly_stateflow/daily.csv) use `Daily` for fixed daily weights and `Hourly` for hourly weights. Both runs solve once per day. [Probe results](../demo/hourly_stateflow/probe.csv) cover the weighted Lambda contribution from Agent 2 to Agent 1. The 492 samples cover only that directed link.
+
+To compare two complete MATLAB runs, pass the reference directory, hourly directory and output directory to [compare_hourly_consensus.py](../tools/compare_hourly_consensus.py). The script reads the generated daily models, which are omitted from the [portable dataset](../demo/hourly_stateflow/README.md). The [MATLAB probe check](../matlab/check_hourly_probe.m) reads the saved daily simulation outputs and applied weights.

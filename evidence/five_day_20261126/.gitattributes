@@ -1,3 +1,0 @@
-commands.txt -text
-recovery_result.json -text whitespace=cr-at-eol
-playback_timeline.json -text whitespace=cr-at-eol

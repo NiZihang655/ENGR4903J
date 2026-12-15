@@ -25,6 +25,7 @@ Desktop.ini
 # ==============================
 # Local environment configuration
 # ==============================
+/AGENTS.md
 /config/environment.json
 
 # Credentials and private keys
@@ -37,25 +38,20 @@ Desktop.ini
 *.key
 
 # ==============================
-# RUNS: compact final results only
-# Full MAT/CSV/model dependencies stay local for re-export.
+# Keep per-job inputs and results local. Published replays live in demo/.
 /runs/*
-!/runs/*/
-/runs/*/*
-!/runs/*/commands.txt
-!/runs/*/commands_manifest.json
-!/runs/*/run_result.json
-!/runs/*/initial_soc_verification.json
-!/runs/*/actual_day_signals.png
+!/runs/README.md
 
 # Machine-local state and transient logs
 /logs/
 /runtime/
 /config/environment.local.json
-/evidence/environment.json
 /labview/SandboxControl.aliases
-/evidence/launch_fix_*/
-/evidence/full_day_20261107/verifier_before.m
-/evidence/full_day_20261107/reverify.py
-/evidence/full_day_20261107/*.log
-/evidence/full_day_20261107/minute_export/display_ledger.json
+
+# Generated reports and local snapshots. Keep the launcher test fixture.
+/docs/static_audit.json
+/docs/images/native_open_loop/
+/evidence/*
+!/evidence/ui_guard_20261107/
+/evidence/ui_guard_20261107/*
+!/evidence/ui_guard_20261107/Controller.vi.xml
